@@ -6,36 +6,19 @@ LastName
 [Order]
 *OrderID
 CustomerID
+ComputerID
 
-[prebuilt]
+
+[Computer]
 *prebuiltId
 Name
+CaseID
 
-[cpu]
-*cpuID
-CpuName
-
-[cpuCooler]
-*coolerID
-CoolerName
-
-[Motherboard]
-*MotherboardID
-MotherboardName
-
-[Memory]
-MemoryID
-MemoryName
-
-[Storage]
-StorageID
-storageName
-
-[gpu]
-*gpuID
-gpuName
 
 [case]
 *caseID
 caseName
 
+Order *--1 Customer
+Computer *--1 case
+Computer *--* Order
