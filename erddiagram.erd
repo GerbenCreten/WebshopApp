@@ -1,24 +1,34 @@
-[Customer]
-*CustomerID
+[User]
+*userID
+role
 FirstName
 LastName
+adress
+
+[Winkelwagen]
+*wagenID
+userID
+productID
+sellerID
 
 [Order]
 *OrderID
-CustomerID
-ComputerID
+userID
+wagenID
 
 
-[Computer]
-*prebuiltId
+[Product]
+*productID
 Name
-CaseID
+categoryID
+sellerID
 
+[Category]
+*categoryID
+categoryName
 
-[case]
-*caseID
-caseName
-
-Order *--1 Customer
-Computer *--1 case
-Computer *--* Order
+Order *--1 User
+Order *--1 Winkelwagen
+Winkelwagen *--1 Product
+Winkelwagen 1--1 User
+Category 1--* Product
