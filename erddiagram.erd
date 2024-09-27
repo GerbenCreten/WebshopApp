@@ -9,13 +9,15 @@ adress
 *wagenID
 userID
 productID
-sellerID
 
 [Order]
 *OrderID
 userID
 wagenID
 
+[admin]
+*adminID
+name
 
 [Product]
 *productID
@@ -32,3 +34,4 @@ Order *--1 Winkelwagen
 Winkelwagen *--1 Product
 Winkelwagen 1--1 User
 Category 1--* Product
+Product *--1 User
