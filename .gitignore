@@ -124,3 +124,6 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+projectGerben-Backend/node_modules
+node_modules
