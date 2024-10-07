@@ -1,37 +1,36 @@
+https://kroki.io/erd/svg/eNpNj8EKwyAQRO_zFZ4VD_mGlkKhtIXSk-QgUZpAUsuqhP59jdHiadfxzeyuenpLPXhM5XwEudniNJEPV71YXHRpVj2MYXWODMY4-XdcFkt4BNI6wAdtEvo2gLqRyXm5pkBRguvXnZyJQ-ghuKsI_-zihqk_0Kh5BTHoYF-OvpvF23nec9WhyMnRELXNVuTRjEvZse1eVA_rpOSsjESpDVeVhAnW7o_2sRuygh-opW-l
 [User]
 *userID
 role
 FirstName
 LastName
-adress
-
-[Winkelwagen]
-*wagenID
-userID
-productID
+wachtwoord
+huisnummer
+Straat
+stad
+Land
 
 [Order]
 *OrderID
-userID
-wagenID
++userID
 
-[admin]
-*adminID
-name
+
+[OrderProduct]
++*orderID
++*productID
 
 [Product]
 *productID
 Name
-categoryID
-sellerID
++categoryID
++sellerID
 
 [Category]
 *categoryID
 categoryName
 
 Order *--1 User
-Order *--1 Winkelwagen
-Winkelwagen *--1 Product
-Winkelwagen 1--1 User
 Category 1--* Product
 Product *--1 User
+Product 1--+ OrderProduct
+OrderProduct *--1 Order
