@@ -31,6 +31,23 @@ Ik verwacht dat volgende software reeds geïnstalleerd is:
 ## Opstarten
 
 > Schrijf hier hoe we de applicatie starten (.env bestanden aanmaken, commando's om uit te voeren...)
+Initializeer yarn met
+
+```
+yarn install
+```
+
+Maak een .env bestand aan met
+
+```
+NODE_ENV=production
+```
+
+Start de server dan met
+
+```
+yarn start:dev
+```
 
 ## Testen
 
