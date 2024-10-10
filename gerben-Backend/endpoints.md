@@ -13,15 +13,16 @@
 - GET /api/users
 - GET /api/users/:id
 - POST /api/users
+- POST /api/users/:id/myOrders
 - GET /api/users/:id/products
-- GET /api/account/myOrders
-- GET /api/account/myOrders/:id
+- GET /api/users/:id/myOrders
+- GET /api/users/:id/myOrders/:id
 
 ## voor verkopers
 
-- GET /api/account/orders
-- GET /api/account/orders/:id
-- PUT /api/account/orders/:id
+- GET /api/users/:id/orders
+- GET /api/users/:id/orders/:id
+- PUT /api/users/:id/orders/:id
 
 ## Voor categoriën
 

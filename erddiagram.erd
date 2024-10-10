@@ -1,4 +1,5 @@
-https://kroki.io/erd/svg/eNpNj8EKwyAQRO_zFZ4VD_mGlkKhtIXSk-QgUZpAUsuqhP59jdHiadfxzeyuenpLPXhM5XwEudniNJEPV71YXHRpVj2MYXWODMY4-XdcFkt4BNI6wAdtEvo2gLqRyXm5pkBRguvXnZyJQ-ghuKsI_-zihqk_0Kh5BTHoYF-OvpvF23nec9WhyMnRELXNVuTRjEvZse1eVA_rpOSsjESpDVeVhAnW7o_2sRuygh-opW-l
+https://kroki.io/erd/svg/eNpNkMEKwjAQRO_zFTmn9NBPEEUQRAX1VDyEJNhi28gmQfx7t2kqOe1m8mZ2k_buLT0gI5fDDuQGi31PPpzUaHFUufko3YWPc2TQxd5PcRwt4RpIqQAflGF0MkB7JpPyUuVAvgvRg0H92kzmxtVunbGo8sTVcyFnog4PVNJlbyXfizhj7R8o1LTbm3rNeVoF-3T0nY3eDsOS3m6zzL6CWNsUgLSAkHXdiPk7sHpEU9dS5MHIteBWhbFKlK9AeVgMScEPElt7DA==
+
 [User]
 *userID
 role
@@ -12,6 +13,8 @@ Land
 
 [Order]
 *OrderID
+status
+trackAndTraceCode
 +userID
 
 
@@ -22,6 +25,7 @@ Land
 [Product]
 *productID
 Name
+price
 +categoryID
 +sellerID
 
