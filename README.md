@@ -20,7 +20,14 @@ Ik verwacht dat volgende software reeds geïnstalleerd is:
 
 ## Opstarten
 
-> Schrijf hier hoe we de applicatie starten (.env bestanden aanmaken, commando's om uit te voeren...)
+Ga in de repo en typ:
+```
+yarn install
+```
+Typ daaran
+```
+yarn dev
+```
 
 ## Testen
 
@@ -33,7 +40,7 @@ Ik verwacht dat volgende software reeds geïnstalleerd is:
 > Schrijf hier hoe we de applicatie starten (.env bestanden aanmaken, commando's om uit te voeren...)
 Initializeer yarn met
 
-```
+
 yarn install
 ```
 
