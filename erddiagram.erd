@@ -25,6 +25,7 @@ trackAndTraceCode
 [Product]
 *productID
 Name
+Description
 price
 +categoryID
 +sellerID
@@ -32,6 +33,7 @@ price
 [Category]
 *categoryID
 categoryName
+CategoryDescription
 
 Order *--1 User
 Category 1--* Product
