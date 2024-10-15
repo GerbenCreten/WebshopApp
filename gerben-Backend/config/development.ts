@@ -1,6 +1,6 @@
 export default {
   log: {
-    level:'sily',
+    level:'silly',
     disabled: false,
   },  
 };

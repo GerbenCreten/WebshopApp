@@ -1,18 +1,20 @@
-import { Card, CardHeader, CardBody, CardFooter, Heading, Text } from '@chakra-ui/react'
+import { Card, CardHeader, CardBody, CardFooter, Heading, Text, Button } from '@chakra-ui/react'
 
 function Product(props) {
-  const { name, price, description, seller } = props;
+  const { name, price, category, seller } = props;
   return (
-    <Card bg={'gray.800'} color={'white'}>
+    <Card >
       <CardHeader>
         <Heading size="md">{name}</Heading>
       </CardHeader>
       <CardBody>
         <Text>€{price}</Text>
-        <Text>{description.name}</Text>
+        <Text>{category.name}</Text>
       </CardBody>
       <CardFooter>
-        <Text>{seller.name}</Text>
+      <Button variant='solid' colorScheme='cyan' width='100%'>
+        Add to cart
+      </Button>
       </CardFooter>
     </Card>
   )
