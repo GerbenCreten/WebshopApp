@@ -7,7 +7,8 @@ const { definePartsStyle, defineMultiStyleConfig } =
 const baseStyle = definePartsStyle({
   // define the part you're going to style
   container: {
-    backgroundColor: 'lightgray',
+    backgroundColor: 'wheat',
+    margin: '10px',
     
   },
   header: {
@@ -15,11 +16,12 @@ const baseStyle = definePartsStyle({
   },
   body: {
     paddingTop: '2px',
-
   },
   footer: {
     paddingTop: '2px',
   },
+  
+
   
 })
 

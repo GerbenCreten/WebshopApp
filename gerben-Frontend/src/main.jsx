@@ -3,21 +3,52 @@ import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
 import './index.css'
 import { ChakraProvider, extendTheme } from '@chakra-ui/react'
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import NotFound from './pages/NotFound.jsx'
+import Home from './pages/Home.jsx'
+import Products from './pages/Products.jsx'
+import Categories from './pages/Categories.jsx'
+import theme from './theme';
+import Layout from './pages/Layout.jsx'
+import { Navigate } from 'react-router-dom'
+import About from './pages/About.jsx'
 
-const colors = {
-  brand: {
-    900: '#1a365d',
-    800: '#153e75',
-    700: '#2a69ac',
-  },
-}
+const router = createBrowserRouter([
+  {
+    element: <Layout />,
+    children: [
+      {
+        path: '/',
+        element: <Navigate replace to='/home' />,
+      },
+      {
+        path: '/home',
+        element: <Home />,
+      },
+      {
+        path: '/products',
+        element: <Products />,
+      },
+      {
+        path: '/categories',
+        element: <Categories />,
+      },
+      {
+        path: '/about',
+        element: <About />,
+      },
 
-const theme = extendTheme({ colors })
+      { path: '*', element: <NotFound /> },
+
+]},
+]);
+
+
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ChakraProvider theme={theme}>
-      <App />
+    <RouterProvider router={router} />
     </ChakraProvider>
   </StrictMode>,
 

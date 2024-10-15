@@ -12,7 +12,7 @@ const CategoryList = () => {
                 a.name.toUpperCase().localeCompare(b.name.toUpperCase()),
               )
               .map((c) => (
-                <div className='col' key={p.id}>
+                <div className='col' key={c.id}>
                   <Category {...c} />
                 </div>
               ))}
