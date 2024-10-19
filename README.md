@@ -21,13 +21,25 @@ Ik verwacht dat volgende software reeds geïnstalleerd is:
 ## Opstarten
 
 Ga in de repo en typ:
+
 ```
 yarn install
 ```
-Typ daaran
+
+Typ daarna
+
 ```
 yarn dev
 ```
+
+Maak vervorlgens een .env bestand aan in de root map
+en zet het volgende erin:
+
+ ```
+ VITE_API_URL='http://localhost:9000/api'
+ ```
+
+ vervang localhost:9000 met de link van je website als je hem online host.
 
 ## Testen
 
@@ -40,20 +52,24 @@ yarn dev
 > Schrijf hier hoe we de applicatie starten (.env bestanden aanmaken, commando's om uit te voeren...)
 Initializeer yarn met
 
-
 yarn install
+
 ```
 
 Maak een .env bestand aan met
 
 ```
+
 NODE_ENV=production
+
 ```
 
 Start de server dan met
 
 ```
+
 yarn start:dev
+
 ```
 
 ## Testen

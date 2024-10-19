@@ -6,8 +6,8 @@ import { ChakraProvider, extendTheme } from '@chakra-ui/react'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import NotFound from './pages/NotFound.jsx'
 import Home from './pages/Home.jsx'
-import Products from './pages/Products.jsx'
-import Categories from './pages/Categories.jsx'
+import Products from './pages/Products/Products.jsx'
+import CategoryList from './pages/Categories/CategoryList.jsx'
 import theme from './theme';
 import Layout from './pages/Layout.jsx'
 import { Navigate } from 'react-router-dom'
@@ -31,7 +31,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/categories',
-        element: <Categories />,
+        element: <CategoryList />,
       },
       {
         path: '/about',

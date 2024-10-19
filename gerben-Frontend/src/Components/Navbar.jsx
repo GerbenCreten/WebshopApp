@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import { Box, Flex, Link, HStack, Center } from '@chakra-ui/react';
-
+import { IoHome } from "react-icons/io5";
 export default function Navbar() {
   return (
     <Box as="nav" bg="gray.100" p={4} boxShadow="md" position="sticky" top={0} zIndex={1}>
@@ -12,6 +12,9 @@ export default function Navbar() {
           alignItems={{ base: 'flex-start', sm: 'center' }}
         >
           <HStack spacing={4} mb={{ base: 4, sm: 0 }}>
+            <Link as={NavLink} to="/home" px={2} py={1} rounded="md" _hover={{ bg: 'gray.200' }}>
+              <IoHome />
+            </Link>
             <Link as={NavLink} to="/products" px={2} py={1} rounded="md" _hover={{ bg: 'gray.200' }}>
               Products
             </Link>
