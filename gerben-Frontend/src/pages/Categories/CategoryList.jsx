@@ -1,33 +1,39 @@
-import Category from "../../Components/Categories/Category";
-import { Card, CardHeader, CardBody, CardFooter, Heading, Text } from '@chakra-ui/react'
-import { CATEGORY_DATA } from "../../api/mock_data";
+// src/pages/categories/CategoryList.jsx
+import { useState, useMemo, useEffect } from 'react';
+import useSWR from 'swr';
 import { SimpleGrid } from '@chakra-ui/react';
-import { getAll } from "../../api";
+import Category from '../../components/categories/Category';
+import { getAll } from '../../api';
+import { CATEGORY_DATA } from '../../api/mock_data';
+import AsyncData from '../../components/AsyncData';
 
 const CategoryList = () => {
+  const [text, setText] = useState('');
+  const [loading, setLoading] = useState(true); // 👈 1
 
-  useEffect(() => {
-    // 👇 4
-    const fetchTransactions = async () => {
-      const data = await ;
-      console.log(data);
-    };
+  const {
+    data: categories = [],
+    isLoading,
+    error,
+  } = useSWR('categories', getAll);
+ 
+  
 
-    fetchTransactions();
-  }, []);
-    const categories = CATEGORY_DATA;
-    return (
-        <SimpleGrid spacing={4} templateColumns='repeat(auto-fill, minmax(400px, 1fr))'>
-            {categories
-              .sort((a, b) =>
-                a.name.toUpperCase().localeCompare(b.name.toUpperCase()),
-              )
-              .map((c) => (
-                <div className='col' key={c.id}>
-                  <Category {...c} />
-                </div>
-              ))}
-            </SimpleGrid>
-      );
-    };
+  return (
+    <AsyncData loading={isLoading} error={error}>
+      <SimpleGrid spacing={4} templateColumns='repeat(auto-fill, minmax(400px, 1fr))'>
+        {categories
+          .sort((a, b) =>
+            a.name.toUpperCase().localeCompare(b.name.toUpperCase()),
+          )
+          .map((c) => (
+            <div className='col' key={c.id}>
+              <Category {...c} />
+            </div>
+          ))}
+      </SimpleGrid>
+    </AsyncData>
+  );
+};
+
 export default CategoryList;
