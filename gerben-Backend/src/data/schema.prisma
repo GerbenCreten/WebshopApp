@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  userID     Int       @id @default(autoincrement())
+  role       String
+  firstName  String
+  lastName   String
+  wachtwoord String
+  huisnummer String
+  straat     String
+  stad       String
+  land       String
+  orders     Order[]
+  products   Product[]
+}
+
+model Order {
+  orderID           Int            @id @default(autoincrement())
+  status            String
+  trackAndTraceCode String
+  userID            Int
+  user              User           @relation(fields: [userID], references: [userID])
+  orderProducts     OrderProduct[]
+}
+
+model OrderProduct {
+  orderID   Int
+  productID Int
+  order     Order   @relation(fields: [orderID], references: [orderID])
+  product   Product @relation(fields: [productID], references: [productID])
+  @@id([orderID, productID])
+}
+
+model Product {
+  productID   Int            @id @default(autoincrement())
+  name        String
+  description String
+  price       Float
+  imgUrl      String
+  categoryID  Int
+  sellerID    Int
+  category    Category       @relation(fields: [categoryID], references: [categoryID])
+  seller      User           @relation(fields: [sellerID], references: [userID])
+  orderProducts OrderProduct[]
+}
+
+model Category {
+  categoryID         Int       @id @default(autoincrement())
+  categoryName       String
+  description        String
+  imgUrl             String
+  categoryDescription String
+  products           Product[]
+}

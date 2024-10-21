@@ -12,12 +12,18 @@
     "build": "tsc",
     "lint": "eslint ."
   },
+  "prisma": {
+    "schema": "src/data/schema.prisma",
+    "seeds": "tsx ./src/data/seed.ts"
+  },
   "dependencies": {
     "@koa/cors": "^5.0.0",
     "@koa/router": "^13.1.0",
+    "@prisma/client": "^5.21.1",
     "config": "^3.3.12",
     "koa": "^2.15.3",
     "koa-bodyparser": "^4.4.1",
+    "prisma": "^5.21.1",
     "winston": "^3.15.0"
   },
   "devDependencies": {

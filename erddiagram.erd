@@ -24,15 +24,18 @@ trackAndTraceCode
 
 [Product]
 *productID
-Name
-Description
+name
+description
 price
+imgUrl
 +categoryID
 +sellerID
 
 [Category]
 *categoryID
 categoryName
+description
+imgUrl
 CategoryDescription
 
 Order *--1 User
