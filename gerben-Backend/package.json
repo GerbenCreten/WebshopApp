@@ -14,7 +14,7 @@
   },
   "prisma": {
     "schema": "src/data/schema.prisma",
-    "seeds": "tsx ./src/data/seed.ts"
+    "seed": "tsx ./src/data/seed.ts"
   },
   "dependencies": {
     "@koa/cors": "^5.0.0",
