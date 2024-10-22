@@ -1,9 +1,9 @@
 import Koa from 'koa';
 import { getLogger } from './core/logging';
-import Router from '@koa/router';
+import installRest from './rest';
+
 import bodyParser from 'koa-bodyparser';
-import * as productService from './service/products';
-import * as categoryService from './service/categories';
+
 import config from 'config';
 import koaCors from '@koa/cors';
 import { initializeData, shutDownData } from './data';
@@ -27,23 +27,8 @@ async function main() {
   );
   await initializeData();
   app.use(bodyParser());
-  const router  = new Router();
-
-  router.get('/products', async (ctx) => {
-    const products = await productService.getAll();
-    ctx.body = products;
-  });
-  router.get('/categories', async (ctx) => {
-    const categories = await categoryService.getAll();
-    ctx.body = categories;
-  });
-  router.post('/categories', async (ctx) => {
-    const newCategory = await categoryService.create(ctx.request.body);
-    ctx.body = newCategory;
-  });
-  app
-    .use(router.routes()) // 👈 4
-    .use(router.allowedMethods());
+  
+  installRest(app);
 
   app.listen(9000, () => {
     getLogger().info('🚀 Server listening on http://localhost:9000');

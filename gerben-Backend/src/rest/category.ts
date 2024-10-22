@@ -1,6 +1,6 @@
 import Router from '@koa/router';
 import type { Context } from 'koa';
-import categoryService from '../service/categories';
+import * as categoryService from '../service/categories';
 
 const getAllCategories = async (ctx: Context) => {
   ctx.body = {
