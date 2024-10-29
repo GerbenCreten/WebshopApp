@@ -8,12 +8,14 @@ datasource db {
 }
 
 model User {
+  @@map("user")
+  
   userID     Int       @id @default(autoincrement())
   role       String
   firstName  String
   lastName   String
   wachtwoord String
-  huisnummer String
+  huisnummer  Int
   straat     String
   stad       String
   land       String
@@ -22,6 +24,8 @@ model User {
 }
 
 model Order {
+  @@map("order")
+
   orderID           Int            @id @default(autoincrement())
   status            String
   trackAndTraceCode String
@@ -31,6 +35,8 @@ model Order {
 }
 
 model OrderProduct {
+  @@map("order_product")
+
   orderID   Int
   productID Int
   order     Order   @relation(fields: [orderID], references: [orderID])
