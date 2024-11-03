@@ -37,8 +37,8 @@ model Order {
 model OrderProduct {
   @@map("order_product")
 
-  orderID   Int
-  productID Int
+  orderID   Int @db.UnsignedInt
+  productID Int @db.UnsignedInt
   order     Order   @relation(fields: [orderID], references: [orderID])
   product   Product @relation(fields: [productID], references: [productID])
   @@id([orderID, productID])
@@ -48,12 +48,12 @@ model Product {
   @@map("product")
 
   productID   Int            @id @default(autoincrement()) @db.UnsignedInt
-  name        String
-  description String
-  price       Float
-  imgUrl      String
-  categoryID  Int
-  sellerID    Int
+  name        String      @db.VarChar(255) 
+  description String      @db.VarChar(255)
+  price       Float     @db.Float
+  imgUrl      String  @db.VarChar(255)
+  categoryID  Int    @db.UnsignedInt
+  sellerID    Int   @db.UnsignedInt
   category    Category       @relation(fields: [categoryID], references: [categoryID])
   seller      User           @relation(fields: [sellerID], references: [userID])
   orderProducts OrderProduct[]
@@ -62,10 +62,10 @@ model Product {
 model Category {
   @@map("category")
 
-  categoryID         Int       @id @default(autoincrement())
-  categoryName       String
-  description        String
-  imgUrl             String
-  categoryDescription String
+  categoryID         Int       @id @default(autoincrement())  @db.UnsignedInt
+  categoryName       String     @db.VarChar(255)
+  description        String   @db.VarChar(255)
+  imgUrl             String   @db.VarChar(255)
+  categoryDescription String  @db.VarChar(255)
   products           Product[]
 }
