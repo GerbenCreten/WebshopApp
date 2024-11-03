@@ -14,9 +14,11 @@ model User {
   role       String     @default("user")
   firstName  String     @db.VarChar(255)
   lastName   String     @db.VarChar(255)
-  wachtwoord String  @db.VarChar(255)
+  email      String     @db.VarChar(255)
+  //password String  @db.VarChar(255)
   huisnummer Int    @db.UnsignedInt
   straat     String @db.VarChar(255)
+  postcode   String @db.VarChar(255)
   stad       String @db.VarChar(255)
   land       String @db.VarChar(255)
   orders     Order[] 

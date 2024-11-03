@@ -4,9 +4,10 @@ CREATE TABLE `user` (
     `role` VARCHAR(191) NOT NULL DEFAULT 'user',
     `firstName` VARCHAR(255) NOT NULL,
     `lastName` VARCHAR(255) NOT NULL,
-    `wachtwoord` VARCHAR(255) NOT NULL,
+    `email` VARCHAR(255) NOT NULL,
     `huisnummer` INTEGER UNSIGNED NOT NULL,
     `straat` VARCHAR(255) NOT NULL,
+    `postcode` VARCHAR(255) NOT NULL,
     `stad` VARCHAR(255) NOT NULL,
     `land` VARCHAR(255) NOT NULL,
 
