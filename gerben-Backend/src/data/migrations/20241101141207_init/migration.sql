@@ -1,11 +1,11 @@
 -- CreateTable
-CREATE TABLE `User` (
+CREATE TABLE `user` (
     `userID` INTEGER NOT NULL AUTO_INCREMENT,
     `role` VARCHAR(191) NOT NULL,
     `firstName` VARCHAR(191) NOT NULL,
     `lastName` VARCHAR(191) NOT NULL,
     `wachtwoord` VARCHAR(191) NOT NULL,
-    `huisnummer` VARCHAR(191) NOT NULL,
+    `huisnummer` INTEGER NOT NULL,
     `straat` VARCHAR(191) NOT NULL,
     `stad` VARCHAR(191) NOT NULL,
     `land` VARCHAR(191) NOT NULL,
@@ -14,7 +14,7 @@ CREATE TABLE `User` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `Order` (
+CREATE TABLE `order` (
     `orderID` INTEGER NOT NULL AUTO_INCREMENT,
     `status` VARCHAR(191) NOT NULL,
     `trackAndTraceCode` VARCHAR(191) NOT NULL,
@@ -24,7 +24,7 @@ CREATE TABLE `Order` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `OrderProduct` (
+CREATE TABLE `order_product` (
     `orderID` INTEGER NOT NULL,
     `productID` INTEGER NOT NULL,
 
@@ -32,7 +32,7 @@ CREATE TABLE `OrderProduct` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `Product` (
+CREATE TABLE `product` (
     `productID` INTEGER NOT NULL AUTO_INCREMENT,
     `name` VARCHAR(191) NOT NULL,
     `description` VARCHAR(191) NOT NULL,
@@ -45,7 +45,7 @@ CREATE TABLE `Product` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `Category` (
+CREATE TABLE `category` (
     `categoryID` INTEGER NOT NULL AUTO_INCREMENT,
     `categoryName` VARCHAR(191) NOT NULL,
     `description` VARCHAR(191) NOT NULL,
@@ -56,16 +56,16 @@ CREATE TABLE `Category` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- AddForeignKey
-ALTER TABLE `Order` ADD CONSTRAINT `Order_userID_fkey` FOREIGN KEY (`userID`) REFERENCES `User`(`userID`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `order` ADD CONSTRAINT `order_userID_fkey` FOREIGN KEY (`userID`) REFERENCES `user`(`userID`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `OrderProduct` ADD CONSTRAINT `OrderProduct_orderID_fkey` FOREIGN KEY (`orderID`) REFERENCES `Order`(`orderID`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `order_product` ADD CONSTRAINT `order_product_orderID_fkey` FOREIGN KEY (`orderID`) REFERENCES `order`(`orderID`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `OrderProduct` ADD CONSTRAINT `OrderProduct_productID_fkey` FOREIGN KEY (`productID`) REFERENCES `Product`(`productID`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `order_product` ADD CONSTRAINT `order_product_productID_fkey` FOREIGN KEY (`productID`) REFERENCES `product`(`productID`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `Product` ADD CONSTRAINT `Product_categoryID_fkey` FOREIGN KEY (`categoryID`) REFERENCES `Category`(`categoryID`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `product` ADD CONSTRAINT `product_categoryID_fkey` FOREIGN KEY (`categoryID`) REFERENCES `category`(`categoryID`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `Product` ADD CONSTRAINT `Product_sellerID_fkey` FOREIGN KEY (`sellerID`) REFERENCES `User`(`userID`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `product` ADD CONSTRAINT `product_sellerID_fkey` FOREIGN KEY (`sellerID`) REFERENCES `user`(`userID`) ON DELETE RESTRICT ON UPDATE CASCADE;

@@ -13,8 +13,7 @@
     "lint": "eslint ."
   },
   "prisma": {
-    "schema": "src/data/schema.prisma",
-    "seed": "tsx ./src/data/seed.ts"
+    "schema": "src/data/schema.prisma"
   },
   "dependencies": {
     "@koa/cors": "^5.0.0",

@@ -10,26 +10,26 @@ datasource db {
 model User {
   @@map("user")
   
-  userID     Int       @id @default(autoincrement())
-  role       String
-  firstName  String
-  lastName   String
-  wachtwoord String
-  huisnummer  Int
-  straat     String
-  stad       String
-  land       String
-  orders     Order[]
+  userID     Int       @id @default(autoincrement()) @db.UnsignedInt
+  role       String     @default("user")
+  firstName  String     @db.VarChar(255)
+  lastName   String     @db.VarChar(255)
+  wachtwoord String  @db.VarChar(255)
+  huisnummer Int    @db.UnsignedInt
+  straat     String @db.VarChar(255)
+  stad       String @db.VarChar(255)
+  land       String @db.VarChar(255)
+  orders     Order[] 
   products   Product[]
 }
 
 model Order {
   @@map("order")
 
-  orderID           Int            @id @default(autoincrement())
-  status            String
-  trackAndTraceCode String
-  userID            Int
+  orderID           Int            @id @default(autoincrement()) @db.UnsignedInt
+  status            String      @db.VarChar(255)
+  trackAndTraceCode String    @db.VarChar(255)
+  userID            Int           @db.UnsignedInt
   user              User           @relation(fields: [userID], references: [userID])
   orderProducts     OrderProduct[]
 }
@@ -45,7 +45,9 @@ model OrderProduct {
 }
 
 model Product {
-  productID   Int            @id @default(autoincrement())
+  @@map("product")
+
+  productID   Int            @id @default(autoincrement()) @db.UnsignedInt
   name        String
   description String
   price       Float
@@ -58,6 +60,8 @@ model Product {
 }
 
 model Category {
+  @@map("category")
+
   categoryID         Int       @id @default(autoincrement())
   categoryName       String
   description        String
