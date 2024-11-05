@@ -68,6 +68,5 @@ model Category {
   categoryName       String     @db.VarChar(255)
   description        String   @db.VarChar(255)
   imgUrl             String   @db.VarChar(255)
-  categoryDescription String  @db.VarChar(255)
   products           Product[]
 }

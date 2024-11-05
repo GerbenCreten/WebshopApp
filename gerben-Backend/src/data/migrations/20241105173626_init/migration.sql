@@ -51,7 +51,6 @@ CREATE TABLE `category` (
     `categoryName` VARCHAR(255) NOT NULL,
     `description` VARCHAR(255) NOT NULL,
     `imgUrl` VARCHAR(255) NOT NULL,
-    `categoryDescription` VARCHAR(255) NOT NULL,
 
     PRIMARY KEY (`categoryID`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
