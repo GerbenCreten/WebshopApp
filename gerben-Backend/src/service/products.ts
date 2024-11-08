@@ -1,24 +1,25 @@
-import { PRODUCT_DATA } from '../data/mock_data';
+// import { PRODUCT_DATA } from '../data/mock_data';
+import { prisma } from '../data'; 
+import { getLogger } from '../core/logging';
 
-export const getAll = () => {
-  return PRODUCT_DATA;
+export const getAll = async () => {
+  const logger = getLogger();
+  logger.info('Getting all products');
+  const products = await prisma.product.findMany();
+  logger.info(`Found ${products.length} products`);
+  return products;
 };
-// export const create = ({name, price, imgUrl, category_id, seller_id}: any) => {
-//   const maxId = Math.max(...PRODUCT_DATA.map((product) => product.id));
-  
-//   const newProduct = {
-//     id: maxId + 1,
-//     name,
-//     price,
-//     description,
-//     imgUrl,
-//   };
-//   PRODUCT_DATA.push(newProduct);
-//   return newProduct;
-// };
-export const getById = (id: number) => {
-  return PRODUCT_DATA.find((product) => product.id === id);
-};
-export const getByCategory = (categoryId: number) => {
-  return PRODUCT_DATA.filter((product) => product.category.id === categoryId);
+
+export const getById = async (id: number) => {
+  const product = await prisma.product.findUnique({
+    where: {
+      productID: id,
+    },
+  });
+
+  if (!product) {
+    throw new Error('No place with this id exists');
+  }
+
+  return product;
 };

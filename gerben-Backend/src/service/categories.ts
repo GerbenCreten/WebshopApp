@@ -1,19 +1,32 @@
-import { CATEGORY_DATA } from '../data/mock_data';
+import { prisma } from '../data';
+export const getAll = async () => {
+  const products = await prisma.product.findMany();
+  return products;
+};
 
-export const getAll = () => {
-  return CATEGORY_DATA;
+export const getById = async (id: number) => {
+  const product = await prisma.product.findUnique({
+    where: {
+      productID: id,
+    },
+  });
+
+  if (!product) {
+    throw new Error('No product with this id exists');
+  }
+
+  return product;
 };
-export const create = ({name, description, imgUrl }: any) => {
-  const maxId = Math.max(...CATEGORY_DATA.map((category) => category.id));
-  const newCategory = {
-    id: maxId + 1,
-    name,
-    description,
-    imgUrl,
-  };
-  CATEGORY_DATA.push(newCategory);
-  return newCategory;
-};
-export const getById = (id: number) => {
-  return CATEGORY_DATA.find((category) => category.id === id);
+export const getProductsByCategoryID = async (categoryId: number) => {
+  const products = await prisma.product.findMany({
+    where: {
+      categoryID: categoryId,
+    },
+  });
+
+  if (!products || products.length === 0) {
+    throw new Error('No products with this category id exists');
+  }
+
+  return products;
 };

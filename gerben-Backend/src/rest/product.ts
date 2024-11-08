@@ -1,16 +1,19 @@
 import Router from '@koa/router';
 import type { Context } from 'koa';
 import * as productService from '../service/products';
+import { getLogger } from '../core/logging';
 
 const getAllProducts = async (ctx: Context) => {
+  getLogger().info('Getting all products');
+  const products = await productService.getAll();
   ctx.body = {
-    items: productService.getAll(),
+    items: products,
   };
 };
 
 const getProductById = async (ctx: Context) => {
   const id = parseInt(ctx.params.id);
-  ctx.body = productService.getById(id);
+  ctx.body =  await productService.getById(id);
 };
 
 export default (parent: Router) => {
