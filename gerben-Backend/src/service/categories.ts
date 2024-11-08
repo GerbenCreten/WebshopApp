@@ -1,23 +1,25 @@
+import type { Category, Product } from '@prisma/client';
 import { prisma } from '../data';
-export const getAll = async () => {
-  const products = await prisma.product.findMany();
-  return products;
+
+export const getAll = async (): Promise<Category[]> => {
+  const category = await prisma.category.findMany();
+  return category;
 };
 
-export const getById = async (id: number) => {
-  const product = await prisma.product.findUnique({
+export const getById = async (id: number): Promise<Category> => {
+  const category = await prisma.category.findUnique({
     where: {
-      productID: id,
+      categoryID: id,
     },
   });
 
-  if (!product) {
-    throw new Error('No product with this id exists');
+  if (!category) {
+    throw new Error('No category with this id exists');
   }
 
-  return product;
+  return category;
 };
-export const getProductsByCategoryID = async (categoryId: number) => {
+export const getProductsByCategoryID = async (categoryId: number): Promise<Product[]> => {
   const products = await prisma.product.findMany({
     where: {
       categoryID: categoryId,
