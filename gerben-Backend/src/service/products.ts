@@ -2,6 +2,9 @@
 import { prisma } from '../data'; 
 import { getLogger } from '../core/logging';
 import type { Product } from '@prisma/client';
+import type { ProductUpdateInput } from '../types/products';
+
+// get functions 
 
 export const getAll = async (): Promise<Product[]> => {
   const logger = getLogger();
@@ -25,3 +28,28 @@ export const getById = async (id: number): Promise<Product> => {
   return product;
 };
 
+// update functions
+
+export const updateById = async (id: number, changes: ProductUpdateInput): Promise<Product> => {
+  const updatedChanges = {
+    ...changes,
+    imgUrl: changes.imgUrl ?? undefined, // Ensure imgUrl is either a string or undefined
+  } as any; // Type assertion to bypass type incompatibility
+
+  return prisma.product.update({
+    where: {
+      productID: id,
+    },
+    data: updatedChanges,
+  });
+};
+
+// delete functions
+
+export const deleteById = async (id: number) => {
+  return prisma.product.delete({
+    where: {
+      productID: id,
+    },
+  });
+};
