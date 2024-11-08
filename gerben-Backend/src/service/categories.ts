@@ -32,3 +32,26 @@ export const getProductsByCategoryID = async (categoryId: number): Promise<Produ
 
   return products;
 };
+
+// update functions
+
+export const updateById = async (id
+: number, changes: Category): Promise<Category> => {
+  return prisma.category.update({
+    where: {
+      categoryID: id,
+    },
+    data: changes,
+  });
+};
+
+// delete functions
+
+export const deleteById = async (id
+: number) => {
+  return prisma.category.delete({
+    where: {
+      categoryID: id,
+    },
+  });
+};

@@ -53,3 +53,11 @@ export const deleteById = async (id: number) => {
     },
   });
 };
+
+// create functions
+
+export const create = async (product: Product): Promise<Product> => {
+  return prisma.product.create({
+    data: product,
+  });
+};
