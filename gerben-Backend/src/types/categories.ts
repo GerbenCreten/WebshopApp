@@ -4,7 +4,7 @@ export interface Category extends Entity {
   categoryID: number;
   name: string;
   description: string;
-  imgUrl: string;
+  imgUrl: string | null;
 
 }
 
