@@ -1,23 +1,22 @@
 import Router from '@koa/router';
 import type { Context } from 'koa';
 import * as categoryService from '../service/categories';
+
 import type {
-  GetAllCategoriesResponse} from '../types';
-import type {
-  GetCategoryByIdResponse} from '../types/categories';
-import {
   CreateCategoryRequest,
-  UpdateCategoryRequest,
   CreateCategoryResponse,
+  GetAllCategoriesResponse,
+  GetCategoryByIdResponse,
+  UpdateCategoryRequest,
   UpdateCategoryResponse,
-} from '../types/categories'; // Assuming these interfaces are in a file named 'types.ts'
-import type { KoaContext } from '../types/koa';
+} from '../types/categories';
 import type { IdParams } from '../types/common';
+import type { KoaContext } from '../types/koa';
 
 const getAllCategories = async (ctx: KoaContext<GetAllCategoriesResponse>) => {
   ctx.body = {
     items: await categoryService.getAll(),
-  } as GetAllCategoriesResponse;
+  };
 };
 
 const getCategoryById = async (ctx: KoaContext<GetCategoryByIdResponse, IdParams>) => {
