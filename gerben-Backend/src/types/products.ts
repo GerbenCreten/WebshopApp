@@ -7,8 +7,8 @@ export interface Product extends Entity {
   description: string;
   price: number;
   imgUrl: string | null;
-  categoryID: number;
-  sellerID: number;
+  category_id: number;
+  seller_id: number;
 }
 
 export interface ProductCreateInput {
@@ -16,8 +16,8 @@ export interface ProductCreateInput {
   description: string;
   price: number;
   imgUrl: string | null;
-  categoryID: number;
-  sellerID: number;
+  category_id: number;
+  seller_id: number;
 }
 
 export interface ProductUpdateInput extends ProductCreateInput {}

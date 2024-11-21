@@ -6,7 +6,7 @@ async function main() {
   await prisma.user.createMany({
     data: [
       {
-        userID: 1,
+        id: 1,
         email: 'alice@gmail.com',
         firstName: 'Alice',
         lastName: 'Smith',
@@ -17,7 +17,7 @@ async function main() {
         land: 'Nederland',
       },
       {
-        userID: 2,
+        id: 2,
         email: 'bob@gmail.com',
         firstName: 'Bob',
         lastName: 'Peeters',
@@ -28,7 +28,7 @@ async function main() {
         land: 'België',
       },
       {
-        userID: 3,
+        id: 3,
         email: 'charlotte@gmail.com',
         firstName: 'Charlotte',
         lastName: 'Dubois',
@@ -39,7 +39,7 @@ async function main() {
         land: 'België',
       },
       {
-        userID: 4,
+        id: 4,
         email: 'david@gmail.com',
         firstName: 'David',
         lastName: 'Vermeulen',
@@ -54,62 +54,62 @@ async function main() {
   await prisma.category.createMany({
     data: [
       {
-        categoryID: 1,
+        id: 1,
         categoryName: 'Electronics',
         description: 'Electronic devices',
         imgUrl: 'https://via.placeholder.com/150',
 
       },
       {
-        categoryID: 2,
+        id: 2,
         categoryName: 'Clothing',
         description: 'Clothing items',
         imgUrl: 'https://via.placeholder.com/150',
       },
       {
-        categoryID: 3,
+        id: 3,
         categoryName: 'Books',
         description: 'Books and literature',
         imgUrl: 'https://via.placeholder.com/150',
       },
       {
-        categoryID: 4,
+        id: 4,
         categoryName: 'Home Appliances',
         description: 'Appliances for home use',
         imgUrl: 'https://via.placeholder.com/150',
       },
       {
-        categoryID: 5,
+        id: 5,
         categoryName: 'Toys',
         description: 'Toys and games',
         imgUrl: 'https://via.placeholder.com/150',
       },
       {
-        categoryID: 6,
+        id: 6,
         categoryName: 'Sports',
         description: 'Sporting goods',
         imgUrl: 'https://via.placeholder.com/150',
       },
       {
-        categoryID: 7,
+        id: 7,
         categoryName: 'Beauty',
         description: 'Beauty and personal care products',
         imgUrl: 'https://via.placeholder.com/150',
       },
       {
-        categoryID: 8,
+        id: 8,
         categoryName: 'Automotive',
         description: 'Automotive parts and accessories',
         imgUrl: 'https://via.placeholder.com/150',
       },
       {
-        categoryID: 9,
+        id: 9,
         categoryName: 'Furniture',
         description: 'Home and office furniture',
         imgUrl: 'https://via.placeholder.com/150',
       },
       {
-        categoryID: 10,
+        id: 10,
         categoryName: 'Garden',
         description: 'Garden tools and accessories',
         imgUrl: 'https://via.placeholder.com/150',
@@ -124,8 +124,8 @@ async function main() {
         description: 'Latest model smartphone',
         price: 699.99,
         imgUrl: 'https://via.placeholder.com/150',
-        categoryID: 1,
-        sellerID: 1,
+        category_id: 1,
+        seller_id: 1,
       },
       {
         productID: 2,
@@ -133,8 +133,8 @@ async function main() {
         description: 'High performance laptop',
         price: 1299.99,
         imgUrl: 'https://via.placeholder.com/150',
-        categoryID: 1,
-        sellerID: 2,
+        category_id: 1,
+        seller_id: 2,
       },
       {
         productID: 3,
@@ -142,8 +142,8 @@ async function main() {
         description: 'Comfortable cotton t-shirt',
         price: 19.99,
         imgUrl: 'https://via.placeholder.com/150',
-        categoryID: 2,
-        sellerID: 3,
+        category_id: 2,
+        seller_id: 3,
       },
       {
         productID: 4,
@@ -151,8 +151,8 @@ async function main() {
         description: 'Powerful kitchen blender',
         price: 49.99,
         imgUrl: 'https://via.placeholder.com/150',
-        categoryID: 4,
-        sellerID: 4,
+        category_id: 4,
+        seller_id: 4,
       },
       {
         productID: 5,
@@ -160,8 +160,8 @@ async function main() {
         description: 'Bestselling fiction novel',
         price: 14.99,
         imgUrl: 'https://via.placeholder.com/150',
-        categoryID: 3,
-        sellerID: 1,
+        category_id: 3,
+        seller_id: 1,
       },
     ],
   });

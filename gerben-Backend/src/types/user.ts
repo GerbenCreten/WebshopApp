@@ -1,7 +1,6 @@
 import type { Entity, ListResponse } from './common';
 
 export interface User extends Entity {
-  userID: number;
   role: string;
   firstName: string;
   lastName: string;

@@ -1,7 +1,6 @@
 import type { Entity, ListResponse } from './common';
 
 export interface Category extends Entity {
-  id : number;
   name: string;
   description: string;
   imgUrl: string | null;
