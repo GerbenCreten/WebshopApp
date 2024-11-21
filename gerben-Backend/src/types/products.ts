@@ -26,7 +26,7 @@ export interface CreateProductRequest extends ProductCreateInput {}
 export interface CreateProductRequest extends ProductCreateInput {}
 export interface UpdateProductRequest extends ProductUpdateInput {}
 
-export interface GetAllCategoriesResponse extends ListResponse<Product> {}
+export interface GetAllProductsResponse extends ListResponse<Product> {}
 export interface GetProductByIdResponse extends Product {}
 export interface CreateProductResponse extends GetProductByIdResponse {}
 export interface UpdateProductResponse extends GetProductByIdResponse {}
