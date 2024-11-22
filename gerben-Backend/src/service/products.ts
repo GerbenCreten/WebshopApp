@@ -5,27 +5,58 @@ import type { Product } from '@prisma/client';
 import type { ProductUpdateInput } from '../types/products';
 
 // get functions 
+const PRODUCT_SELECT= {
+  id: true,
+  name: true,
+  description: true,
+  price: true,
+  imgUrl: true,
+  category: {
+    select: {
+      id: true,
+      categoryName: true,
+      description: true,
+    },
+  },
+  seller: {
+    select: {
+      id: true,
+      firstName: true,
+      email: true,
+      role: true,
+    },
+  },
+};
 
 export const getAll = async (): Promise<Product[]> => {
-  const logger = getLogger();
-  logger.info('Getting all products');
-  const products = await prisma.product.findMany();
-  logger.info(`Found ${products.length} products`);
-  return products;
+  const products = await prisma.product.findMany({
+    select: PRODUCT_SELECT,
+  });
+
+  return products.map((product) => ({
+    ...product,
+    category_id: product.category.id,
+    seller_id: product.seller.id,
+  }));
 };
 
 export const getById = async (id: number): Promise<Product> => {
   const product = await prisma.product.findUnique({
     where: {
-      productID: id,
+      id,
     },
+    select: PRODUCT_SELECT,
   });
 
   if (!product) {
     throw new Error('No place with this id exists');
   }
 
-  return product;
+  return {
+    ...product,
+    category_id: product.category.id,
+    seller_id: product.seller.id,
+  };
 };
 
 // update functions
@@ -38,7 +69,7 @@ export const updateById = async (id: number, changes: ProductUpdateInput): Promi
 
   return prisma.product.update({
     where: {
-      productID: id,
+      id: id,
     },
     data: updatedChanges,
   });
@@ -49,7 +80,7 @@ export const updateById = async (id: number, changes: ProductUpdateInput): Promi
 export const deleteById = async (id: number) => {
   return prisma.product.delete({
     where: {
-      productID: id,
+      id: id,
     },
   });
 };

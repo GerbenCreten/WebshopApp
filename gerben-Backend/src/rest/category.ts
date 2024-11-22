@@ -20,12 +20,10 @@ const getAllCategories = async (ctx: KoaContext<GetAllCategoriesResponse>) => {
 };
 
 const getCategoryById = async (ctx: KoaContext<GetCategoryByIdResponse, IdParams>) => {
-  const id = parseInt(ctx.params.id);
-  ctx.body = await categoryService.getById(id);
+  ctx.body = await categoryService.getById(Number(ctx.params.id));
 };
 const getProductsByCategoryID = async (ctx: Context) => {
-  const id = parseInt(ctx.params.id);
-  ctx.body = await categoryService.getProductsByCategoryID(id);
+  ctx.body = await categoryService.getProductsByCategoryID(Number(ctx.params.id));
 };
 
 export default (parent: Router) => {

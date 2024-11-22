@@ -14,21 +14,25 @@ import type { IdParams } from '../types/common';
 import type { KoaContext } from '../types/koa';
 
 const getAllProducts = async (ctx: KoaContext<GetAllProductsResponse>) => {
-  getLogger().info('Getting all products');
-  const products = await productService.getAll();
   ctx.body = {
-    items: products,
+    items: await productService.getAll(),
   };
 };
 
 const getProductById = async (ctx: KoaContext<GetProductByIdResponse>) => {
-  const id = parseInt(ctx.params.id);
-  ctx.body =  await productService.getById(id);
+  ctx.body =  await productService.getById(Number(ctx.params.id));
 };
 const createProduct = async (ctx: KoaContext<CreateProductResponse, null, CreateProductRequest>) => {
-  const product = ctx.request.body;
-  ctx.status = 201;
-  ctx.body = await productService.create(ctx.request.body);
+  const newProduct = await productService.create({
+    ...ctx.request.body,
+    name: ctx.request.body.name,
+    description: ctx.request.body.description,
+    price: Number(ctx.request.body.price),
+    imgUrl: ctx.request.body.imgUrl ?? undefined,
+    category_id: Number(ctx.request.body.category_id),
+    seller_id: Number(ctx.request.body.seller_id),
+  });
+  ctx.body = newProduct;
 };
 
 export default (parent: Router) => {

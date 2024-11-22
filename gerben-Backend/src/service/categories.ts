@@ -9,7 +9,7 @@ export const getAll = async (): Promise<Category[]> => {
 export const getById = async (id: number): Promise<Category> => {
   const category = await prisma.category.findUnique({
     where: {
-      categoryID: id,
+      id: id,
     },
   });
 
@@ -19,10 +19,10 @@ export const getById = async (id: number): Promise<Category> => {
 
   return category;
 };
-export const getProductsByCategoryID = async (categoryId: number): Promise<Product[]> => {
+export const getProductsByCategoryID = async (id: number): Promise<Product[]> => {
   const products = await prisma.product.findMany({
     where: {
-      categoryID: categoryId,
+      category_id: id,
     },
   });
 
@@ -40,7 +40,7 @@ export const updateById = async (
   changes: Category): Promise<Category> => {
   return prisma.category.update({
     where: {
-      categoryID: id,
+      id: id,
     },
     data: changes,
   });
@@ -48,11 +48,10 @@ export const updateById = async (
 
 // delete functions
 
-export const deleteById = async (id
-: number): Promise<Category> => {
+export const deleteById = async (id: number): Promise<Category> => {
   return prisma.category.delete({
     where: {
-      categoryID: id,
+      id: id,
     },
   });
 };

@@ -119,7 +119,7 @@ async function main() {
   await prisma.product.createMany({
     data: [
       {
-        productID: 1,
+        id: 1,
         name: 'Smartphone',
         description: 'Latest model smartphone',
         price: 699.99,
@@ -128,7 +128,7 @@ async function main() {
         seller_id: 1,
       },
       {
-        productID: 2,
+        id: 2,
         name: 'Laptop',
         description: 'High performance laptop',
         price: 1299.99,
@@ -137,7 +137,7 @@ async function main() {
         seller_id: 2,
       },
       {
-        productID: 3,
+        id: 3,
         name: 'T-shirt',
         description: 'Comfortable cotton t-shirt',
         price: 19.99,
@@ -146,7 +146,7 @@ async function main() {
         seller_id: 3,
       },
       {
-        productID: 4,
+        id: 4,
         name: 'Blender',
         description: 'Powerful kitchen blender',
         price: 49.99,
@@ -155,7 +155,7 @@ async function main() {
         seller_id: 4,
       },
       {
-        productID: 5,
+        id: 5,
         name: 'Novel',
         description: 'Bestselling fiction novel',
         price: 14.99,
