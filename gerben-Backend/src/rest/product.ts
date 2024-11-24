@@ -35,6 +35,18 @@ const createProduct = async (ctx: KoaContext<CreateProductResponse, null, Create
   ctx.body = newProduct;
 };
 
+const updateProduct = async (ctx: KoaContext<UpdateProductResponse, IdParams, UpdateProductRequest>) => {
+  ctx.body = await productService.updateById(Number(ctx.params.id), {
+    ...ctx.request.body,
+    name: ctx.request.body.name,
+    description: ctx.request.body.description,
+    price: Number(ctx.request.body.price),
+    imgUrl: ctx.request.body.imgUrl ?? undefined,
+    category_id: Number(ctx.request.body.category_id),
+    seller_id: Number(ctx.request.body.seller_id),
+  });
+};
+
 export default (parent: Router) => {
   const router = new Router({
     prefix: '/products',

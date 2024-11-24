@@ -3,6 +3,7 @@ import { getLogger } from './core/logging';
 import installRest from './rest';
 
 import bodyParser from 'koa-bodyparser';
+import type { GerbenBackendAppContext, GerbenBackendAppState } from './types/koa';
 
 import config from 'config';
 import koaCors from '@koa/cors';
@@ -10,8 +11,8 @@ import { initializeData, shutDownData } from './data';
 const CORS_ORIGINS = config.get<string[]>('cors.origins'); // 👈 2
 const CORS_MAX_AGE = config.get<number>('cors.maxAge');
 
-async function main() {
-  const app = new Koa();
+async function main(): Promise<void> {
+  const app = new Koa<GerbenBackendAppState, GerbenBackendAppContext>();
 
   app.use(
     koaCors({

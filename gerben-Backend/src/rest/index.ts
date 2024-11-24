@@ -1,12 +1,12 @@
 import Router from '@koa/router';
-import type { BudgetAppContext, BudgetAppState, KoaApplication } from '../types/koa';
+import type { GerbenBackendAppContext, GerbenBackendAppState, KoaApplication } from '../types/koa';
 import installCategoryRouter from './category';
 import installProductRouter from './product';
 import installHealthRouter from './health';
 import { getLogger } from '../core/logging';
 
 export default (app: KoaApplication) => {
-  const router = new Router<BudgetAppState, BudgetAppContext>({
+  const router = new Router<GerbenBackendAppState, GerbenBackendAppContext>({
     prefix: '/api',
   });
   getLogger().info('Installing routes...');
