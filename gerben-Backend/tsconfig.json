@@ -20,7 +20,7 @@
   },
   "include": [
     "**/*.ts"
-  ],
+, "__test__/rest/product.spec.ts"  ],
   "exclude": [
     "test"
   ]

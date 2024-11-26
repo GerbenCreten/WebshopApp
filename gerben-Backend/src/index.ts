@@ -1,39 +1,22 @@
-import Koa from 'koa';
-import { getLogger } from './core/logging';
-import installRest from './rest';
+import createServer from './createServer';
 
-import bodyParser from 'koa-bodyparser';
-import type { GerbenBackendAppContext, GerbenBackendAppState } from './types/koa';
+async function main() {
 
-import config from 'config';
-import koaCors from '@koa/cors';
-import { initializeData, shutDownData } from './data';
-const CORS_ORIGINS = config.get<string[]>('cors.origins'); // 👈 2
-const CORS_MAX_AGE = config.get<number>('cors.maxAge');
+  try {
+    const server = await createServer(); 
+    await server.start(); 
 
-async function main(): Promise<void> {
-  const app = new Koa<GerbenBackendAppState, GerbenBackendAppContext>();
+    async function onClose() {
+      await server.stop(); 
+      process.exit(0); 
+    }
 
-  app.use(
-    koaCors({
-      origin: (ctx) => {
-        if (CORS_ORIGINS.indexOf(ctx.request.header.origin!) !== -1) {
-          return ctx.request.header.origin!;
-        }
-        return CORS_ORIGINS[0] || ''; 
-      },
-      allowHeaders: ['Accept', 'Content-Type', 'Authorization'],
-      maxAge: CORS_MAX_AGE, // 👈 8
-    }),
-  );
-  await initializeData();
-  app.use(bodyParser());
-  
-  installRest(app);
-
-  app.listen(9000, () => {
-    getLogger().info('🚀 Server listening on http://localhost:9000');
-  });
+    process.on('SIGTERM', onClose);
+    process.on('SIGQUIT', onClose);
+  } catch (error) {
+    console.log('\n', error); 
+    process.exit(-1); 
+  }
 }
-main();
 
+main(); 

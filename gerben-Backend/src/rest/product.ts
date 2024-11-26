@@ -17,6 +17,7 @@ const getAllProducts = async (ctx: KoaContext<GetAllProductsResponse>) => {
   ctx.body = {
     items: await productService.getAll(),
   };
+  ctx.status = 200;
 };
 
 const getProductById = async (ctx: KoaContext<GetProductByIdResponse>) => {
