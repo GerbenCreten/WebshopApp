@@ -1,7 +1,5 @@
 import Router from '@koa/router';
-import type { Context } from 'koa';
 import * as productService from '../service/products';
-import { getLogger } from '../core/logging';
 import type {
   CreateProductRequest,
   CreateProductResponse,

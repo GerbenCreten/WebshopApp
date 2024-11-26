@@ -3,12 +3,12 @@ import type { Context } from 'koa';
 import * as categoryService from '../service/categories';
 
 import type {
-  CreateCategoryRequest,
-  CreateCategoryResponse,
+  // CreateCategoryRequest,
+  // CreateCategoryResponse,
   GetAllCategoriesResponse,
   GetCategoryByIdResponse,
-  UpdateCategoryRequest,
-  UpdateCategoryResponse,
+  // UpdateCategoryRequest,
+  // UpdateCategoryResponse,
 } from '../types/categories';
 import type { IdParams } from '../types/common';
 import type { KoaContext } from '../types/koa';
