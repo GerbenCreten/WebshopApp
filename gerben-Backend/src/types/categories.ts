@@ -1,13 +1,13 @@
 import type { Entity, ListResponse } from './common';
 
 export interface Category extends Entity {
-  categoryName: string;
+  name: string;
   description: string;
   imgUrl: string | null;
 }
 
 export interface CategoryCreateInput {
-  categoryName: string;
+  name: string;
   description: string;
   imgUrl: string | null;
 }

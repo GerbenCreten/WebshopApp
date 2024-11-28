@@ -1,3 +1,4 @@
+// src/data/schema.prisma
 generator client {
   provider = "prisma-client-js"
 }
@@ -12,8 +13,7 @@ model User {
   
   id       Int          @id @default(autoincrement()) @db.UnsignedInt
   role       String     @default("user")
-  firstName  String     @db.VarChar(255)
-  lastName   String     @db.VarChar(255)
+  name      String     @db.VarChar(255)
   email      String     @db.VarChar(255)
   //password String  @db.VarChar(255)
   huisnummer Int    @db.UnsignedInt
@@ -55,9 +55,9 @@ model Product {
   price       Float     @db.Float
   imgUrl      String  @db.VarChar(255)
   category_id  Int    @db.UnsignedInt
-  seller_id    Int   @db.UnsignedInt
+  user_id    Int   @db.UnsignedInt
   category    Category       @relation(fields: [category_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_product_category_id")
-  seller      User           @relation(fields: [seller_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_product_user")
+  user      User           @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_product_user")
   orderProducts OrderProduct[]
 }
 
@@ -65,7 +65,7 @@ model Category {
   @@map("category")
 
   id       Int          @id @default(autoincrement()) @db.UnsignedInt
-  categoryName       String     @db.VarChar(255)
+  name       String     @db.VarChar(255)
   description        String   @db.VarChar(255)
   imgUrl             String   @db.VarChar(255)
   products           Product[]

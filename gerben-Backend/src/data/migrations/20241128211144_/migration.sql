@@ -2,8 +2,7 @@
 CREATE TABLE `user` (
     `id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
     `role` VARCHAR(191) NOT NULL DEFAULT 'user',
-    `firstName` VARCHAR(255) NOT NULL,
-    `lastName` VARCHAR(255) NOT NULL,
+    `name` VARCHAR(255) NOT NULL,
     `email` VARCHAR(255) NOT NULL,
     `huisnummer` INTEGER UNSIGNED NOT NULL,
     `straat` VARCHAR(255) NOT NULL,
@@ -40,7 +39,7 @@ CREATE TABLE `product` (
     `price` FLOAT NOT NULL,
     `imgUrl` VARCHAR(255) NOT NULL,
     `category_id` INTEGER UNSIGNED NOT NULL,
-    `seller_id` INTEGER UNSIGNED NOT NULL,
+    `user_id` INTEGER UNSIGNED NOT NULL,
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -48,7 +47,7 @@ CREATE TABLE `product` (
 -- CreateTable
 CREATE TABLE `category` (
     `id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
-    `categoryName` VARCHAR(255) NOT NULL,
+    `name` VARCHAR(255) NOT NULL,
     `description` VARCHAR(255) NOT NULL,
     `imgUrl` VARCHAR(255) NOT NULL,
 
@@ -68,4 +67,4 @@ ALTER TABLE `order_product` ADD CONSTRAINT `fk_orderproduct_product` FOREIGN KEY
 ALTER TABLE `product` ADD CONSTRAINT `fk_product_category_id` FOREIGN KEY (`category_id`) REFERENCES `category`(`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
 
 -- AddForeignKey
-ALTER TABLE `product` ADD CONSTRAINT `fk_product_user` FOREIGN KEY (`seller_id`) REFERENCES `user`(`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;
+ALTER TABLE `product` ADD CONSTRAINT `fk_product_user` FOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON DELETE NO ACTION ON UPDATE NO ACTION;

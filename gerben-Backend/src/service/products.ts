@@ -1,11 +1,11 @@
-// import { PRODUCT_DATA } from '../data/mock_data';
+// src/service/products.ts
 import { prisma } from '../data'; 
-import { getLogger } from '../core/logging';
 import type { Product } from '@prisma/client';
 import type { ProductUpdateInput } from '../types/products';
+import type { ProductWithDetails } from '../types/products';
 
 // get functions 
-const PRODUCT_SELECT= {
+const PRODUCT_SELECT = {
   id: true,
   name: true,
   description: true,
@@ -14,33 +14,24 @@ const PRODUCT_SELECT= {
   category: {
     select: {
       id: true,
-      categoryName: true,
-      description: true,
+      name: true,
     },
   },
-  seller: {
+  user: {
     select: {
       id: true,
-      firstName: true,
-      email: true,
-      role: true,
+      name: true,
     },
   },
 };
 
-export const getAll = async (): Promise<Product[]> => {
-  const products = await prisma.product.findMany({
+export const getAll = async (): Promise<ProductWithDetails[]> => {
+  return prisma.product.findMany({
     select: PRODUCT_SELECT,
   });
-
-  return products.map((product) => ({
-    ...product,
-    category_id: product.category.id,
-    seller_id: product.seller.id,
-  }));
 };
 
-export const getById = async (id: number): Promise<Product> => {
+export const getById = async (id: number): Promise<ProductWithDetails> => {
   const product = await prisma.product.findUnique({
     where: {
       id,
@@ -49,14 +40,10 @@ export const getById = async (id: number): Promise<Product> => {
   });
 
   if (!product) {
-    throw new Error('No place with this id exists');
+    throw new Error('No product with this id exists');
   }
 
-  return {
-    ...product,
-    category_id: product.category.id,
-    seller_id: product.seller.id,
-  };
+  return product;
 };
 
 // update functions

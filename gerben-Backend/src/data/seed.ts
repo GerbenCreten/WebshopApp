@@ -8,8 +8,7 @@ async function main() {
       {
         id: 1,
         email: 'alice@gmail.com',
-        firstName: 'Alice',
-        lastName: 'Smith',
+        name: 'alicesmith',
         huisnummer: 1,
         straat: 'Kerkstraat',
         postcode: '1234AB',
@@ -19,8 +18,7 @@ async function main() {
       {
         id: 2,
         email: 'bob@gmail.com',
-        firstName: 'Bob',
-        lastName: 'Peeters',
+        name: 'bobsmith',
         huisnummer: 10,
         straat: 'Hoogstraat',
         postcode: '2000',
@@ -30,8 +28,7 @@ async function main() {
       {
         id: 3,
         email: 'charlotte@gmail.com',
-        firstName: 'Charlotte',
-        lastName: 'Dubois',
+        name: 'charlottesmith',
         huisnummer: 22,
         straat: 'Nieuwstraat',
         postcode: '1000',
@@ -41,8 +38,7 @@ async function main() {
       {
         id: 4,
         email: 'david@gmail.com',
-        firstName: 'David',
-        lastName: 'Vermeulen',
+        name: 'davidsmith',
         huisnummer: 5,
         straat: 'Stationsstraat',
         postcode: '3000',
@@ -55,62 +51,62 @@ async function main() {
     data: [
       {
         id: 1,
-        categoryName: 'Electronics',
+        name: 'Electronics',
         description: 'Electronic devices',
         imgUrl: 'https://via.placeholder.com/150',
 
       },
       {
         id: 2,
-        categoryName: 'Clothing',
+        name: 'Clothing',
         description: 'Clothing items',
         imgUrl: 'https://via.placeholder.com/150',
       },
       {
         id: 3,
-        categoryName: 'Books',
+        name: 'Books',
         description: 'Books and literature',
         imgUrl: 'https://via.placeholder.com/150',
       },
       {
         id: 4,
-        categoryName: 'Home Appliances',
+        name: 'Home Appliances',
         description: 'Appliances for home use',
         imgUrl: 'https://via.placeholder.com/150',
       },
       {
         id: 5,
-        categoryName: 'Toys',
+        name: 'Toys',
         description: 'Toys and games',
         imgUrl: 'https://via.placeholder.com/150',
       },
       {
         id: 6,
-        categoryName: 'Sports',
+        name: 'Sports',
         description: 'Sporting goods',
         imgUrl: 'https://via.placeholder.com/150',
       },
       {
         id: 7,
-        categoryName: 'Beauty',
+        name: 'Beauty',
         description: 'Beauty and personal care products',
         imgUrl: 'https://via.placeholder.com/150',
       },
       {
         id: 8,
-        categoryName: 'Automotive',
+        name: 'Automotive',
         description: 'Automotive parts and accessories',
         imgUrl: 'https://via.placeholder.com/150',
       },
       {
         id: 9,
-        categoryName: 'Furniture',
+        name: 'Furniture',
         description: 'Home and office furniture',
         imgUrl: 'https://via.placeholder.com/150',
       },
       {
         id: 10,
-        categoryName: 'Garden',
+        name: 'Garden',
         description: 'Garden tools and accessories',
         imgUrl: 'https://via.placeholder.com/150',
       },
@@ -125,7 +121,7 @@ async function main() {
         price: 699.99,
         imgUrl: 'https://via.placeholder.com/150',
         category_id: 1,
-        seller_id: 1,
+        user_id: 1,
       },
       {
         id: 2,
@@ -134,7 +130,7 @@ async function main() {
         price: 1299.99,
         imgUrl: 'https://via.placeholder.com/150',
         category_id: 1,
-        seller_id: 2,
+        user_id: 2,
       },
       {
         id: 3,
@@ -143,7 +139,7 @@ async function main() {
         price: 19.99,
         imgUrl: 'https://via.placeholder.com/150',
         category_id: 2,
-        seller_id: 3,
+        user_id: 3,
       },
       {
         id: 4,
@@ -152,7 +148,7 @@ async function main() {
         price: 49.99,
         imgUrl: 'https://via.placeholder.com/150',
         category_id: 4,
-        seller_id: 4,
+        user_id: 4,
       },
       {
         id: 5,
@@ -161,7 +157,7 @@ async function main() {
         price: 14.99,
         imgUrl: 'https://via.placeholder.com/150',
         category_id: 3,
-        seller_id: 1,
+        user_id: 1,
       },
     ],
   });
