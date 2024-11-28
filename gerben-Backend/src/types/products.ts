@@ -6,7 +6,7 @@ export interface Product extends Entity {
   name: string;
   description: string;
   price: number;
-  imgUrl: string | undefined;
+  imgUrl: string;
   user: Pick<User, 'id' | 'name'>;
   category: Pick<Category, 'id' | 'name'>;
 }
@@ -15,7 +15,7 @@ export interface ProductCreateInput {
   name: string;
   description: string;
   price: number;
-  imgUrl: string | null;
+  imgUrl: string;
   category_id: number;
   user_id: number;
 }
@@ -27,11 +27,10 @@ export interface UpdateProductRequest extends ProductUpdateInput {}
 
 export interface GetAllProductsResponse extends ListResponse<Product> {}
 export interface GetProductByIdResponse extends Product {}
-export interface CreateProductResponse extends GetProductByIdResponse {}
-export interface UpdateProductResponse extends GetProductByIdResponse {}
+export interface CreateProductResponse extends ProductWithDetails {}
+export interface UpdateProductResponse extends ProductWithDetails {}
 
-export type ProductWithDetails = {
-  id: number;
+export interface ProductWithDetails  extends Entity {
   name: string;
   description: string;
   price: number;

@@ -23,17 +23,26 @@ const getProductById = async (ctx: KoaContext<GetProductByIdResponse, IdParams>)
   ctx.body = await productService.getById(Number(ctx.params.id));
 };
 
-const createProduct = async (ctx: KoaContext<CreateProductResponse, null, CreateProductRequest>) => {
-  const newProduct = await productService.create({
-    ...ctx.request.body,
-    name: ctx.request.body.name,
-    description: ctx.request.body.description,
-    price: Number(ctx.request.body.price),
-    imgUrl: ctx.request.body.imgUrl ?? undefined,
-    category_id: Number(ctx.request.body.category_id),
-    user_id: Number(ctx.request.body.user_id),
-  });
-  ctx.body = newProduct;
+const createProduct = async (ctx: KoaContext<CreateProductResponse, void, CreateProductRequest>) => {
+  try {
+    const newProduct = await productService.create({
+      id: 0, // Assuming id is auto-generated and will be replaced by the actual id
+      ...ctx.request.body,
+      name: ctx.request.body.name,
+      description: ctx.request.body.description,
+      price: Number(ctx.request.body.price),
+      imgUrl: ctx.request.body.imgUrl ?? '',
+      category_id: Number(ctx.request.body.category_id),
+      user_id: Number(ctx.request.body.user_id),
+    });
+
+    ctx.status = 201;
+    ctx.body = newProduct;
+  } catch (error) {
+    console.error('Error creating product:', error);
+    ctx.status = 500;
+    ctx.body = { error: 'Internal Server Error' };
+  }
 };
 
 const updateProduct = async (ctx: KoaContext<UpdateProductResponse, IdParams, UpdateProductRequest>) => {

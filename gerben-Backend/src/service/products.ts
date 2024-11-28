@@ -75,7 +75,12 @@ export const deleteById = async (id: number) => {
 // create functions
 
 export const create = async (product: Product): Promise<Product> => {
-  return prisma.product.create({
-    data: product,
-  });
+  try {
+    return await prisma.product.create({
+      data: product,
+    });
+  } catch (error) {
+    console.error('Error creating product in database:', error);
+    throw new Error('Failed to create product');
+  }
 };
