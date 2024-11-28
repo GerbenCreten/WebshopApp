@@ -14,6 +14,7 @@ export default (app: KoaApplication) => {
   installHealthRouter(router);
   installProductRouter(router);
   getLogger().info('Routes installed.');
-  app.use(router.routes())
+  app
+    .use(router.routes())
     .use(router.allowedMethods());
 };

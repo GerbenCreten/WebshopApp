@@ -19,7 +19,7 @@ const getAllProducts = async (ctx: KoaContext<GetAllProductsResponse>) => {
   ctx.status = 200;
 };
 
-const getProductById = async (ctx: KoaContext<GetProductByIdResponse>) => {
+const getProductById = async (ctx: KoaContext<GetProductByIdResponse, IdParams>) => {
   ctx.body = await productService.getById(Number(ctx.params.id));
 };
 
@@ -48,13 +48,16 @@ const updateProduct = async (ctx: KoaContext<UpdateProductResponse, IdParams, Up
   });
 };
 
-const router = new Router({
-  prefix: '/products',
-});
+export default (parent: Router) => {
+  const router = new Router({
+    prefix: '/products',
+  });
+    
+  router.get('/', getAllProducts);
+  router.get('/:id', getProductById);
+  router.post('/', createProduct);
+    
+  parent.use(router.routes())
+    .use(router.allowedMethods());
+};
 
-router.get('/', getAllProducts);
-router.get('/:id', getProductById);
-router.post('/', createProduct);
-router.put('/:id', updateProduct);
-
-export default router;
