@@ -136,8 +136,7 @@ describe('Products', () => {
             id: 2,
             name: 'bobsmith',
           },
-        },
-      
+        },    
       ]);
     });
   });
