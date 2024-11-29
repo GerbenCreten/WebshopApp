@@ -3,6 +3,8 @@ import createServer from '../../src/createServer'; // 👈 1
 import type { Server } from '../../src/createServer'; // 👈 3
 //import product from '../../src/rest/product';
 import { prisma } from '../../src/data';
+// import { before } from 'node:test';
+// import { after } from 'node:test';
 // Test data
 const data = {
   products: [
@@ -81,26 +83,30 @@ const dataToDelete = {
 describe('Products', () => {
   let server: Server;
   let request: supertest.Agent;
-
   beforeAll(async () => {
-    server = await createServer(); // 👈 5
-    request = supertest(server.getApp().callback()); 
+    server = await createServer();
+    request = supertest(server.getApp().callback());
     await prisma.user.createMany({data : data.users});
     await prisma.category.createMany({data : data.categories});
-    await prisma.product.createMany({data : data.products});
-
   });
 
   afterAll(async () => {
-    await prisma.product.deleteMany({where : {id : {in : dataToDelete.products}}});
     await prisma.user.deleteMany({where : {id : {in : dataToDelete.users}}});
     await prisma.category.deleteMany({where : {id : {in : dataToDelete.categories}}});
     await server.stop();
-
   });
 
   const url = '/api/products'; 
+  // getall
   describe('GET /api/products', () => {
+    beforeAll(async () => {
+      await prisma.product.createMany({data : data.products});
+  
+    });
+  
+    afterAll(async () => {
+      await prisma.product.deleteMany({where : {id : {in : dataToDelete.products}}});
+    });
     it('should 200 and return all products', async () => {
       const response = await request.get(url); 
       expect(response.status).toBe(200); 
@@ -139,5 +145,126 @@ describe('Products', () => {
         },    
       ]);
     });
+  });
+  // get by id
+  describe('GET /api/products/:id', () => {
+    beforeAll(async () => {
+      await prisma.product.createMany({data : data.products});
+  
+    });
+  
+    afterAll(async () => {
+      await prisma.product.deleteMany({where : {id : {in : dataToDelete.products}}});
+
+    });
+    it('should 200 and return a product', async () => {
+      const response = await request.get(`${url}/1`); 
+      expect(response.status).toBe(200); 
+      expect(response.body).toEqual({
+        id: 1,
+        name: 'Product 1',
+        description: 'Description for product 1',
+        price: 10.0,
+        imgUrl: 'http://example.com/product1.jpg',
+        category: {
+          id: 1,
+          name: 'Electronics',
+        },
+        user: {
+          id: 1,
+          name: 'alicesmith',
+        },
+      });
+    });
+    // it('should 404 if product not found', async () => {
+    //   const response = await request.get(`${url}/999`); 
+    //   expect(response.status).toBe(404); 
+    // });
+
+    //post
+    describe('POST /api/products', () => {
+
+      afterAll(async () => {
+        await prisma.product.deleteMany({});
+      });
+      it('should 201 and create a product', async () => {
+        const newProduct = {
+          id: 10,
+          name: 'Product 3',
+          description: 'Description for product 3',
+          price: 30.0,
+          imgUrl: 'http://example.com/product3.jpg',
+          category_id: 1,
+          user_id: 1,
+        };
+        const response = await request.post(url).send(newProduct); 
+        expect(response.status).toBe(201); 
+        expect(response.body).toEqual({
+          id: 10,
+          name: 'Product 3',
+          description: 'Description for product 3',
+          price: 30.0,
+          imgUrl: 'http://example.com/product3.jpg',
+          category_id: 1,
+          user_id: 1,
+        });
+      });
+
+      it('should 201 and create a product without an ID', async () => {
+        const newProduct = {
+          name: 'Product 4',
+          description: 'Description for product 4',
+          price: 40.0,
+          imgUrl: 'http://example.com/product4.jpg',
+          category_id: 1,
+          user_id: 1,
+        };
+        const response = await request.post(url).send(newProduct); 
+        expect(response.status).toBe(201); 
+        expect(response.body).toEqual({
+          id: expect.any(Number),
+          name: 'Product 4',
+          description: 'Description for product 4',
+          price: 40.0,
+          imgUrl: 'http://example.com/product4.jpg',
+          category_id: 1,
+          user_id: 1,
+        });
+      });
+    });
+
+    //put
+    describe('PUT /api/products/:id', () => {
+      beforeAll(async () => {
+        await prisma.product.createMany({data : data.products});
+    
+      });
+    
+      afterAll(async () => {
+        await prisma.product.deleteMany({where : {id : {in : dataToDelete.products}}});
+      });
+      it('should 200 and update a product', async () => {
+        const updatedProduct = {
+          name: 'Product 1 Updated',
+          description: 'Description for product 1 updated',
+          price: 15.0,
+          imgUrl: 'http://example.com/product1-updated.jpg',
+          category_id: 2,
+          user_id: 2,
+        };
+        const response = await request.put(`${url}/1`).send(updatedProduct); 
+        expect(response.status).toBe(200); 
+        expect(response.body).toEqual({
+          id: 1,
+          name: 'Product 1 Updated',
+          description: 'Description for product 1 updated',
+          price: 15.0,
+          imgUrl: 'http://example.com/product1-updated.jpg',
+          category_id: 2,
+          user_id: 2,
+        });
+      });
+    });
+
   });
 });
