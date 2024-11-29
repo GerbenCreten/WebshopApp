@@ -1,0 +1,101 @@
+import supertest from 'supertest'; // 👈 1
+import createServer from '../../src/createServer'; // 👈 1
+import type { Server } from '../../src/createServer';
+import { prisma } from '../../src/data';
+
+const data = {
+  categories: [
+    {
+      id: 1,
+      name: 'Electronics',
+      description: 'Electronic devices',
+      imgUrl: 'https://via.placeholder.com/150',
+    },
+    {
+      id: 2,
+      name: 'Clothing',
+      description: 'Clothing items',
+      imgUrl: 'https://via.placeholder.com/150',
+    },
+    {
+      id: 3,
+      name: 'Books',
+      description: 'Books and literature',
+      imgUrl: 'https://via.placeholder.com/150',
+    }],
+};
+const dataToDelete = {
+  categories: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+};
+
+describe('Categories', () => {
+  let server: Server;
+  let request: supertest.Agent;
+  const url = '/api/categories'; 
+
+  beforeAll(async () => {
+    server = await createServer();
+    request = supertest(server.getApp().callback());
+  });
+  afterAll(async () => {
+    await server.stop();
+  });
+
+  describe('GET /api/categories', () => {
+    beforeAll(async () => {
+      await prisma.category.createMany({data : data.categories});
+    });
+    
+    afterAll(async () => {
+      await prisma.category.deleteMany({where : {id : {in : dataToDelete.categories}}});
+    });
+    
+    it('should 200 and return all categories', async () => {
+      const response = await request.get(url); 
+      expect(response.status).toBe(200); 
+      expect(response.body.items).toHaveLength(3);
+        
+      expect(response.body.items).toEqual([
+        {
+          id: 1,
+          name: 'Electronics',
+          description: 'Electronic devices',
+          imgUrl: 'https://via.placeholder.com/150',
+        },
+        {
+          id: 2,
+          name: 'Clothing',
+          description: 'Clothing items',
+          imgUrl: 'https://via.placeholder.com/150',
+        },
+        {
+          id: 3,
+          name: 'Books',
+          description: 'Books and literature',
+          imgUrl: 'https://via.placeholder.com/150',
+        },
+      ]);
+    });
+
+  });
+
+  describe('POST /api/categories', () => {
+    afterAll(async () => {
+      await prisma.category.deleteMany({where : {id : {in : dataToDelete.categories}}});
+    });
+    it('should 201 and return the created category', async () => {
+      const newCategory = {
+        name: 'New Category',
+        description: 'New Category Description',
+        imgUrl: 'https://via.placeholder.com/150',
+      };
+      const response = await request.post(url).send(newCategory);
+      expect(response.status).toBe(201);
+      expect(response.body).toEqual({
+        id: 4,
+        ...newCategory,
+      });
+    });
+  });
+});
+

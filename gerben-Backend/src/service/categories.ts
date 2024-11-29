@@ -32,7 +32,12 @@ export const getProductsByCategoryID = async (id: number): Promise<Product[]> =>
 
   return products;
 };
-
+// create
+export const create = async (category: Category): Promise<Category> => {
+  return prisma.category.create({
+    data: category,
+  });
+};
 // update functions
 
 export const updateById = async (

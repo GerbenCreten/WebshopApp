@@ -3,8 +3,8 @@ import type { Context } from 'koa';
 import * as categoryService from '../service/categories';
 
 import type {
-  // CreateCategoryRequest,
-  // CreateCategoryResponse,
+  CreateCategoryRequest,
+  CreateCategoryResponse,
   GetAllCategoriesResponse,
   GetCategoryByIdResponse,
   // UpdateCategoryRequest,
@@ -17,6 +17,7 @@ const getAllCategories = async (ctx: KoaContext<GetAllCategoriesResponse>) => {
   ctx.body = {
     items: await categoryService.getAll(),
   };
+  ctx.status = 200;
 };
 
 const getCategoryById = async (ctx: KoaContext<GetCategoryByIdResponse, IdParams>) => {
@@ -24,6 +25,19 @@ const getCategoryById = async (ctx: KoaContext<GetCategoryByIdResponse, IdParams
 };
 const getProductsByCategoryID = async (ctx: Context) => {
   ctx.body = await categoryService.getProductsByCategoryID(Number(ctx.params.id));
+};
+
+const createCategory = async (ctx: KoaContext<CreateCategoryResponse, void, CreateCategoryRequest>) => {
+  const newCategory = await categoryService.create({
+    id: 0, // Assuming id is auto-generated and will be replaced by the actual id
+    ...ctx.request.body,
+    name: ctx.request.body.name,
+    description: ctx.request.body.description,
+    imgUrl: ctx.request.body.imgUrl ?? '',
+  });
+
+  ctx.status = 201;
+  ctx.body = newCategory;
 };
 
 export default (parent: Router) => {
@@ -34,6 +48,7 @@ export default (parent: Router) => {
   router.get('/', getAllCategories);
   router.get('/:id', getCategoryById);
   router.get('/:id/products', getProductsByCategoryID);
+  router.post('/', createCategory);
 
   parent.use(router.routes())
     .use(router.allowedMethods());
