@@ -3,6 +3,7 @@ import { prisma } from '../data';
 import type { Product } from '@prisma/client';
 import type { ProductUpdateInput } from '../types/products';
 import type { ProductWithDetails } from '../types/products';
+import { getLogger } from '../core/logging';
 
 // get functions 
 const PRODUCT_SELECT = {
@@ -51,7 +52,6 @@ export const getById = async (id: number): Promise<ProductWithDetails> => {
 export const updateById = async (id: number, changes: ProductUpdateInput): Promise<Product> => {
   const updatedChanges = {
     ...changes,
-    imgUrl: changes.imgUrl ?? undefined, // Ensure imgUrl is either a string or undefined
   } as any; // Type assertion to bypass type incompatibility
 
   return prisma.product.update({
@@ -73,14 +73,22 @@ export const deleteById = async (id: number) => {
 };
 
 // create functions
-
 export const create = async (product: Product): Promise<Product> => {
   try {
-    return await prisma.product.create({
-      data: product,
+    getLogger().info('Creating product:', product);
+    const createdProduct = await prisma.product.create({
+      data: {
+        name: product.name,
+        description: product.description,
+        price: product.price,
+        imgUrl: product.imgUrl,
+        category_id: product.category_id,
+        user_id: product.user_id,
+      },
     });
+    return createdProduct;
   } catch (error) {
-    console.error('Error creating product in database:', error);
+    getLogger().error('Error creating product:', error);
     throw new Error('Failed to create product');
   }
 };

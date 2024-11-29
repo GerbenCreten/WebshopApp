@@ -24,25 +24,19 @@ const getProductById = async (ctx: KoaContext<GetProductByIdResponse, IdParams>)
 };
 
 const createProduct = async (ctx: KoaContext<CreateProductResponse, void, CreateProductRequest>) => {
-  try {
-    const newProduct = await productService.create({
-      id: 0, // Assuming id is auto-generated and will be replaced by the actual id
-      ...ctx.request.body,
-      name: ctx.request.body.name,
-      description: ctx.request.body.description,
-      price: Number(ctx.request.body.price),
-      imgUrl: ctx.request.body.imgUrl ?? '',
-      category_id: Number(ctx.request.body.category_id),
-      user_id: Number(ctx.request.body.user_id),
-    });
+  const newProduct = await productService.create({
+    id: 0, // Assuming id is auto-generated and will be replaced by the actual id
+    ...ctx.request.body,
+    name: ctx.request.body.name,
+    description: ctx.request.body.description,
+    price: Number(ctx.request.body.price),
+    imgUrl: ctx.request.body.imgUrl ?? '',
+    category_id: Number(ctx.request.body.category_id),
+    user_id: Number(ctx.request.body.user_id),
+  });
 
-    ctx.status = 201;
-    ctx.body = newProduct;
-  } catch (error) {
-    console.error('Error creating product:', error);
-    ctx.status = 500;
-    ctx.body = { error: 'Internal Server Error' };
-  }
+  ctx.status = 201;
+  ctx.body = newProduct;
 };
 
 const updateProduct = async (ctx: KoaContext<UpdateProductResponse, IdParams, UpdateProductRequest>) => {
@@ -51,12 +45,11 @@ const updateProduct = async (ctx: KoaContext<UpdateProductResponse, IdParams, Up
     name: ctx.request.body.name,
     description: ctx.request.body.description,
     price: Number(ctx.request.body.price),
-    imgUrl: ctx.request.body.imgUrl ?? undefined,
+    imgUrl: ctx.request.body.imgUrl ?? '',
     category_id: Number(ctx.request.body.category_id),
     user_id: Number(ctx.request.body.user_id),
   });
 };
-
 export default (parent: Router) => {
   const router = new Router({
     prefix: '/products',
@@ -65,8 +58,8 @@ export default (parent: Router) => {
   router.get('/', getAllProducts);
   router.get('/:id', getProductById);
   router.post('/', createProduct);
+  router.put('/:id', updateProduct);
     
   parent.use(router.routes())
     .use(router.allowedMethods());
 };
-

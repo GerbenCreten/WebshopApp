@@ -19,7 +19,16 @@ export interface ProductCreateInput {
   category_id: number;
   user_id: number;
 }
+export interface CreateProductResponse {
+  name: string;
+  description: string;
+  price: number;
+  imgUrl: string;
+  category_id: number;
+  user_id: number;
+  error?: string;
 
+}
 export interface ProductUpdateInput extends ProductCreateInput {}
 
 export interface CreateProductRequest extends ProductCreateInput {}
@@ -27,8 +36,7 @@ export interface UpdateProductRequest extends ProductUpdateInput {}
 
 export interface GetAllProductsResponse extends ListResponse<Product> {}
 export interface GetProductByIdResponse extends Product {}
-export interface CreateProductResponse extends ProductWithDetails {}
-export interface UpdateProductResponse extends ProductWithDetails {}
+export interface UpdateProductResponse extends CreateProductResponse {}
 
 export interface ProductWithDetails  extends Entity {
   name: string;
