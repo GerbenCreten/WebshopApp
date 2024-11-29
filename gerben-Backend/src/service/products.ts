@@ -52,7 +52,7 @@ export const getById = async (id: number): Promise<ProductWithDetails> => {
 export const updateById = async (id: number, changes: ProductUpdateInput): Promise<Product> => {
   const updatedChanges = {
     ...changes,
-  } as any; // Type assertion to bypass type incompatibility
+  } as any;
 
   return prisma.product.update({
     where: {
@@ -78,6 +78,8 @@ export const create = async (product: Product): Promise<Product> => {
     getLogger().info('Creating product:', product);
     const createdProduct = await prisma.product.create({
       data: {
+        // id is optional
+        ...(product.id && { id: product.id }),
         name: product.name,
         description: product.description,
         price: product.price,

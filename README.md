@@ -60,7 +60,11 @@ Maak een .env bestand aan met
 
 ```
 NODE_ENV=production
+DATABASE_URL="mysql://root:root@localhost:3306/projectGerben"
 ```
+
+je kan ```root:root``` veranderen met ```naam_db:wachtwoord_db```
+Je kan ook de production bij NODE_ENV veranderen met Development
 
 Start de server dan met
 
@@ -70,4 +74,9 @@ yarn start:dev
 
 ## Testen
 
-> Schrijf hier hoe we de testen uitvoeren (.env bestanden aanmaken, commando's om uit te voeren...)
+Maak eerst een bestand toe in je root map genaamd .test.env
+
+```
+NODE_ENV=testing
+DATABASE_URL="mysql://root:root@localhost:3306/projectGerben"
+```
