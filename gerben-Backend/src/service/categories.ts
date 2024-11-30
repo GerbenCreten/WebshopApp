@@ -1,5 +1,6 @@
 import type { Category, Product } from '@prisma/client';
 import { prisma } from '../data';
+import { getLogger } from '../core/logging';
 
 export const getAll = async (): Promise<Category[]> => {
   const category = await prisma.category.findMany();
@@ -34,9 +35,21 @@ export const getProductsByCategoryID = async (id: number): Promise<Product[]> =>
 };
 // create
 export const create = async (category: Category): Promise<Category> => {
-  return prisma.category.create({
-    data: category,
-  });
+  try {
+    getLogger().info('Creating category:', category);
+    const createdCategory = await prisma.category.create({
+      data: {
+        ...(category.id && { id: category.id }),
+        name: category.name,
+        description: category.description,
+        imgUrl: category.imgUrl,
+      },
+    });
+    return createdCategory;
+  } catch (error) {
+    getLogger().error('Error creating category:', error);
+    throw new Error('Failed to create category');
+  }
 };
 // update functions
 
