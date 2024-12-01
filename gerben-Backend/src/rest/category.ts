@@ -40,6 +40,10 @@ const createCategory = async (ctx: KoaContext<CreateCategoryResponse, void, Crea
   ctx.body = newCategory;
 };
 
+const deleteCategory = async (ctx: KoaContext<void, IdParams>) => {
+  await categoryService.deleteById(Number(ctx.params.id));
+  ctx.status = 204;
+};
 export default (parent: Router) => {
   const router = new Router({
     prefix: '/categories',
@@ -49,7 +53,8 @@ export default (parent: Router) => {
   router.get('/:id', getCategoryById);
   router.get('/:id/products', getProductsByCategoryID);
   router.post('/', createCategory);
-
+  router.delete('/:id', deleteCategory);
+  
   parent.use(router.routes())
     .use(router.allowedMethods());
 };

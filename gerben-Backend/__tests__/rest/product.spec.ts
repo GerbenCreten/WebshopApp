@@ -265,6 +265,20 @@ describe('Products', () => {
         });
       });
     });
-
+    //delete
+    describe('DELETE /api/products/:id', () => {
+      beforeAll(async () => {
+        await prisma.product.createMany({data : data.products});
+    
+      });
+    
+      afterAll(async () => {
+        await prisma.product.deleteMany({where : {id : {in : dataToDelete.products}}});
+      });
+      it('should 204 and delete a product', async () => {
+        const response = await request.delete(`${url}/1`); 
+        expect(response.status).toBe(204); 
+      });
+    });
   });
 });

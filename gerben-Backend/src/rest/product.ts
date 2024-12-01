@@ -50,6 +50,12 @@ const updateProduct = async (ctx: KoaContext<UpdateProductResponse, IdParams, Up
     user_id: Number(ctx.request.body.user_id),
   });
 };
+
+const deleteProduct = async (ctx: KoaContext<void, IdParams>) => {
+  await productService.deleteById(Number(ctx.params.id));
+  ctx.status = 204;
+};
+
 export default (parent: Router) => {
   const router = new Router({
     prefix: '/products',
@@ -59,7 +65,8 @@ export default (parent: Router) => {
   router.get('/:id', getProductById);
   router.post('/', createProduct);
   router.put('/:id', updateProduct);
-    
+  router.delete('/:id', deleteProduct);
+
   parent.use(router.routes())
     .use(router.allowedMethods());
 };
