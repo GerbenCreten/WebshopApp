@@ -1,6 +1,7 @@
 import Router from '@koa/router';
 import type { Context } from 'koa';
 import * as categoryService from '../service/categories';
+import Joi from 'joi';
 
 import type {
   CreateCategoryRequest,
@@ -25,6 +26,12 @@ const getCategoryById = async (ctx: KoaContext<GetCategoryByIdResponse, IdParams
 };
 const getProductsByCategoryID = async (ctx: Context) => {
   ctx.body = await categoryService.getProductsByCategoryID(Number(ctx.params.id));
+};
+
+getCategoryById.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive().required(),
+  },
 };
 
 const createCategory = async (ctx: KoaContext<CreateCategoryResponse, void, CreateCategoryRequest>) => {
@@ -54,7 +61,7 @@ export default (parent: Router) => {
   router.get('/:id/products', getProductsByCategoryID);
   router.post('/', createCategory);
   router.delete('/:id', deleteCategory);
-  
+
   parent.use(router.routes())
     .use(router.allowedMethods());
 };
