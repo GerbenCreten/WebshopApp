@@ -65,7 +65,7 @@ model Category {
   @@map("category")
 
   id       Int          @id @default(autoincrement()) @db.UnsignedInt
-  name       String     @db.VarChar(255)
+  name       String     @db.VarChar(255)  @unique(map: "idx_category_name_unique")
   description        String   @db.VarChar(255)
   imgUrl             String   @db.VarChar(255)
   products           Product[]

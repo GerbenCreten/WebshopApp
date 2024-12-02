@@ -2,6 +2,7 @@ import Router from '@koa/router';
 import type { Context } from 'koa';
 import * as categoryService from '../service/categories';
 import Joi from 'joi';
+import validate from '../core/validation';
 
 import type {
   CreateCategoryRequest,
@@ -20,6 +21,7 @@ const getAllCategories = async (ctx: KoaContext<GetAllCategoriesResponse>) => {
   };
   ctx.status = 200;
 };
+getAllCategories.validationScheme = null;
 
 const getCategoryById = async (ctx: KoaContext<GetCategoryByIdResponse, IdParams>) => {
   ctx.body = await categoryService.getById(Number(ctx.params.id));
@@ -29,6 +31,11 @@ const getProductsByCategoryID = async (ctx: Context) => {
 };
 
 getCategoryById.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive().required(),
+  },
+};
+getProductsByCategoryID.validationScheme = {
   params: {
     id: Joi.number().integer().positive().required(),
   },
@@ -46,6 +53,14 @@ const createCategory = async (ctx: KoaContext<CreateCategoryResponse, void, Crea
   ctx.status = 201;
   ctx.body = newCategory;
 };
+createCategory.validationScheme = {
+  body: {
+    id: Joi.number().optional(),
+    name: Joi.string().required(),
+    description: Joi.string().required(),
+    imgUrl: Joi.string().optional(),
+  },
+};
 
 const deleteCategory = async (ctx: KoaContext<void, IdParams>) => {
   await categoryService.deleteById(Number(ctx.params.id));
@@ -56,10 +71,19 @@ export default (parent: Router) => {
     prefix: '/categories',
   });
 
-  router.get('/', getAllCategories);
-  router.get('/:id', getCategoryById);
-  router.get('/:id/products', getProductsByCategoryID);
-  router.post('/', createCategory);
+  router.get('/',
+    validate(getAllCategories.validationScheme),
+    getAllCategories);
+  router.get(
+    '/:id',
+    validate(getCategoryById.validationScheme),
+    getCategoryById);
+  router.get('/:id/products',
+    validate(getProductsByCategoryID.validationScheme),
+    getProductsByCategoryID);
+  router.post('/', 
+    validate(createCategory.validationScheme),
+    createCategory);
   router.delete('/:id', deleteCategory);
 
   parent.use(router.routes())

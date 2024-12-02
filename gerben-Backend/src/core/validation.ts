@@ -54,6 +54,26 @@ const validate = (scheme: RequestValidationSchemeInput | null) => {
     } else {
       ctx.params = paramsValue;
     }
+    const { error: bodyErrors, value: bodyValue } = parsedSchema.body.validate(
+      ctx.request.body,
+      JOI_OPTIONS,
+    );
+    
+    if (bodyErrors) {
+      errors.set('body', cleanupJoiError(bodyErrors));
+    } else {
+      ctx.request.body = bodyValue;
+    }
+    const { error: queryErrors, value: queryValue } = parsedSchema.query.validate(
+      ctx.query,
+      JOI_OPTIONS,
+    );
+    
+    if (queryErrors) {
+      errors.set('query', cleanupJoiError(queryErrors));
+    } else {
+      ctx.query = queryValue;
+    }
 
     if (errors.size > 0) {
       ctx.throw(400, 'Validation failed, check details for more information', {
