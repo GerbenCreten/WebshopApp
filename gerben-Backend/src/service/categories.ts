@@ -1,6 +1,8 @@
 import type { Category, Product } from '@prisma/client';
 import { prisma } from '../data';
 import { getLogger } from '../core/logging';
+import ServiceError from '../core/serviceError'; // 👈 1
+import handleDBError from './_handleDBError';
 
 export const getAll = async (): Promise<Category[]> => {
   const category = await prisma.category.findMany();
@@ -15,7 +17,7 @@ export const getById = async (id: number): Promise<Category> => {
   });
 
   if (!category) {
-    throw new Error('No category with this id exists');
+    throw ServiceError.notFound('No category with this id exists');
   }
 
   return category;
@@ -28,10 +30,21 @@ export const getProductsByCategoryID = async (id: number): Promise<Product[]> =>
   });
 
   if (!products || products.length === 0) {
-    throw new Error('No products with this category id exists');
+    throw ServiceError.notFound('No products with this category id exists');
   }
 
   return products;
+};
+export const checkCategoryExists = async (id: number) => {
+  const count = await prisma.category.count({
+    where: {
+      id,
+    },
+  });
+
+  if (count === 0) {
+    throw ServiceError.notFound('No category with this id exists');
+  }
 };
 // create
 export const create = async (category: Category): Promise<Category> => {
@@ -47,21 +60,26 @@ export const create = async (category: Category): Promise<Category> => {
     });
     return createdCategory;
   } catch (error) {
-    getLogger().error('Error creating category:', error);
-    throw new Error('Failed to create category');
+    throw handleDBError(error);
   }
 };
 // update functions
 
 export const updateById = async (
   id: number,
-  changes: Category): Promise<Category> => {
-  return prisma.category.update({
-    where: {
-      id: id,
-    },
-    data: changes,
-  });
+  changes: Category,
+): Promise<Category> => {
+  try {
+    checkCategoryExists(id);
+    return prisma.category.update({
+      where: {
+        id: id,
+      },
+      data: changes,
+    });
+  } catch (error) {
+    throw handleDBError(error);
+  }
 };
 
 // delete functions
