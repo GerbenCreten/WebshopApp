@@ -3,8 +3,9 @@ import { prisma } from '../data';
 import type { Product } from '@prisma/client';
 import type { ProductUpdateInput } from '../types/products';
 import type { ProductWithDetails } from '../types/products';
-import { getLogger } from '../core/logging';
-
+import handleDBError from './_handleDBError';
+import * as userService from './users';
+import * as categoryService from './categories';
 // get functions 
 const PRODUCT_SELECT = {
   id: true,
@@ -75,7 +76,8 @@ export const deleteById = async (id: number) => {
 // create functions
 export const create = async (product: Product): Promise<Product> => {
   try {
-    getLogger().info('Creating product:', product);
+    await userService.checkUserExists(product.user_id);
+    await categoryService.checkCategoryExists(product.category_id);
     const createdProduct = await prisma.product.create({
       data: {
         // id is optional
@@ -90,7 +92,6 @@ export const create = async (product: Product): Promise<Product> => {
     });
     return createdProduct;
   } catch (error) {
-    getLogger().error('Error creating product:', error);
-    throw new Error('Failed to create product');
+    throw handleDBError(error);
   }
 };

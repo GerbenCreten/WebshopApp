@@ -72,7 +72,7 @@ export const updateById = async (
   try {
     checkCategoryExists(id);
     return prisma.category.update({
-      where: {
+      where: { 
         id: id,
       },
       data: changes,

@@ -30,6 +30,8 @@ const handleDBError = (error: any) => {
         throw ServiceError.notFound('No category with this id exists');
       case message.includes('user'):
         throw ServiceError.notFound('No user with this id exists');
+      default:
+        throw ServiceError.notFound(message);
     }
   }
 
@@ -43,6 +45,9 @@ const handleDBError = (error: any) => {
         throw ServiceError.conflict(
           'This user does not exist or is still linked to products',
         );
+      default:
+        throw ServiceError.conflict('Foreign key constraint failed: ' + message);
+
     }
   }
 

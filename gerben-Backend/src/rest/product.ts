@@ -10,6 +10,8 @@ import type {
 } from '../types/products';
 import type { IdParams } from '../types/common';
 import type { KoaContext } from '../types/koa';
+import Joi from 'joi';
+import validate from '../core/validation';
 
 const getAllProducts = async (ctx: KoaContext<GetAllProductsResponse>) => {
   const products = await productService.getAll();
@@ -18,9 +20,16 @@ const getAllProducts = async (ctx: KoaContext<GetAllProductsResponse>) => {
   };
   ctx.status = 200;
 };
+getAllProducts.validationScheme = null;
 
 const getProductById = async (ctx: KoaContext<GetProductByIdResponse, IdParams>) => {
   ctx.body = await productService.getById(Number(ctx.params.id));
+};
+
+getProductById.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive().required(),
+  },
 };
 
 const createProduct = async (ctx: KoaContext<CreateProductResponse, void, CreateProductRequest>) => {
@@ -39,6 +48,18 @@ const createProduct = async (ctx: KoaContext<CreateProductResponse, void, Create
   ctx.body = newProduct;
 };
 
+createProduct.validationScheme = {
+  body: {
+    id: Joi.number().optional().invalid(0),
+    name: Joi.string().required(),
+    description: Joi.string().required(),
+    price: Joi.number().required(),
+    imgUrl: Joi.string().optional(),
+    category_id: Joi.number().integer().positive().required(),
+    user_id: Joi.number().integer().positive().required(),
+  },
+};
+
 const updateProduct = async (ctx: KoaContext<UpdateProductResponse, IdParams, UpdateProductRequest>) => {
   ctx.body = await productService.updateById(Number(ctx.params.id), {
     ...ctx.request.body,
@@ -51,21 +72,50 @@ const updateProduct = async (ctx: KoaContext<UpdateProductResponse, IdParams, Up
   });
 };
 
+updateProduct.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive().required(),
+  },
+  body: {
+    name: Joi.string().optional(),
+    description: Joi.string().optional(),
+    price: Joi.number().optional(),
+    imgUrl: Joi.string().optional(),
+    category_id: Joi.number().integer().positive().optional(),
+    user_id: Joi.number().integer().positive().optional(),
+  },
+};
+
 const deleteProduct = async (ctx: KoaContext<void, IdParams>) => {
   await productService.deleteById(Number(ctx.params.id));
   ctx.status = 204;
 };
 
+deleteProduct.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive().required(),
+  },
+};
 export default (parent: Router) => {
   const router = new Router({
     prefix: '/products',
   });
     
-  router.get('/', getAllProducts);
-  router.get('/:id', getProductById);
-  router.post('/', createProduct);
-  router.put('/:id', updateProduct);
-  router.delete('/:id', deleteProduct);
+  router.get('/',
+    validate(getAllProducts.validationScheme),
+    getAllProducts);
+  router.get('/:id',
+    validate(getProductById.validationScheme),
+    getProductById);
+  router.post('/',
+    validate(createProduct.validationScheme),
+    createProduct);
+  router.put('/:id',
+    validate(updateProduct.validationScheme),
+    updateProduct);
+  router.delete('/:id',
+    validate(deleteProduct.validationScheme),
+    deleteProduct);
 
   parent.use(router.routes())
     .use(router.allowedMethods());

@@ -66,6 +66,12 @@ const deleteCategory = async (ctx: KoaContext<void, IdParams>) => {
   await categoryService.deleteById(Number(ctx.params.id));
   ctx.status = 204;
 };
+deleteCategory.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive().required(),
+  },
+};
+
 export default (parent: Router) => {
   const router = new Router({
     prefix: '/categories',
@@ -84,7 +90,9 @@ export default (parent: Router) => {
   router.post('/', 
     validate(createCategory.validationScheme),
     createCategory);
-  router.delete('/:id', deleteCategory);
+  router.delete('/:id',
+    validate(deleteCategory.validationScheme),
+    deleteCategory);
 
   parent.use(router.routes())
     .use(router.allowedMethods());
