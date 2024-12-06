@@ -34,7 +34,7 @@ export default async function createServer(): Promise<Server> {
     start() {
       return new Promise<void>((resolve) => {
         app.listen(PORT, () => {
-          getLogger().info('🚀 Server listening on http://localhost:${PORT}');
+          getLogger().info(`🚀 Server listening on http://localhost:${PORT}`);
           resolve();
         });
       });

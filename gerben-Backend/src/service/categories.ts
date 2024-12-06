@@ -84,10 +84,14 @@ export const updateById = async (
 
 // delete functions
 
-export const deleteById = async (id: number): Promise<Category> => {
-  return prisma.category.delete({
-    where: {
-      id: id,
-    },
-  });
+export const deleteById = async (id: number): Promise<void> => {
+  try {
+    await prisma.category.delete({
+      where: {
+        id: id,
+      },
+    });
+  } catch (error) {
+    throw handleDBError(error);
+  }
 };

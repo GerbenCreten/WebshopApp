@@ -107,4 +107,55 @@ describe('Users', () => {
         }]);
     });
   });
+  describe('GET /api/users/:id', () => {
+    beforeAll(async () => {
+      await prisma.user.createMany({data : data.users});
+    });
+    afterAll(async () => {
+      await prisma.user.deleteMany({where: {id: {in: dataToDelete.users}}});
+    });
+    it('should 200 and return user with id 1', async () => {
+      const response = await request.get(`${url}/1`);
+      expect(response.status).toBe(200);
+      expect(response.body).toEqual({
+        id: 1,
+        email: 'alice@gmail.com',
+        role: 'user',
+        name: 'alicesmith',
+        huisnummer: 1,
+        straat: 'Kerkstraat',
+        postcode: '1234AB',
+        stad: 'Amsterdam',
+        land: 'Nederland',
+      });
+    });
+    it('should 404 when user with id 4 does not exist', async () => {
+      const response = await request.get(`${url}/400`);
+      expect(response.status).toBe(404);
+      expect(response.body).toEqual(expect.objectContaining({
+        message: 'No user with this id exists',
+        code: 'NOT_FOUND',
+      }));
+    });
+  });
+  describe('DELETE /api/users/:id', () => {
+    beforeAll(async () => {
+      await prisma.user.createMany({data : data.users});
+    });
+    afterAll(async () => {
+      await prisma.user.deleteMany({});
+    });
+    it('should 204 when deleting user with id 1', async () => {
+      const response = await request.delete(`${url}/1`);
+      expect(response.status).toBe(204);
+    });
+    it('should 404 when deleting user with id 4', async () => {
+      const response = await request.delete(`${url}/4`);
+      expect(response.status).toBe(404);
+      expect(response.body).toEqual(expect.objectContaining({
+        message: 'No user with this id exists',
+        code: 'NOT_FOUND',
+      }));
+    });
+  });
 });

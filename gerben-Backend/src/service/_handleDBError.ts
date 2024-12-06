@@ -30,6 +30,8 @@ const handleDBError = (error: any) => {
         throw ServiceError.notFound('No category with this id exists');
       case message.includes('user'):
         throw ServiceError.notFound('No user with this id exists');
+      case message.includes('product'):
+        throw ServiceError.notFound('No product with this id exists');
       default:
         throw ServiceError.notFound(message);
     }

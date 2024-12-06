@@ -6,6 +6,7 @@ import type { ProductWithDetails } from '../types/products';
 import handleDBError from './_handleDBError';
 import * as userService from './users';
 import * as categoryService from './categories';
+import ServiceError from '../core/serviceError';
 // get functions 
 const PRODUCT_SELECT = {
   id: true,
@@ -42,7 +43,7 @@ export const getById = async (id: number): Promise<ProductWithDetails> => {
   });
 
   if (!product) {
-    throw new Error('No product with this id exists');
+    throw ServiceError.notFound('No product with this id exists');
   }
 
   return product;
@@ -66,11 +67,16 @@ export const updateById = async (id: number, changes: ProductUpdateInput): Promi
 // delete functions
 
 export const deleteById = async (id: number) => {
-  return prisma.product.delete({
-    where: {
-      id: id,
-    },
-  });
+  try {
+    
+    await prisma.product.delete({
+      where: {
+        id: id,
+      },
+    });
+  } catch (error) {
+    handleDBError(error);
+  }
 };
 
 // create functions

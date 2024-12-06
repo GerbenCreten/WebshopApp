@@ -176,10 +176,13 @@ describe('Products', () => {
         },
       });
     });
-    // it('should 404 if product not found', async () => {
-    //   const response = await request.get(`${url}/999`); 
-    //   expect(response.status).toBe(404); 
-    // });
+    it('should 404 if product not found', async () => {
+      const response = await request.get(`${url}/999`); 
+      expect(response.body).toEqual(expect.objectContaining({
+        message: 'No product with this id exists',
+        code: 'NOT_FOUND',
+      }));
+    });
 
     //post
     describe('POST /api/products', () => {
@@ -281,4 +284,26 @@ describe('Products', () => {
       });
     });
   });
+  describe('DELETE /api/products/:id', () => {
+    beforeAll(async () => {
+      await prisma.product.createMany({data : data.products});
+  
+    });
+  
+    afterAll(async () => {
+      await prisma.product.deleteMany({});
+    });
+    it('should 204 and delete a product', async () => {
+      const response = await request.delete(`${url}/1`); 
+      expect(response.status).toBe(204); 
+    });
+    it('should 404 if product not found', async () => {
+      const response = await request.delete(`${url}/999`); 
+      expect(response.body).toEqual(expect.objectContaining({
+        message: 'No product with this id exists',
+        code: 'NOT_FOUND',
+      }));
+    });
+  });
+  //TODO: invoertesten
 });
