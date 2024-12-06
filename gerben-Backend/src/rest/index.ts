@@ -3,6 +3,8 @@ import type { GerbenBackendAppContext, GerbenBackendAppState, KoaApplication } f
 import installCategoryRouter from './category';
 import installProductRouter from './product';
 import installHealthRouter from './health';
+import installUserRouter from './user';
+
 import { getLogger } from '../core/logging';
 
 export default (app: KoaApplication) => {
@@ -13,6 +15,7 @@ export default (app: KoaApplication) => {
   installCategoryRouter(router);
   installHealthRouter(router);
   installProductRouter(router);
+  installUserRouter(router);
   getLogger().info('Routes installed.');
   app
     .use(router.routes())

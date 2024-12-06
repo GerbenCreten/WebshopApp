@@ -1,5 +1,6 @@
 // src/createServer.ts
 import Koa from 'koa';
+import config from 'config';
 
 import { getLogger } from './core/logging';
 import { initializeData, shutDownData } from './data';
@@ -11,6 +12,7 @@ import type {
   GerbenBackendAppState,
 } from './types/koa'; // 👈 1
 
+const PORT = config.get<number>('port'); 
 export interface Server {
   getApp(): KoaApplication;
   start(): Promise<void>;
@@ -31,8 +33,8 @@ export default async function createServer(): Promise<Server> {
 
     start() {
       return new Promise<void>((resolve) => {
-        app.listen(9000, () => {
-          getLogger().info('🚀 Server listening on http://localhost:9000');
+        app.listen(PORT, () => {
+          getLogger().info('🚀 Server listening on http://localhost:${PORT}');
           resolve();
         });
       });
