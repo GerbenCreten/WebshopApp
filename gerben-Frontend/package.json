@@ -1,6 +1,10 @@
 {
   "name": "gerben-Frontend",
   "packageManager": "yarn@4.4.1",
+  "engines": {
+    "node": "22.9.0",
+    "yarn": "4.4.1"
+  },
   "version": "1.0.0",
   "description": "Frontend van het project van Gerben Creten.",
   "main": "index.ts",
