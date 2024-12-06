@@ -1,7 +1,49 @@
 import type { User} from '@prisma/client';
 import { prisma } from '../data';
-import ServiceError from '../core/serviceError'; // 👈 1
+import ServiceError from '../core/serviceError'; 
 import handleDBError from './_handleDBError';
+import type { PublicUser, UserCreateInput } from '../types/users'; 
+import { hashPassword } from '../core/password';
+const makeExposedUser = ({ id, name, email }: User): PublicUser => ({
+  id,
+  name,
+  email,
+});
+
+export const register = async ({
+  name,
+  email, 
+  password,
+  huisnummer,
+  straat,
+  postcode,
+  stad,
+  land,
+}: UserCreateInput): Promise<PublicUser> => {
+  try {
+    const passwordHash = await hashPassword(password); // 👈 3
+
+    // 👇 3
+    const user = await prisma.user.create({
+      data: {
+        name,
+        email,
+        password_hash: passwordHash,
+        roles: ['user'], // 👈 4
+        huisnummer,
+        straat,
+        postcode,
+        stad,
+        land,
+      },
+    });
+
+    return makeExposedUser(user); // 👈 5
+  } catch (error) {
+    throw handleDBError(error); // 👈 6
+  }
+};
+// get functions
 
 export const getAll = async (): Promise<User[]> => {
   const user = await prisma.user.findMany();

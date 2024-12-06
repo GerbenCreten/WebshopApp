@@ -1,7 +1,9 @@
+import type { Prisma } from '@prisma/client';
 import type { Entity, ListResponse } from './common';
 
 export interface User extends Entity {
-  role: string;
+  roles: Prisma.JsonValue;
+  password_hash: string;
   name: string;
   email: string;
   huisnummer: number;
@@ -14,6 +16,7 @@ export interface User extends Entity {
 export interface UserCreateInput {
   role: string;
   name: string;
+  password: string;
   email: string;
   huisnummer: number;
   straat: string;
@@ -21,21 +24,9 @@ export interface UserCreateInput {
   stad: string;
   land: string;
 }
-export type ProductWithDetails = {
-  id: number;
-  name: string;
-  description: string;
-  price: number;
-  imgUrl: string;
-  category: {
-    id: number;
-    name: string;
-  };
-  user: {
-    id: number;
-    name: string;
-  };
-};
+export interface UserUpdateInput
+  extends Pick<UserCreateInput, 'name' | 'email' | 'huisnummer' | 'straat' | 'land' | 'postcode' | 'stad'> {}
+export interface PublicUser extends Pick<User, 'id' | 'name' | 'email'> {}
 export interface UserUpdateInput extends UserCreateInput {}
 
 export interface CreateUserRequest extends UserCreateInput {}

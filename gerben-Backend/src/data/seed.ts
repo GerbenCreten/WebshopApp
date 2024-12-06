@@ -1,12 +1,16 @@
 import { PrismaClient } from '@prisma/client';
+import { hashPassword } from '../core/password';
 
 const prisma = new PrismaClient();
 
 async function main() {
+  const password_hash = await hashPassword('12345678');
   await prisma.user.createMany({
     data: [
       {
         id: 1,
+        password_hash: password_hash,
+        roles: ['user'],
         email: 'alice@gmail.com',
         name: 'alicesmith',
         huisnummer: 1,
@@ -17,6 +21,8 @@ async function main() {
       },
       {
         id: 2,
+        password_hash: password_hash,
+        roles: ['user', 'seller'],
         email: 'bob@gmail.com',
         name: 'bobsmith',
         huisnummer: 10,
@@ -27,6 +33,8 @@ async function main() {
       },
       {
         id: 3,
+        password_hash: password_hash,
+        roles: ['user', 'admin'],
         email: 'charlotte@gmail.com',
         name: 'charlottesmith',
         huisnummer: 22,
@@ -37,6 +45,8 @@ async function main() {
       },
       {
         id: 4,
+        password_hash: password_hash,
+        roles: ['user'],
         email: 'david@gmail.com',
         name: 'davidsmith',
         huisnummer: 5,
