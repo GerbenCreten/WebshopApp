@@ -14,7 +14,7 @@ model User {
   id       Int          @id @default(autoincrement()) @db.UnsignedInt
   roles     Json
   name      String     @db.VarChar(255)
-  email      String     @db.VarChar(255)
+  email      String     @db.VarChar(255) @unique
   password_hash String  @db.VarChar(255)
   huisnummer Int    @db.UnsignedInt
   straat     String @db.VarChar(255)

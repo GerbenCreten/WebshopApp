@@ -24,6 +24,14 @@ export interface UserCreateInput {
   stad: string;
   land: string;
 }
+export interface LoginRequest {
+  email: string;
+  password: string;
+}
+
+export interface LoginResponse {
+  token: string;
+}
 export interface UserUpdateInput
   extends Pick<UserCreateInput, 'name' | 'email' | 'huisnummer' | 'straat' | 'land' | 'postcode' | 'stad'> {}
 export interface PublicUser extends Pick<User, 'id' | 'name' | 'email'> {}

@@ -1,5 +1,6 @@
 import { PrismaClient } from '@prisma/client';
 import { hashPassword } from '../core/password';
+import Role from '../core/roles';
 
 const prisma = new PrismaClient();
 
@@ -10,7 +11,7 @@ async function main() {
       {
         id: 1,
         password_hash: password_hash,
-        roles: ['user'],
+        roles: JSON.stringify([Role.USER]),
         email: 'alice@gmail.com',
         name: 'alicesmith',
         huisnummer: 1,
@@ -22,7 +23,7 @@ async function main() {
       {
         id: 2,
         password_hash: password_hash,
-        roles: ['user', 'seller'],
+        roles: JSON.stringify([Role.USER], [Role.ADMIN]),
         email: 'bob@gmail.com',
         name: 'bobsmith',
         huisnummer: 10,
@@ -34,7 +35,7 @@ async function main() {
       {
         id: 3,
         password_hash: password_hash,
-        roles: ['user', 'admin'],
+        roles: JSON.stringify([Role.USER, Role.SELLER]),
         email: 'charlotte@gmail.com',
         name: 'charlottesmith',
         huisnummer: 22,
@@ -46,7 +47,7 @@ async function main() {
       {
         id: 4,
         password_hash: password_hash,
-        roles: ['user'],
+        roles: [Role.USER],
         email: 'david@gmail.com',
         name: 'davidsmith',
         huisnummer: 5,

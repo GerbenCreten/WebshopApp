@@ -3,7 +3,37 @@ import { prisma } from '../data';
 import ServiceError from '../core/serviceError'; 
 import handleDBError from './_handleDBError';
 import type { PublicUser, UserCreateInput } from '../types/users'; 
-import { hashPassword } from '../core/password';
+import { hashPassword, verifyPassword } from '../core/password';
+import { generateJWT } from '../core/jwt';
+
+//login 
+export const login = async (
+  email: string,
+  password: string,
+): Promise<string> => {
+  const user = await prisma.user.findUnique({ where: { email } }); 
+
+  // 👇 3
+  if (!user) {
+    // DO NOT expose we don't know the user
+    throw ServiceError.unauthorized(
+      'The given email and password do not match',
+    );
+  }
+
+  // 👇 4
+  const passwordValid = await verifyPassword(password, user.password_hash);
+
+  // 👇 5
+  if (!passwordValid) {
+    // DO NOT expose we know the user but an invalid password was given
+    throw ServiceError.unauthorized(
+      'The given email and password do not match',
+    );
+  }
+
+  return await generateJWT(user); // 👈 6
+};
 const makeExposedUser = ({ id, name, email }: User): PublicUser => ({
   id,
   name,
