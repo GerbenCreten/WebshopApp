@@ -4,6 +4,7 @@ import installCategoryRouter from './category';
 import installProductRouter from './product';
 import installHealthRouter from './health';
 import installUserRouter from './user';
+import installSessionRouter from './session';
 
 import { getLogger } from '../core/logging';
 
@@ -16,6 +17,7 @@ export default (app: KoaApplication) => {
   installHealthRouter(router);
   installProductRouter(router);
   installUserRouter(router);
+  installSessionRouter(router);
   getLogger().info('Routes installed.');
   app
     .use(router.routes())

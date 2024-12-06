@@ -13,7 +13,6 @@ export const login = async (
 ): Promise<string> => {
   const user = await prisma.user.findUnique({ where: { email } }); 
 
-  // 👇 3
   if (!user) {
     // DO NOT expose we don't know the user
     throw ServiceError.unauthorized(
@@ -21,10 +20,8 @@ export const login = async (
     );
   }
 
-  // 👇 4
   const passwordValid = await verifyPassword(password, user.password_hash);
 
-  // 👇 5
   if (!passwordValid) {
     // DO NOT expose we know the user but an invalid password was given
     throw ServiceError.unauthorized(
@@ -32,7 +29,7 @@ export const login = async (
     );
   }
 
-  return await generateJWT(user); // 👈 6
+  return await generateJWT(user); 
 };
 const makeExposedUser = ({ id, name, email }: User): PublicUser => ({
   id,
@@ -51,15 +48,14 @@ export const register = async ({
   land,
 }: UserCreateInput): Promise<PublicUser> => {
   try {
-    const passwordHash = await hashPassword(password); // 👈 3
+    const passwordHash = await hashPassword(password); 
 
-    // 👇 3
     const user = await prisma.user.create({
       data: {
         name,
         email,
         password_hash: passwordHash,
-        roles: ['user'], // 👈 4
+        roles: ['user'],
         huisnummer,
         straat,
         postcode,
@@ -68,9 +64,9 @@ export const register = async ({
       },
     });
 
-    return makeExposedUser(user); // 👈 5
+    return makeExposedUser(user); 
   } catch (error) {
-    throw handleDBError(error); // 👈 6
+    throw handleDBError(error);
   }
 };
 // get functions
