@@ -63,8 +63,12 @@ export const register = async ({
         land,
       },
     });
-
-    return makeExposedUser(user); 
+    if (!user) {
+      throw ServiceError.internalServerError(
+        'An unexpected error occured when creating the user',
+      );
+    }
+    return generateJWT(user); 
   } catch (error) {
     throw handleDBError(error);
   }
