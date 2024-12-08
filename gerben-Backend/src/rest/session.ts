@@ -9,6 +9,7 @@ import type {
   GerbenBackendAppState,
   GerbenBackendAppContext,
 } from '../types/koa';
+import { authDelay } from '../core/auth';
 import type { LoginResponse, LoginRequest } from '../types/users';
 
 const login = async (ctx: KoaContext<LoginResponse, void, LoginRequest>) => {
@@ -30,7 +31,7 @@ export default function installSessionRouter(parent: KoaRouter) {
     prefix: '/sessions',
   });
 
-  router.post('/', validate(login.validationScheme), login);
+  router.post('/',authDelay, validate(login.validationScheme), login);
 
   parent.use(router.routes()).use(router.allowedMethods());
 }

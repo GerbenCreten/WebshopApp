@@ -28,7 +28,9 @@ export interface LoginRequest {
   email: string;
   password: string;
 }
-
+export interface GetUserRequest {
+  id: number | 'me'; // 👈
+}
 export interface LoginResponse {
   token: string;
 }
