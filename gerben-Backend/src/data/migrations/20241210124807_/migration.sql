@@ -1,15 +1,17 @@
 -- CreateTable
 CREATE TABLE `user` (
     `id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
-    `role` VARCHAR(191) NOT NULL DEFAULT 'user',
+    `roles` JSON NOT NULL,
     `name` VARCHAR(255) NOT NULL,
     `email` VARCHAR(255) NOT NULL,
+    `password_hash` VARCHAR(255) NOT NULL,
     `huisnummer` INTEGER UNSIGNED NOT NULL,
     `straat` VARCHAR(255) NOT NULL,
     `postcode` VARCHAR(255) NOT NULL,
     `stad` VARCHAR(255) NOT NULL,
     `land` VARCHAR(255) NOT NULL,
 
+    UNIQUE INDEX `user_email_key`(`email`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -51,6 +53,7 @@ CREATE TABLE `category` (
     `description` VARCHAR(255) NOT NULL,
     `imgUrl` VARCHAR(255) NOT NULL,
 
+    UNIQUE INDEX `idx_category_name_unique`(`name`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 

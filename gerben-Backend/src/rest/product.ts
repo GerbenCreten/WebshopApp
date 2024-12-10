@@ -9,7 +9,7 @@ import type {
   UpdateProductResponse,
 } from '../types/products';
 import type { IdParams } from '../types/common';
-import type { KoaContext } from '../types/koa';
+import type { GerbenBackendAppContext, GerbenBackendAppState, KoaContext, KoaRouter } from '../types/koa';
 import Joi from 'joi';
 import validate from '../core/validation';
 
@@ -96,8 +96,8 @@ deleteProduct.validationScheme = {
     id: Joi.number().integer().positive().required(),
   },
 };
-export default (parent: Router) => {
-  const router = new Router({
+export default (parent: KoaRouter) => {
+  const router = new Router<GerbenBackendAppState, GerbenBackendAppContext>({
     prefix: '/products',
   });
     

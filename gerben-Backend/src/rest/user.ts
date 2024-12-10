@@ -1,16 +1,19 @@
 import Router from '@koa/router';
+import type { Next } from 'koa';
 // import type { Context } from 'koa';
 import * as userService from '../service/users';
 import Joi from 'joi';
 import validate from '../core/validation';
 import type { IdParams } from '../types/common';
-import type { KoaContext } from '../types/koa';
+import type { GerbenBackendAppContext, GerbenBackendAppState, KoaContext, KoaRouter } from '../types/koa';
 import { requireAuthentication, makeRequireRole, authDelay } from '../core/auth'; 
 import Role from '../core/roles'; 
 import type {
   GetAllUsersResponse,
-  GetUserByIdResponse,
+  RegisterUserRequest,
   GetUserRequest,
+  LoginResponse,
+  PublicUser,
 }
   from '../types/users';
 
@@ -38,9 +41,8 @@ const getAllUsers = async (ctx: KoaContext<GetAllUsersResponse>) => {
 getAllUsers.validationScheme = null;
 
 const getUserById = async (
-  ctx: KoaContext<GetUserByIdResponse, GetUserRequest>, // 👈
+  ctx: KoaContext<PublicUser, GetUserRequest>,
 ) => {
-  // 👇
   const user = await userService.getById(
     ctx.params.id === 'me' ? ctx.state.session.userId : ctx.params.id,
   );
@@ -49,7 +51,6 @@ const getUserById = async (
 };
 getUserById.validationScheme = {
   params: {
-    // 👇
     id: Joi.alternatives().try(
       Joi.number().integer().positive(),
       Joi.string().valid('me'),
@@ -72,24 +73,27 @@ const registerUser = async (
 ) => {
   const token = await userService.register(ctx.request.body); // 👈 1
 
-  // 👇 2
   ctx.status = 200;
   ctx.body = { token };
 };
-// 👇 3
 registerUser.validationScheme = {
   body: {
     name: Joi.string().max(255),
     email: Joi.string().email(),
     password: Joi.string().min(12).max(128),
+    huisnummer: Joi.number().integer().positive(),
+    straat: Joi.string().max(255),
+    postcode: Joi.number().integer().positive(),
+    stad: Joi.string().max(255),
+    land: Joi.string().max(255),
   },
 };
 
-export default (parent: Router) => {
-  const router = new Router({
+export default (parent: KoaRouter) => {
+  const router = new Router<GerbenBackendAppState, GerbenBackendAppContext>({
     prefix: '/users',
   });
-  router.post('/', authDelay,validate(registerUser.validationScheme), registerUser); // 👈 4
+  router.post('/', authDelay,validate(registerUser.validationScheme), registerUser); 
   const requireAdmin = makeRequireRole(Role.ADMIN);
 
   router.get('/',

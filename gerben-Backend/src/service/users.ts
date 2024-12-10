@@ -94,7 +94,7 @@ export const register = async ({
   postcode,
   stad,
   land,
-}: RegisterUserRequest): Promise<string> => {
+}: UserCreateInput): Promise<string> => {
   try {
     const passwordHash = await hashPassword(password); 
 
@@ -128,7 +128,7 @@ export const getAll = async (): Promise<User[]> => {
   return user;
 };
 
-export const getById = async (id: number): Promise<User> => {
+export const getById = async (id: number): Promise<PublicUser> => {
   const user = await prisma.user.findUnique({
     where: {
       id: id,
@@ -139,7 +139,7 @@ export const getById = async (id: number): Promise<User> => {
     throw ServiceError.notFound('No user with this id exists');
   }
   
-  return user;
+  return makeExposedUser(user);
 };
 export const checkUserExists = async (id: number) => {
   const count = await prisma.user.count({

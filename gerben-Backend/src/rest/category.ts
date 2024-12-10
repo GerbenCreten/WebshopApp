@@ -13,7 +13,7 @@ import type {
   // UpdateCategoryResponse,
 } from '../types/categories';
 import type { IdParams } from '../types/common';
-import type { KoaContext } from '../types/koa';
+import type { GerbenBackendAppContext, GerbenBackendAppState, KoaContext, KoaRouter } from '../types/koa';
 
 const getAllCategories = async (ctx: KoaContext<GetAllCategoriesResponse>) => {
   ctx.body = {
@@ -72,8 +72,8 @@ deleteCategory.validationScheme = {
   },
 };
 
-export default (parent: Router) => {
-  const router = new Router({
+export default (parent: KoaRouter) => {
+  const router = new Router<GerbenBackendAppState, GerbenBackendAppContext>({
     prefix: '/categories',
   });
 

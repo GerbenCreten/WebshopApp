@@ -14,7 +14,6 @@ export interface User extends Entity {
 }
 
 export interface UserCreateInput {
-  role: string;
   name: string;
   password: string;
   email: string;
@@ -33,6 +32,16 @@ export interface GetUserRequest {
 }
 export interface LoginResponse {
   token: string;
+}
+export interface RegisterUserRequest{
+  name: string;
+  password: string;
+  email: string;
+  huisnummer: number;
+  straat: string;
+  postcode: string;
+  stad: string;
+  land: string;
 }
 export interface UserUpdateInput
   extends Pick<UserCreateInput, 'name' | 'email' | 'huisnummer' | 'straat' | 'land' | 'postcode' | 'stad'> {}
