@@ -12,6 +12,32 @@ import type { IdParams } from '../types/common';
 import type { GerbenBackendAppContext, GerbenBackendAppState, KoaContext, KoaRouter } from '../types/koa';
 import Joi from 'joi';
 import validate from '../core/validation';
+import { makeRequireRole, requireAuthentication } from '../core/auth';
+import Role from '../core/roles'; 
+import type { Next } from 'koa';
+
+const checkProductOwner = async (ctx: KoaContext<unknown, { id: string }>, next: Next) => {
+  const { userId, roles } = ctx.state.session;
+  const { id } = ctx.params;
+
+  const product = await productService.getById(Number(id));
+
+  if (!product) {
+    return ctx.throw(404, 'Product not found', { code: 'NOT_FOUND' });
+  }
+
+  if (product.user.id !== userId && !roles.includes(Role.ADMIN)) {
+    return ctx.throw(
+      403,
+      `You are not allowed to modify this product. Only the owner (user ID: 
+      ${product.user.id}) or an admin can modify this product.` + 
+      `Your user ID is ${userId}.`,
+      { code: 'FORBIDDEN' },
+    );
+  }
+
+  return next();
+};
 
 const getAllProducts = async (ctx: KoaContext<GetAllProductsResponse>) => {
   const products = await productService.getAll();
@@ -107,13 +133,23 @@ export default (parent: KoaRouter) => {
   router.get('/:id',
     validate(getProductById.validationScheme),
     getProductById);
+  const requireSeller = makeRequireRole(Role.SELLER);
+
   router.post('/',
+    requireAuthentication,
+    requireSeller,
     validate(createProduct.validationScheme),
     createProduct);
   router.put('/:id',
+    requireAuthentication,
+    requireSeller,
+    checkProductOwner,
     validate(updateProduct.validationScheme),
     updateProduct);
   router.delete('/:id',
+    requireAuthentication,
+    requireSeller,
+    checkProductOwner,
     validate(deleteProduct.validationScheme),
     deleteProduct);
 

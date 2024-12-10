@@ -47,10 +47,11 @@ export const checkAndParseSession = async (
 
 export const checkRole = (role: string, roles: string[]): void => {
   const hasPermission = roles.includes(role);
-
+  getLogger().debug('Checking role', { role, roles, hasPermission });
   if (!hasPermission) {
+
     throw ServiceError.forbidden(
-      'You are not allowed to view this part of the application',
+      'You are not allowed to view this part of the application with role' + roles,
     );
   }
 };
@@ -161,5 +162,19 @@ export const deleteById = async (id: number): Promise<void> => {
     });
   } catch (error) {
     throw handleDBError(error);
+  }
+};
+
+export const checkProductOwner = async (userId: number, productId: number): Promise<void> => {
+  const product = await prisma.product.findUnique({
+    where: { id: productId },
+  });
+
+  if (!product) {
+    throw ServiceError.notFound('No product with this id exists');
+  }
+
+  if (product.user_id !== userId) {
+    throw ServiceError.forbidden('You are not allowed to modify this product');
   }
 };
