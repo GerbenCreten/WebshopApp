@@ -184,6 +184,59 @@ async function main() {
       },
     ],
   });
+
+  await prisma.order.createMany({
+    data: [
+      {
+        id: 1,
+        status: 'Shipped',
+        trackAndTraceCode: '1234567890',
+        user_id: 1,
+      },
+      {
+        id: 2,
+        status: 'Delivered',
+        trackAndTraceCode: '0987654321',
+        user_id: 2,
+      },
+      {
+        id: 3,
+        status: 'Processing',
+        trackAndTraceCode: '1357924680',
+        user_id: 3,
+      },
+      {
+        id: 4,
+        status: 'Delivered',
+        trackAndTraceCode: '2468013579',
+        user_id: 4,
+      }],
+  });
+
+  await prisma.orderProduct.createMany({
+    data: [
+      {
+        order_id: 1,
+        product_id: 1,
+      },
+      {
+        order_id: 1,
+        product_id: 2,
+      },
+      {
+        order_id: 2,
+        product_id: 3,
+      },
+      {
+        order_id: 3,
+        product_id: 4,
+      },
+      {
+        order_id: 4,
+        product_id: 5,
+      },
+    ],
+  });
 }
 
 main()
