@@ -30,6 +30,7 @@ export type KoaContext<
   GerbenBackendAppContext<Params, RequestBody, Query>,
   ResponseBody
 >;
+
 export interface KoaApplication extends Application<GerbenBackendAppState, GerbenBackendAppContext> {}
 
 export interface KoaRouter extends Router<GerbenBackendAppState, GerbenBackendAppContext> {}

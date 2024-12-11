@@ -16,7 +16,7 @@ import { makeRequireRole, requireAuthentication } from '../core/auth';
 import Role from '../core/roles'; 
 import type { Next } from 'koa';
 
-const checkProductOwner = async (ctx: KoaContext<unknown, { id: string }>, next: Next) => {
+const checkProductOwner = async (ctx: KoaContext<unknown, { id: number }>, next: Next) => {
   const { userId, roles } = ctx.state.session;
   const { id } = ctx.params;
 
@@ -148,7 +148,6 @@ export default (parent: KoaRouter) => {
     updateProduct);
   router.delete('/:id',
     requireAuthentication,
-    requireSeller,
     checkProductOwner,
     validate(deleteProduct.validationScheme),
     deleteProduct);

@@ -3,6 +3,7 @@ import type { Context } from 'koa';
 import * as categoryService from '../service/categories';
 import Joi from 'joi';
 import validate from '../core/validation';
+import Role from '../core/roles'; 
 
 import type {
   CreateCategoryRequest,
@@ -14,6 +15,7 @@ import type {
 } from '../types/categories';
 import type { IdParams } from '../types/common';
 import type { GerbenBackendAppContext, GerbenBackendAppState, KoaContext, KoaRouter } from '../types/koa';
+import { makeRequireRole, requireAuthentication } from '../core/auth';
 
 const getAllCategories = async (ctx: KoaContext<GetAllCategoriesResponse>) => {
   ctx.body = {
@@ -76,6 +78,7 @@ export default (parent: KoaRouter) => {
   const router = new Router<GerbenBackendAppState, GerbenBackendAppContext>({
     prefix: '/categories',
   });
+  const requireAdmin = makeRequireRole(Role.ADMIN);
 
   router.get('/',
     validate(getAllCategories.validationScheme),
@@ -88,6 +91,8 @@ export default (parent: KoaRouter) => {
     validate(getProductsByCategoryID.validationScheme),
     getProductsByCategoryID);
   router.post('/', 
+    requireAuthentication,
+    requireAdmin,
     validate(createCategory.validationScheme),
     createCategory);
   router.delete('/:id',
