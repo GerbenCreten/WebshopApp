@@ -17,7 +17,7 @@ import type {
 }
   from '../types/users';
 
-const checkUserId = (ctx: KoaContext<unknown, GetUserRequest>, next: Next) => {
+export const checkUserId = (ctx: KoaContext<unknown, GetUserRequest>, next: Next) => {
   const { userId, roles } = ctx.state.session;
   const { id } = ctx.params;
   

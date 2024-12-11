@@ -18,13 +18,58 @@ const ORDER_SELECT = {
   },
   orderProducts: {
     select: {
-      product: true,
+      product: {
+        select: {
+          id: true,
+          name: true,
+          price: true,
+          description: true,
+          user: {
+            select: {
+              id: true,
+              name: true,
+            },
+          },
+        },
+      },
     },
   },
 };
 
 export const getAll = async (): Promise<OrderWithDetails[]> => {
   const orders = await prisma.order.findMany({
+    select: ORDER_SELECT,
+  });
+
+  return orders.map((order) => ({
+    ...order,
+    products: order.orderProducts.map((op) => op.product),
+  }));
+};
+export const getOrdersByUserId = async (userId: number): Promise<OrderWithDetails[]> => {
+  const orders = await prisma.order.findMany({
+    where: {
+      user_id: userId,
+    },
+    select: ORDER_SELECT,
+  });
+    
+  return orders.map((order) => ({
+    ...order,
+    products: order.orderProducts.map((op) => op.product),
+  }));
+};
+export const getOrdersBySellerId = async (sellerId: number): Promise<OrderWithDetails[]> => {
+  const orders = await prisma.order.findMany({
+    where: {
+      orderProducts: {
+        some: {
+          product: {
+            user_id: sellerId,
+          },
+        },
+      },
+    },
     select: ORDER_SELECT,
   });
 

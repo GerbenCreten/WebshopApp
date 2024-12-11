@@ -210,7 +210,14 @@ async function main() {
         status: 'Delivered',
         trackAndTraceCode: '2468013579',
         user_id: 4,
-      }],
+      },
+      {
+        id: 5,
+        status: 'Shipped',
+        trackAndTraceCode: '9876543210',
+        user_id: 1,
+      },
+    ],
   });
 
   await prisma.orderProduct.createMany({
@@ -233,6 +240,10 @@ async function main() {
       },
       {
         order_id: 4,
+        product_id: 5,
+      },
+      {
+        order_id: 5,
         product_id: 5,
       },
     ],
