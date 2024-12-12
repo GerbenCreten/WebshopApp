@@ -1,5 +1,9 @@
+import ServiceError from '../core/serviceError';
 import { prisma } from '../data';
+// import user from '../rest/user';
 import type { OrderWithDetails } from '../types/order';
+import handleDBError from './_handleDBError';
+import { checkProductExists } from './products';
 
 const ORDER_SELECT = {
   id: true,
@@ -77,4 +81,75 @@ export const getOrdersBySellerId = async (sellerId: number): Promise<OrderWithDe
     ...order,
     products: order.orderProducts.map((op) => op.product),
   }));
+};
+export const checkOrderExists = async (id: number): Promise<void> => {
+  const order = await prisma.order.findUnique({
+    where: {
+      id,
+    },
+  });
+
+  if (!order) {
+    throw ServiceError.notFound('No order with this id exists');
+  }
+};
+
+export const placeOrder = async (order: { productIds: number[] }, userId: number): Promise<OrderWithDetails> => { 
+  await Promise.all(order.productIds.map((productId) => checkProductExists(productId)));
+
+  const orderProducts = order.productIds.map((productId) => ({ 
+    product: { 
+      connect: { 
+        id: productId, 
+      }, 
+    }, 
+    user: {
+      connect: {
+        id: userId,
+      },
+    },
+  })); 
+ 
+  const newOrder = await prisma.order.create({ 
+    data: { 
+      status: 'Processing', 
+      user_id: userId, // Make sure to pass the userId
+      trackAndTraceCode: 'fakecode', // You might want to generate this dynamically
+      orderProducts: { 
+        create: orderProducts, 
+      }, 
+    }, 
+    select: ORDER_SELECT, 
+  }); 
+ 
+  return { 
+    ...newOrder, 
+    products: newOrder.orderProducts.map((op) => op.product), 
+  }; 
+};
+export const deleteById = async (id: number): Promise<void> => {
+  try{
+    await prisma.order.delete({
+      where: {
+        id,
+      },
+    });
+  } catch (error) {
+    throw handleDBError(error);
+  }
+};
+
+export const updateOrderStatus = async (id: number, status?: string, trackAndTraceCode?: string): Promise<void> => {
+  try {
+    const updateData: { status?: string; trackAndTraceCode?: string } = {};
+    if (status) updateData.status = status;
+    if (trackAndTraceCode) updateData.trackAndTraceCode = trackAndTraceCode;
+
+    await prisma.order.update({
+      where: { id },
+      data: updateData,
+    });
+  } catch (error) {
+    throw handleDBError(error);
+  }
 };

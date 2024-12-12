@@ -101,3 +101,15 @@ export const create = async (product: Product): Promise<Product> => {
     throw handleDBError(error);
   }
 };
+
+export const checkProductExists = async (id: number) => {
+  const count = await prisma.product.count({
+    where: {
+      id,
+    },
+  });
+
+  if (count === 0) {
+    throw ServiceError.notFound('Product with this id does not exist');
+  }
+};

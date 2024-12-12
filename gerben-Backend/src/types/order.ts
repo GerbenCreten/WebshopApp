@@ -24,6 +24,13 @@ export interface OrderWithDetails extends Entity {
     };
   }[];
 }
+export interface updateOrderRequest {
+  status?: string;
+  trackAndTraceCode?: string;
+}
+export interface CreateOrderInput extends Entity {
+  productIds: number[];
+}
 export interface GetOrderByUserRequest {
   id: number | 'me'; 
 }

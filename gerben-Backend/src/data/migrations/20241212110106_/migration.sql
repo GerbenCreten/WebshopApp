@@ -27,10 +27,11 @@ CREATE TABLE `order` (
 
 -- CreateTable
 CREATE TABLE `order_product` (
+    `id` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
     `order_id` INTEGER UNSIGNED NOT NULL,
     `product_id` INTEGER UNSIGNED NOT NULL,
 
-    PRIMARY KEY (`order_id`, `product_id`)
+    PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable

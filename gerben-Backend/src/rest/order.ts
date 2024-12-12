@@ -4,9 +4,10 @@ import { makeRequireRole, requireAuthentication } from '../core/auth';
 import validate from '../core/validation';
 import Role from '../core/roles'; 
 import * as orderService from '../service/order';
-import type { GetOrderByUserRequest, OrderWithDetails } from '../types/order';
+import type { GetOrderByUserRequest, OrderWithDetails, updateOrderRequest } from '../types/order';
 import Joi from 'joi';
 import { checkUserId } from './user';
+import type { IdParams } from '../types/common';
 
 const getAllOrders = async (ctx: KoaContext<OrderWithDetails[]>) => {
   const orders = await orderService.getAll();
@@ -45,6 +46,41 @@ getOrdersBySellerId.validationScheme = {
   },
 };
 
+const placeOrder = async (ctx: KoaContext<OrderWithDetails>) => { 
+  const orderData = ctx.request.body as { productIds: number[] };
+  const order = await orderService.placeOrder(orderData, ctx.state.session.userId);
+  ctx.body = order;
+  ctx.status = 201;
+};
+placeOrder.validationScheme = {
+  body: {
+    productIds: Joi.array().items(Joi.number().integer().positive()).min(1).required(),
+  },
+};
+const deleteOrder = async (ctx: KoaContext<void, IdParams>) => {
+  await orderService.deleteById(Number(ctx.params.id));
+  ctx.status = 204;
+};
+deleteOrder.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive().required(),
+  },
+};
+const updateOrderStatus = async (ctx: KoaContext<OrderWithDetails, IdParams, updateOrderRequest>) => {
+  const { status, trackAndTraceCode } = ctx.request.body;
+  await orderService.updateOrderStatus(Number(ctx.params.id), status, trackAndTraceCode);
+  ctx.status = 204;
+};
+updateOrderStatus.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive().required(),
+  },
+  body: {
+    status: Joi.string().valid('Processing', 'Shipped', 'Delivered', 'Cancelled').optional(),
+    trackAndTraceCode: Joi.string().max(255).optional(),
+  },
+};
+
 export default (parent: KoaRouter) => {
   const requireAdmin = makeRequireRole(Role.ADMIN);
   const router = new Router<GerbenBackendAppState, GerbenBackendAppContext>({
@@ -65,6 +101,26 @@ export default (parent: KoaRouter) => {
     validate(getOrdersBySellerId.validationScheme),
     checkUserId,
     getOrdersBySellerId);
+  router.post('/',
+    requireAuthentication,
+    validate(placeOrder.validationScheme),
+    placeOrder);
+  router.delete('/:id',
+    requireAuthentication,
+    requireAdmin,
+    validate(deleteOrder.validationScheme),
+    deleteOrder);
+  router.put('/:id',
+    requireAuthentication,
+    requireAdmin,
+    validate(updateOrderStatus.validationScheme),
+    updateOrderStatus);
+  // router.put('/:id',
+  //   requireAuthentication,
+  //   requireSeller,
+  //   validate(updateOrderStatus.validationScheme),
+  //   updateOrderStatus,
+  // );
 
   parent.use(router.routes())
     .use(router.allowedMethods());
