@@ -5,7 +5,7 @@ function Product(props) {
   const handleAddToCart = () => {
     console.log('Add to cart clicked for product:', props.name);
   }
-  const { name, price, category, seller, imgUrl } = props;
+  const { name, price, category, user, imgUrl } = props;
   return (
     <Card >
       <CardHeader>
@@ -29,7 +29,7 @@ function Product(props) {
             style={{ width: '100%', height: '100%', objectFit: 'contain' }} 
           />
         </Box>
-        <Text>{seller.name}</Text>
+        <Text>{"Seller: " + user.name}</Text>
       </CardBody>
       <CardFooter>
       <Button variant={'solid'} colorScheme='cyan' width='100%' onClick={handleAddToCart}>
