@@ -12,25 +12,26 @@ const CategoryList = () => {
   const [loading, setLoading] = useState(true); // 👈 1
 
   const {
-    data: categories = [],
+    data: categoriesData = {},
     isLoading,
     error,
   } = useSWR('categories', getAll);
- 
-  
+
+  const categories = categoriesData.items || [];
+  console.log('Categories data:', categories); // 👈 Update this line for debugging
+
+  const sortedCategories = Array.isArray(categories) ? categories.sort((a, b) =>
+    a.name.toUpperCase().localeCompare(b.name.toUpperCase())
+  ) : [];
 
   return (
     <AsyncData loading={isLoading} error={error}>
       <SimpleGrid spacing={4} templateColumns='repeat(auto-fill, minmax(400px, 1fr))'>
-        {categories
-          .sort((a, b) =>
-            a.name.toUpperCase().localeCompare(b.name.toUpperCase()),
-          )
-          .map((c) => (
-            <div className='col' key={c.id}>
-              <Category {...c} />
-            </div>
-          ))}
+        {sortedCategories.map((c) => (
+          <div className='col' key={c.id}>
+            <Category {...c} />
+          </div>
+        ))}
       </SimpleGrid>
     </AsyncData>
   );

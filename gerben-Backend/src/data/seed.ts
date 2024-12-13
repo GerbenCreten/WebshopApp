@@ -223,17 +223,14 @@ async function main() {
   await prisma.orderProduct.createMany({
     data: [
       {
-        status: 'Shipped',
         order_id: 1,
         product_id: 1,
       },
       {
-        status: 'Delivered',
         order_id: 1,
         product_id: 2,
       },
       {
-        status: 'Processing',
         order_id: 2,
         product_id: 3,
       },
@@ -242,17 +239,15 @@ async function main() {
         product_id: 4,
       },
       {
-        status: 'Delivered',
         order_id: 4,
         product_id: 5,
       },
       {
-        status: 'Shipped',
         order_id: 5,
         product_id: 5,
       },
     ],
-  });
+  }); 
 }
 
 main()

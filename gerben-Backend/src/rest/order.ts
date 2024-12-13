@@ -81,6 +81,11 @@ updateOrderStatus.validationScheme = {
   },
 };
 
+// const updateOrderProductStatus = async (ctx: KoaContext<OrderWithDetails, IdParams, updateOrderRequest>) => {
+//   const { status, trackAndTraceCode } = ctx.request.body;
+//   await orderService.updateOrderProductStatus(Number(ctx.params.id), status, trackAndTraceCode);
+//   ctx.status = 204;
+// }
 export default (parent: KoaRouter) => {
   const requireAdmin = makeRequireRole(Role.ADMIN);
   const router = new Router<GerbenBackendAppState, GerbenBackendAppContext>({
@@ -115,11 +120,11 @@ export default (parent: KoaRouter) => {
     requireAdmin,
     validate(updateOrderStatus.validationScheme),
     updateOrderStatus);
-  // router.put('/:id',
+  // router.put('/product/:id',
   //   requireAuthentication,
   //   requireSeller,
   //   validate(updateOrderStatus.validationScheme),
-  //   updateOrderStatus,
+  //   updateOrderProductStatus,
   // );
 
   parent.use(router.routes())
