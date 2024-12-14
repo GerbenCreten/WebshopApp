@@ -1,11 +1,15 @@
-import { Card, CardHeader, CardBody, CardFooter, Heading, Text, Button, Box } from '@chakra-ui/react'
-
+//src/Components/Products/Product.jsx
+import { Card, CardHeader, CardBody, CardFooter, Heading, Text, Button, Box, HStack } from '@chakra-ui/react'
+import { IoTrashOutline } from 'react-icons/io5';
 
 function Product(props) {
   const handleAddToCart = () => {
-    console.log('Add to cart clicked for product:', props.name);
   }
-  const { name, price, category, user, imgUrl } = props;
+  const {id,  name, price, category, user, imgUrl, onDelete } = props;
+  const handleDelete = () => {
+    console.log(`Delete clicked for product: ${name} with id: ${id} (type: ${typeof id}, length: ${id.length || 'N/A'})`);
+    onDelete(id);
+  }
   return (
     <Card >
       <CardHeader>
@@ -32,9 +36,14 @@ function Product(props) {
         <Text>{"Seller: " + user.name}</Text>
       </CardBody>
       <CardFooter>
-      <Button variant={'solid'} colorScheme='cyan' width='100%' onClick={handleAddToCart}>
-        Add to cart
-      </Button>
+        <HStack width="100%">
+          <Button variant={'solid'} colorScheme='cyan' width='90%' onClick={handleAddToCart}>
+            Add to cart
+          </Button>
+          <Button variant={'solid'} colorScheme='red' width='10%' onClick={handleDelete} p={0}>
+            <IoTrashOutline />
+          </Button>
+        </HStack>
       </CardFooter>
     </Card>
   )

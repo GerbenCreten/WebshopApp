@@ -1,3 +1,4 @@
+//src/api/index.js
 import axios from 'axios';
 
 const baseUrl = import.meta.env.VITE_API_URL;
@@ -10,12 +11,6 @@ export async function getAll(url) {
   console.error('Error:', error);
   throw error;}
 }
-export const deletebyId = async (url, id) => {
-  try {
-    const { data } = await axios.delete(`${baseUrl}/${url}/${id}`);
-    return data;
-  } catch (error) {
-    console.error('Error:', error);
-    throw error;
-  }
+export const deletebyId = async (url, {arg: id}) => {
+  await axios.delete(`${baseUrl}/${url}/${id}`);
 }

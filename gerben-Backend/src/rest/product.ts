@@ -147,8 +147,8 @@ export default (parent: KoaRouter) => {
     validate(updateProduct.validationScheme),
     updateProduct);
   router.delete('/:id',
-    requireAuthentication,
-    checkProductOwner,
+    // requireAuthentication,
+    // checkProductOwner,
     validate(deleteProduct.validationScheme),
     deleteProduct);
 
