@@ -24,6 +24,10 @@ export default function Navbar() {
             <Link as={NavLink} to="/about" px={2} py={1} rounded="md" _hover={{ bg: 'gray.200' }}>
               About us
             </Link>
+            <Link as={NavLink} to="/orders" px={2} py={1} rounded="md" _hover={{ bg: 'gray.200' }}>
+              Orders
+            </Link>
+
           </HStack>
           <Box flexGrow={1}></Box>
         </Flex>

@@ -11,26 +11,29 @@ const ProductList = () => {
   const [loading, setLoading] = useState(true); // 👈 1
 
   const {
-    data: productsData = {},
+    data: productsData = [],
     isLoading,
     error,
   } = useSWR('products', getAll);
 
-  const products = productsData.items || [];
+  if (isLoading) return <div>Loading...</div>;
+  if (error) return <div>Error loading products</div>;
 
-  console.log('Products data:', products); // 👈 Update this line for debugging
-    return (
-        <SimpleGrid spacing={4} templateColumns='repeat(auto-fill, minmax(400px, 1fr))'>
-            {products
-              .sort((a, b) =>
-                a.name.toUpperCase().localeCompare(b.name.toUpperCase()),
-              )
-              .map((p) => (
-                <div className='col' key={p.id}>
-                  <Product {...p} />
-                </div>
-              ))}
-            </SimpleGrid>
-      );
-    };
+  console.log('Raw products data:', productsData); // 👈 Add this line for debugging
+
+  // Ensure productsData is an array and handle its structure correctly
+  const products = Array.isArray(productsData.items) ? productsData.items : [];
+  console.log('Products data:', productsData); // 👈 Update this line for debugging
+  console.log('Products:', products); // 👈 Update this line for debugging
+
+  return (
+    <SimpleGrid spacing={4} templateColumns='repeat(auto-fill, minmax(400px, 1fr))'>
+      {products.map((p) => (
+        <div className='col' key={p.id}>
+          <Product {...p} />
+        </div>
+      ))}
+    </SimpleGrid>
+  );
+};
 export default ProductList;
