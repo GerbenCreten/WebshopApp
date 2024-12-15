@@ -1,12 +1,13 @@
 //src/Components/Products/ProductList.jsx
 import { useState } from "react";
 import { PRODUCT_DATA } from "../../api/mock_data";
-import Product from "./Product";
+import Product from "../../Components/Products/Product";
 import { Card, CardHeader, CardBody, CardFooter, Heading, Text } from '@chakra-ui/react'
 import { SimpleGrid } from '@chakra-ui/react';
 import { deletebyId, getAll } from "../../api";
 import useSWR from "swr";
 import useSWRMutation from "swr/mutation";
+import AsyncData from "../../components/AsyncData";
 
 const ProductList = () => {
   const [text, setText] = useState('');
@@ -22,8 +23,6 @@ const ProductList = () => {
     'products',
     deletebyId,
   );
-  if (isLoading) return <div>Loading...</div>;
-  if (error) return <div>Error loading products</div>;
 
 
   // Ensure productsData is an array and handle its structure correctly
@@ -31,6 +30,7 @@ const ProductList = () => {
 
 
   return (
+    <AsyncData loading={isLoading} error={error || deleteError}>
     <SimpleGrid spacing={4} templateColumns='repeat(auto-fill, minmax(400px, 1fr))'>
       {products.map((p) => (
         <div className='col' key={p.id}>
@@ -44,6 +44,7 @@ const ProductList = () => {
         </div>
       ))}
     </SimpleGrid>
+    </AsyncData>
   );
 };
 export default ProductList;

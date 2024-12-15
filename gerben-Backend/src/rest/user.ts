@@ -97,15 +97,15 @@ export default (parent: KoaRouter) => {
   const requireAdmin = makeRequireRole(Role.ADMIN);
 
   router.get('/',
-    requireAuthentication,
-    requireAdmin,
+    // requireAuthentication,
+    // requireAdmin,
     validate(getAllUsers.validationScheme),
     getAllUsers);
   
   router.get(
     '/:id',
-    requireAuthentication,
-    validate(getUserById.validationScheme),
+    // requireAuthentication,
+    // validate(getUserById.validationScheme),
     checkUserId,
     getUserById);
 

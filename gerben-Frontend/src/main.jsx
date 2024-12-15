@@ -6,13 +6,14 @@ import { ChakraProvider, extendTheme, OrderedList } from '@chakra-ui/react'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import NotFound from './pages/NotFound.jsx'
 import Home from './pages/Home.jsx'
-import Products from './pages/Products/Products.jsx'
 import CategoryList from './pages/Categories/CategoryList.jsx'
 import theme from './theme';
 import Layout from './pages/Layout.jsx'
 import { Navigate } from 'react-router-dom'
 import About from './pages/About.jsx'
-import Orders from './pages/Orders/Orders.jsx'
+import OrderList from './pages/Orders/OrderList.jsx'
+import ProductList from './pages/Products/ProductList.jsx'
+import AddOrEditProduct from './pages/Products/AddOrEditProduct.jsx'
 
 const router = createBrowserRouter([
   {
@@ -28,7 +29,20 @@ const router = createBrowserRouter([
       },
       {
         path: '/products',
-        element: <Products />,
+        children: [
+          {
+            index: true, 
+            element: <ProductList />,
+          },
+          {
+            path: 'add',
+            element: <AddOrEditProduct />,
+          },
+          {
+            path: 'add/:id',
+            element: <AddOrEditProduct />,
+          }
+        ],
       },
       {
         path: '/categories',
@@ -36,7 +50,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/orders',
-        element: <Orders />,
+        element: <OrderList />,
       },
       {
         path: '/about',

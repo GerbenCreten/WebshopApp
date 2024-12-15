@@ -2,7 +2,8 @@ import { useState } from "react";
 import useSWR from "swr";
 import { getAll } from "../../api";
 import { SimpleGrid } from "@chakra-ui/react";
-import Order from "./Order";
+import Order from "../../Components/Orders/Order";
+import AsyncData from "../../components/AsyncData";
 
 const OrderList = () => {
     const [text, setText] = useState('');
@@ -18,6 +19,7 @@ const OrderList = () => {
 
     console.log('Orders data:', orders);
     return (
+        <AsyncData loading={isLoading} error={error}>
         <SimpleGrid spacing={4} templateColumns='repeat(auto-fill, minmax(400px, 1fr))'>
             {orders
                 .sort((a, b) =>
@@ -29,6 +31,7 @@ const OrderList = () => {
                     </div>
                 ))}
         </SimpleGrid>
+        </AsyncData>
     );
 }
 export default OrderList;

@@ -97,9 +97,9 @@ export default (parent: KoaRouter) => {
     validate(getAllOrders.validationScheme),
     getAllOrders);
   router.get('/:id',
-    // requireAuthentication,
+    requireAuthentication,
     validate(getOrderByUserId.validationScheme),
-    // checkUserId,
+    checkUserId,
     getOrderByUserId);
   router.get('/seller/:id',
     requireAuthentication,
