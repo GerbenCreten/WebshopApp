@@ -1,9 +1,15 @@
 import { NavLink } from 'react-router-dom';
-import { Box, Flex, Link, HStack, Center } from '@chakra-ui/react';
+import { Box, Flex, Link, HStack, Center, theme } from '@chakra-ui/react';
 import { IoHome } from "react-icons/io5";
+import { themes, ThemeContext } from '../contexts/Theme.context';
+import { useContext } from 'react';
+import { IoMoonSharp, IoSunny } from 'react-icons/io5'; // 👈 4
+
 export default function Navbar() {
+  const { theme, toggleTheme } = useContext(ThemeContext); // 👈 2
+
   return (
-    <Box as="nav" bg="gray.100" p={4} boxShadow="md" position="sticky" top={0} zIndex={1}>
+    <Box as="nav" bg={theme === 'dark' ? 'gray.700' : 'gray.100'} textColor={theme === 'dark' ? 'white' : 'black'} p={4} boxShadow="md" position="sticky" top={0} zIndex={1}>
       <Center>
         <Flex
           maxW="1200px"
@@ -27,7 +33,13 @@ export default function Navbar() {
             <Link as={NavLink} to="/orders" px={2} py={1} rounded="md" _hover={{ bg: 'gray.200' }}>
               Orders
             </Link>
-
+            <button
+          className='btn btn-secondary'
+          type='button'
+          onClick={toggleTheme}
+        >
+          {theme === themes.dark ? <IoSunny /> : <IoMoonSharp />}
+        </button>
           </HStack>
           <Box flexGrow={1}></Box>
         </Flex>

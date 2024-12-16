@@ -1,15 +1,16 @@
 // src/pages/categories/CategoryList.jsx
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useContext } from 'react';
 import useSWR from 'swr';
 import { SimpleGrid } from '@chakra-ui/react';
 import Category from '../../components/categories/Category';
 import { getAll } from '../../api';
-import { CATEGORY_DATA } from '../../api/mock_data';
 import AsyncData from '../../components/AsyncData';
+import { ThemeContext } from '../../contexts/Theme.context';
 
 const CategoryList = () => {
+  const { theme } = useContext(ThemeContext);
   const [text, setText] = useState('');
-  const [loading, setLoading] = useState(true); // 👈 1
+  const [loading, setLoading] = useState(true); 
 
   const {
     data: categoriesData = {},
@@ -18,7 +19,7 @@ const CategoryList = () => {
   } = useSWR('categories', getAll);
 
   const categories = categoriesData.items || [];
-  console.log('Categories data:', categories); // 👈 Update this line for debugging
+  console.log('Categories data:', categories);
 
   const sortedCategories = Array.isArray(categories) ? categories.sort((a, b) =>
     a.name.toUpperCase().localeCompare(b.name.toUpperCase())
@@ -26,7 +27,7 @@ const CategoryList = () => {
 
   return (
     <AsyncData loading={isLoading} error={error}>
-      <SimpleGrid spacing={4} templateColumns='repeat(auto-fill, minmax(400px, 1fr))'>
+      <SimpleGrid spacing={4} templateColumns='repeat(auto-fill, minmax(400px, 1fr))' bg={theme === 'dark' ? 'gray.700' : 'gray.100'} textColor={theme === 'dark' ? 'white' : 'black'}>
         {sortedCategories.map((c) => (
           <div className='col' key={c.id}>
             <Category {...c} />

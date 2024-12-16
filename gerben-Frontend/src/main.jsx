@@ -14,6 +14,7 @@ import About from './pages/About.jsx'
 import OrderList from './pages/Orders/OrderList.jsx'
 import ProductList from './pages/Products/ProductList.jsx'
 import AddOrEditProduct from './pages/Products/AddOrEditProduct.jsx'
+import { ThemeProvider } from './contexts/Theme.context'; 
 
 const router = createBrowserRouter([
   {
@@ -39,7 +40,7 @@ const router = createBrowserRouter([
             element: <AddOrEditProduct />,
           },
           {
-            path: 'edit/:id',
+            path: 'add/:id',
             element: <AddOrEditProduct />,
           }
         ],
@@ -66,9 +67,16 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
+    <ThemeProvider>
+
     <ChakraProvider theme={theme}>
+
     <RouterProvider router={router} />
+
     </ChakraProvider>
+    </ThemeProvider>
+
+
   </StrictMode>,
 
 )

@@ -1,8 +1,9 @@
 //src/Components/Products/Product.jsx
 import { Card, CardHeader, CardBody, CardFooter, Heading, Text, Button, Box, HStack } from '@chakra-ui/react'
-import { memo } from 'react';
+import { memo, useContext } from 'react';
 import { IoPencilOutline, IoTrashOutline } from 'react-icons/io5';
 import { Link } from 'react-router-dom';
+import { ThemeContext } from '../../contexts/Theme.context';
 
 const ProductMemoized = memo(function Product({
   id,
@@ -13,8 +14,8 @@ const ProductMemoized = memo(function Product({
   imgUrl,
   description,
   onDelete
-}){
-
+}) {
+  const { theme } = useContext(ThemeContext);
 
   const handleAddToCart = () => {
   }
@@ -24,7 +25,7 @@ const ProductMemoized = memo(function Product({
   }
   console.log('Rendering product...');
   return (
-    <Card position="relative">
+    <Card position="relative" bg={theme === 'dark' ? 'gray.800' : 'white'} textColor={theme === 'dark' ? 'white' : 'black'} boxShadow={theme === 'dark' ? 'lg' : 'none'}>
       <CardHeader>
         <Heading size="md">{name}</Heading>
         <Button 

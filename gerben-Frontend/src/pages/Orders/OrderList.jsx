@@ -1,11 +1,13 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import useSWR from "swr";
 import { getAll } from "../../api";
 import { SimpleGrid } from "@chakra-ui/react";
 import Order from "../../Components/Orders/Order";
 import AsyncData from "../../components/AsyncData";
+import { ThemeContext } from '../../contexts/Theme.context';
 
 const OrderList = () => {
+    const { theme } = useContext(ThemeContext);
     const [text, setText] = useState('');
     const [loading, setLoading] = useState(true); 
 
@@ -20,7 +22,7 @@ const OrderList = () => {
     console.log('Orders data:', orders);
     return (
         <AsyncData loading={isLoading} error={error}>
-        <SimpleGrid spacing={4} templateColumns='repeat(auto-fill, minmax(400px, 1fr))'>
+        <SimpleGrid spacing={4} templateColumns='repeat(auto-fill, minmax(400px, 1fr))' bg={theme === 'dark' ? 'gray.700' : 'gray.100'} textColor={theme === 'dark' ? 'white' : 'black'}>
             {orders
                 .sort((a, b) =>
                     a.user.name.toUpperCase().localeCompare(b.user.name.toUpperCase()), // Updated sorting

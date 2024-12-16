@@ -2,15 +2,18 @@
 import { useCallback, useState } from "react";
 import { PRODUCT_DATA } from "../../api/mock_data";
 import Product from "../../Components/Products/Product";
-import { Card, CardHeader, CardBody, CardFooter, Heading, Text, Button } from '@chakra-ui/react'
+import { Card, CardHeader, CardBody, CardFooter, Heading, Text, Button, DarkMode } from '@chakra-ui/react'
 import { SimpleGrid } from '@chakra-ui/react';
 import { deletebyId, getAll } from "../../api";
 import useSWR from "swr";
 import useSWRMutation from "swr/mutation";
 import AsyncData from "../../components/AsyncData";
 import { Link } from "react-router-dom";
+import { useContext } from 'react'; 
+import { ThemeContext } from '../../contexts/Theme.context'; 
 
 const ProductList = () => {
+  const { theme } = useContext(ThemeContext);
   const [text, setText] = useState('');
   const [loading, setLoading] = useState(true); // 👈 1
 
@@ -42,26 +45,26 @@ const ProductList = () => {
 
   console.log('rendering products...')
   return (
-    <AsyncData loading={isLoading} error={error || deleteError}>
-    <SimpleGrid spacing={4} templateColumns='repeat(auto-fill, minmax(400px, 1fr))'>
-      {products.map((p) => (
-        <div className='col' key={p.id}>
-          <Product {...p}  onDelete={
-            //log the id of the product to be deleted
-            (id) => {
-              console.log(`Delete clicked for product with id: ${id}`);
-              handleDeleteProduct(id);
-            }
-          }/>
-        </div>
-      ))}
-      <Link to={"/products/add"}>
-      <Button colorScheme="teal" size="md">
-        Add Product
-      </Button>
-      </Link>
-    </SimpleGrid>
-    </AsyncData>
+      <AsyncData loading={isLoading} error={error || deleteError} >
+        <SimpleGrid spacing={4} templateColumns='repeat(auto-fill, minmax(400px, 1fr))' bg={theme === 'dark' ? 'gray.700' : 'gray.100'} textColor={theme === 'dark' ? 'white' : 'black'}>
+          {products.map((p) => (
+            <div className='col' key={p.id}>
+              <Product {...p}  onDelete={
+                //log the id of the product to be deleted
+                (id) => {
+                  console.log(`Delete clicked for product with id: ${id}`);
+                  handleDeleteProduct(id);
+                }
+              }/>
+            </div>
+          ))}
+          <Link to={"/products/add"}>
+            <Button colorScheme="teal" size="md">
+              Add Product
+            </Button>
+          </Link>
+        </SimpleGrid>
+      </AsyncData>
   );
 };
 export default ProductList;
