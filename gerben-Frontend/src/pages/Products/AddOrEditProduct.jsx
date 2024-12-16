@@ -38,7 +38,6 @@ export default function AddOrEditProduct() {
 
   return (
     <>
-      <h1>Add product</h1>
       <AsyncData 
       error={categoriesError || usersError || saveError || productError} 
       loading={categoriesLoading || usersLoading || productLoading}>

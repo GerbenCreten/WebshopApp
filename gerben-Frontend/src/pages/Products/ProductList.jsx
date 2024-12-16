@@ -2,12 +2,13 @@
 import { useCallback, useState } from "react";
 import { PRODUCT_DATA } from "../../api/mock_data";
 import Product from "../../Components/Products/Product";
-import { Card, CardHeader, CardBody, CardFooter, Heading, Text } from '@chakra-ui/react'
+import { Card, CardHeader, CardBody, CardFooter, Heading, Text, Button } from '@chakra-ui/react'
 import { SimpleGrid } from '@chakra-ui/react';
 import { deletebyId, getAll } from "../../api";
 import useSWR from "swr";
 import useSWRMutation from "swr/mutation";
 import AsyncData from "../../components/AsyncData";
+import { Link } from "react-router-dom";
 
 const ProductList = () => {
   const [text, setText] = useState('');
@@ -30,6 +31,12 @@ const ProductList = () => {
     },
     [deleteProduct],
   );
+
+  const handleAddProduct = () => {
+    // Logic to add a new product
+    console.log('Add Product button clicked');
+  };
+
   // Ensure productsData is an array and handle its structure correctly
   const products = Array.isArray(productsData.items) ? productsData.items : [];
 
@@ -48,6 +55,11 @@ const ProductList = () => {
           }/>
         </div>
       ))}
+      <Link to={"/products/add"}>
+      <Button colorScheme="teal" size="md">
+        Add Product
+      </Button>
+      </Link>
     </SimpleGrid>
     </AsyncData>
   );

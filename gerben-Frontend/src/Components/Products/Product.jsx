@@ -1,7 +1,8 @@
 //src/Components/Products/Product.jsx
 import { Card, CardHeader, CardBody, CardFooter, Heading, Text, Button, Box, HStack } from '@chakra-ui/react'
 import { memo } from 'react';
-import { IoTrashOutline } from 'react-icons/io5';
+import { IoPencilOutline, IoTrashOutline } from 'react-icons/io5';
+import { Link } from 'react-router-dom';
 
 const ProductMemoized = memo(function Product({
   id,
@@ -10,6 +11,7 @@ const ProductMemoized = memo(function Product({
   category,
   user,
   imgUrl,
+  description,
   onDelete
 }){
 
@@ -22,9 +24,19 @@ const ProductMemoized = memo(function Product({
   }
   console.log('Rendering product...');
   return (
-    <Card >
+    <Card position="relative">
       <CardHeader>
         <Heading size="md">{name}</Heading>
+        <Button 
+          as={Link} 
+          to={`/products/edit/${id}`} 
+          colorScheme="cyan" 
+          position="absolute" 
+          top="10px" 
+          right="10px"
+        >
+          <IoPencilOutline />
+        </Button>
       </CardHeader>
       <CardBody>
         <Text>€{price}</Text>
@@ -45,6 +57,7 @@ const ProductMemoized = memo(function Product({
           />
         </Box>
         <Text>{"Seller: " + user.name}</Text>
+        <Text mt={2}>{description}</Text>
       </CardBody>
       <CardFooter>
         <HStack width="100%">
