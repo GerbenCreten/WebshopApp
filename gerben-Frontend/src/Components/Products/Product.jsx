@@ -1,15 +1,26 @@
 //src/Components/Products/Product.jsx
 import { Card, CardHeader, CardBody, CardFooter, Heading, Text, Button, Box, HStack } from '@chakra-ui/react'
+import { memo } from 'react';
 import { IoTrashOutline } from 'react-icons/io5';
 
-function Product(props) {
+const ProductMemoized = memo(function Product({
+  id,
+  name,
+  price,
+  category,
+  user,
+  imgUrl,
+  onDelete
+}){
+
+
   const handleAddToCart = () => {
   }
-  const {id,  name, price, category, user, imgUrl, onDelete } = props;
   const handleDelete = () => {
     console.log(`Delete clicked for product: ${name} with id: ${id} (type: ${typeof id}, length: ${id.length || 'N/A'})`);
     onDelete(id);
   }
+  console.log('Rendering product...');
   return (
     <Card >
       <CardHeader>
@@ -47,6 +58,6 @@ function Product(props) {
       </CardFooter>
     </Card>
   )
-}
+});
 
-export default Product;
+export default ProductMemoized;

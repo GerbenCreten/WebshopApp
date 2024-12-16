@@ -2,6 +2,7 @@
 import { useForm } from 'react-hook-form'; // 👈 1
 import Category from '../categories/Category';
 import { img } from 'framer-motion/client';
+import { useNavigate } from 'react-router';
 
 const validationRules = {
     name: {
@@ -40,18 +41,18 @@ const  EMPTY_PRODUCT = {
     price: 0.0,
 };
 
-export default function ProductForm({ categories = [], saveProduct }) {
+export default function ProductForm({ categories = [],product = EMPTY_PRODUCT, saveProduct }) {
+  const navigate = useNavigate();
 
-    const product = EMPTY_PRODUCT;
   const { register, handleSubmit, formState: {errors, isValid}, reset } = useForm({
     mode: 'onBlur',
     defaultValues: {
         name: product?.name,
-        category_id: product?.Category.id,
+        category_id: product?.category_id,
         price: product?.price,
         imgUrl: product?.imgUrl,
         description: product?.description,
-        user_id: product?.user.id,
+        user_id: product?.user_id,
       },
   }); // 👈 2, 4 en 6
 
@@ -59,10 +60,14 @@ export default function ProductForm({ categories = [], saveProduct }) {
     if(!isValid) return;
     console.log(JSON.stringify(values));
     // Nieuwe transactie moet nog worden opgeslagen
-    await saveProduct(values, {
+    await saveProduct({
+      id: product?.id,
+      ...values,
+    },
+    {
         throwOnError: false,
         onSuccess: () => {
-            alert('Product added');
+            navigate('/products')
         },
     });
     reset(); 
@@ -164,7 +169,11 @@ export default function ProductForm({ categories = [], saveProduct }) {
         <div className='clearfix'>
           <div className='btn-group float-end'>
             <button type='submit' className='btn btn-primary'>
-              Add transaction
+              {product?.id
+              ? "Save product":
+               "Add product"
+
+              }
             </button>
           </div>
         </div>
