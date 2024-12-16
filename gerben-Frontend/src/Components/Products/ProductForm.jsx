@@ -3,6 +3,29 @@ import { useForm } from 'react-hook-form'; // 👈 1
 import Category from '../categories/Category';
 import { img } from 'framer-motion/client';
 
+const validationRules = {
+    name: {
+        required: 'Name is required',
+      },
+    user_id: {
+      required: 'User is required',
+      min: { value: 1, message: 'min 1' },
+    },
+    category_id: {
+        required: 'Category is required',
+        min: { value: 1, message: 'min 1' },
+      },
+    description: {
+        required: 'Description is required',      
+    },
+    price: {
+        required: 'Price is required',
+        min: { value: 0.01, message: 'min 0.01' },
+      },
+    name: {
+        required: 'Name is required',
+      },
+};
 const  EMPTY_PRODUCT = {
     user: {
         id: "",
@@ -17,11 +40,13 @@ const  EMPTY_PRODUCT = {
     price: 0.0,
 };
 
-export default function ProductForm({ categories = [] }) {
+export default function ProductForm({ categories = [], saveProduct }) {
 
     const product = EMPTY_PRODUCT;
-  const { register, handleSubmit, reset } = useForm({
+  const { register, handleSubmit, formState: {errors, isValid}, reset } = useForm({
+    mode: 'onBlur',
     defaultValues: {
+        name: product?.name,
         category_id: product?.Category.id,
         price: product?.price,
         imgUrl: product?.imgUrl,
@@ -30,9 +55,16 @@ export default function ProductForm({ categories = [] }) {
       },
   }); // 👈 2, 4 en 6
 
-  const onSubmit = (values) => {
+  const onSubmit = async (values) => {
+    if(!isValid) return;
     console.log(JSON.stringify(values));
     // Nieuwe transactie moet nog worden opgeslagen
+    await saveProduct(values, {
+        throwOnError: false,
+        onSuccess: () => {
+            alert('Product added');
+        },
+    });
     reset(); 
   };
 
@@ -40,24 +72,41 @@ export default function ProductForm({ categories = [] }) {
     <>
       <form onSubmit={handleSubmit(onSubmit)} className='w-50 mb-3'>
         <div className='mb-3'>
-          <label htmlFor='userId' className='form-label'>
+          <label htmlFor='name' className='form-label'>
+            name
+          </label>
+          <input
+            {...register('name', validationRules.name)}
+            id='name'
+            type='string'
+            className='form-control'
+            placeholder='name'
+            required
+          />
+        {errors.name && <p className="form-text text-danger fw-bold" style={{ color: 'red' }}>{errors.name.message}</p> }
+
+        </div>
+        <div className='mb-3'>
+          <label htmlFor='user_id' className='form-label'>
             User Id
           </label>
           <input
-            {...register('userId')}
-            id='userId'
+            {...register('user_id', validationRules.user_id)}
+            id='user_id'
             type='number'
             className='form-control'
-            placeholder='userid'
+            placeholder='user_id'
             required
           />
+        {errors.user_id && <p className="form-text text-danger fw-bold" style={{ color: 'red' }}>{errors.user_id.message}</p> }
+
         </div>
         <div className='mb-3'>
           <label htmlFor='places' className='form-label'>
             Category
           </label>
           <select
-            {...register('category_id')}
+            {...register('category_id', validationRules.category_id)}
             id='categories'
             className='form-select'
             required
@@ -71,18 +120,20 @@ export default function ProductForm({ categories = [] }) {
               </option>
             ))}
           </select>
+          {errors.category_id && <p className="form-text text-danger fw-bold" style={{ color: 'red' }}>{errors.category_id.message}</p> }
         </div>
         <div className='mb-3'>
           <label htmlFor='description' className='form-label'>
             Description
           </label>
          <input
-            {...register('description')}
+            {...register('description', validationRules.description)}
             id='description'
             type='string'
             className='form-control'
             required
           />
+          {errors.description && <p className="form-text text-danger fw-bold" style={{ color: 'red' }}>{errors.description.message}</p> }
         </div>
 
         <div className='mb-3'>
@@ -94,7 +145,6 @@ export default function ProductForm({ categories = [] }) {
             id='imgUrl'
             type='string'
             className='form-control'
-            required
           />
         </div>
 
@@ -103,12 +153,13 @@ export default function ProductForm({ categories = [] }) {
             Price
           </label>
          <input
-            {...register('price')}
+            {...register('price', validationRules.price)}
             id='price'
             type='double'
             className='form-control'
             required
           />
+          {errors.price && <p className="form-text text-danger fw-bold" style={{ color: 'red' }}>{errors.price.message}</p> }
         </div>
         <div className='clearfix'>
           <div className='btn-group float-end'>

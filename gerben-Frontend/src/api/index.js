@@ -14,3 +14,6 @@ export async function getAll(url) {
 export const deletebyId = async (url, {arg: id}) => {
   await axios.delete(`${baseUrl}/${url}/${id}`);
 }
+export const save = async (url, { arg: body }) => {
+  await axios.post(`${baseUrl}/${url}`, body);
+};
