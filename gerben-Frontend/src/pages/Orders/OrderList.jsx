@@ -15,7 +15,7 @@ const OrderList = () => {
         data: ordersData = [],
         isLoading,
         error,
-    } = useSWR('orders/3', getAll); // Updated endpoint
+    } = useSWR('orders/2', getAll); // Updated endpoint
 
     const orders = ordersData || []; // Removed .items
 

@@ -1,9 +1,12 @@
 import { Card, CardHeader, CardBody, Heading, Text, Box } from '@chakra-ui/react'
+import { useContext } from 'react';
+import { ThemeContext } from '../../contexts/Theme.context';
 
 function Order(props) {
+  const { theme } = useContext(ThemeContext);
   const { id, status, trackAndTraceCode, user, orderProducts } = props;
   return (
-    <Card>
+    <Card bg={theme === 'dark' ? 'gray.800' : 'white'} textColor={theme === 'dark' ? 'white' : 'black'} boxShadow={theme === 'dark' ? 'lg' : 'none'}>
       <CardHeader>
         <Heading size="md">Order #{id}</Heading>
         <Text>Status: {status}</Text>
