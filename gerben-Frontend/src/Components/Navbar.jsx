@@ -18,19 +18,19 @@ export default function Navbar() {
           alignItems={{ base: 'flex-start', sm: 'center' }}
         >
           <HStack spacing={4} mb={{ base: 4, sm: 0 }}>
-            <Link as={NavLink} to="/home" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
+            <Link as={NavLink} data-cy="home" to="/home" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
               <IoHome />
             </Link>
-            <Link as={NavLink} to="/products" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
+            <Link as={NavLink} data-cy="products" to="/products" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
               Products
             </Link>
-            <Link as={NavLink} to="/categories" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
+            <Link as={NavLink} data-cy="categories" to="/categories" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
               Categories
             </Link>
-            <Link as={NavLink} to="/about" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
+            <Link as={NavLink} data-cy="about" to="/about" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
               About us
             </Link>
-            <Link as={NavLink} to="/orders" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
+            <Link as={NavLink} data-cy="orders" to="/orders" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
               Orders
             </Link>
             <button

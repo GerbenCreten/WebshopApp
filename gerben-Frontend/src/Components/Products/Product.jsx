@@ -27,7 +27,7 @@ const ProductMemoized = memo(function Product({
   return (
     <Card position="relative" bg={theme === 'dark' ? 'gray.700' : 'gray.400'} textColor={theme === 'dark' ? 'white' : 'black'} boxShadow={theme === 'dark' ? 'lg' : 'none'}>
       <CardHeader>
-        <Heading size="md">{name}</Heading>
+        <Heading size="md" data-cy='product-name'>{name}</Heading>
         <Button 
           as={Link} 
           to={`/products/edit/${id}`} 
@@ -35,13 +35,14 @@ const ProductMemoized = memo(function Product({
           position="absolute" 
           top="10px" 
           right="10px"
+          data-cy="edit-product"
         >
           <IoPencilOutline />
         </Button>
       </CardHeader>
       <CardBody>
-        <Text>€{price}</Text>
-        <Text>{category.name}</Text>
+        <Text data-cy="product-price">€{price}</Text>
+        <Text data-cy="product-categoryName">{category.name}</Text>
         <Box 
           border="2px solid black" 
           borderRadius="15px" 
@@ -50,6 +51,7 @@ const ProductMemoized = memo(function Product({
           width="100%" 
           height="300px"
           backgroundColor="white" 
+          data-cy="product-image"
         >
           <img 
             src={imgUrl} 
@@ -57,15 +59,15 @@ const ProductMemoized = memo(function Product({
             style={{ width: '100%', height: '100%', objectFit: 'contain' }} 
           />
         </Box>
-        <Text>{"Seller: " + user.name}</Text>
-        <Text mt={2}>{description}</Text>
+        <Text data-cy="product-seller">{"Seller: " + user.name}</Text>
+        <Text mt={2} data-cy="product-description">{description}</Text>
       </CardBody>
       <CardFooter>
         <HStack width="100%">
-          <Button variant={'solid'} colorScheme='cyan' width='90%' onClick={handleAddToCart}>
+          <Button variant={'solid'} colorScheme='cyan' width='90%' data-cy="product-addToCart" onClick={handleAddToCart}>
             Add to cart
           </Button>
-          <Button variant={'solid'} colorScheme='red' width='10%' onClick={handleDelete} p={0}>
+          <Button variant={'solid'} colorScheme='red' width='10%' onClick={handleDelete} p={0} data-cy="product-delete">
             <IoTrashOutline />
           </Button>
         </HStack>

@@ -46,20 +46,21 @@ const ProductList = () => {
   console.log('rendering products...')
   return (
       <AsyncData loading={isLoading} error={error || deleteError} >
-        <SimpleGrid spacing={4} templateColumns='repeat(auto-fill, minmax(400px, 1fr))' textColor={theme === 'dark' ? 'white' : 'black'}>
+        <SimpleGrid spacing={4} templateColumns='repeat(auto-fill, minmax(400px, 1fr))' textColor={theme === 'dark' ? 'white' : 'black'} >
           {products.map((p) => (
-            <div className='col' key={p.id}>
+            <div className='col' key={p.id} data-cy="product-list">
               <Product {...p}  onDelete={
                 //log the id of the product to be deleted
                 (id) => {
                   console.log(`Delete clicked for product with id: ${id}`);
                   handleDeleteProduct(id);
                 }
+                
               }/>
             </div>
           ))}
           <Link to={"/products/add"}>
-            <Button colorScheme="teal" size="md">
+            <Button colorScheme="teal" size="md" data-cy="add-product">
               Add Product
             </Button>
           </Link>

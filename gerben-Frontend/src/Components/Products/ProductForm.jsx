@@ -1,3 +1,4 @@
+//src/Components/Products/ProductForm.jsx
 import React, { useContext } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
@@ -121,8 +122,9 @@ export default function ProductForm({
                 {...register('name', validationRules.name)}
                 placeholder='Product Name'
                 required
+                data-cy="product-name-input"
               />
-              <FormErrorMessage>{errors.name && errors.name.message}</FormErrorMessage>
+              <FormErrorMessage data-cy="product-name-error">{errors.name && errors.name.message}</FormErrorMessage>
             </FormControl>
 
             <FormControl isInvalid={!!errors.user_id}>
@@ -131,6 +133,7 @@ export default function ProductForm({
                 {...register('user_id', validationRules.user_id)}
                 placeholder='-- Select a user --'
                 required
+                data-cy="product-user-input"
               >
                 {users.map(({ id, name }) => (
                   <option key={id} value={id}>
@@ -147,6 +150,7 @@ export default function ProductForm({
                 {...register('category_id', validationRules.category_id)}
                 placeholder='-- Select a category --'
                 required
+                data-cy="product-category-input"
               >
                 {categories.map(({ id, name }) => (
                   <option key={id} value={id}>
@@ -163,6 +167,7 @@ export default function ProductForm({
                 {...register('description', validationRules.description)}
                 placeholder='Product Description'
                 required
+                data-cy="product-description-input"
               />
               <FormErrorMessage>{errors.description && errors.description.message}</FormErrorMessage>
             </FormControl>
@@ -172,6 +177,7 @@ export default function ProductForm({
               <Input
                 {...register('imgUrl')}
                 placeholder='Image URL (Optional)'
+                data-cy="product-img-input"
               />
             </FormControl>
 
@@ -183,6 +189,7 @@ export default function ProductForm({
                 step='0.01'
                 placeholder='Price'
                 required
+                data-cy="product-price-input"
               />
               <FormErrorMessage>{errors.price && errors.price.message}</FormErrorMessage>
             </FormControl>
@@ -193,6 +200,7 @@ export default function ProductForm({
               size="lg" 
               w="full"
               mt={4}
+              data-cy="save-product"
             >
               {product?.id ? "Save Product" : "Add Product"}
             </Button>
