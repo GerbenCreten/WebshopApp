@@ -25,7 +25,7 @@ const ProductMemoized = memo(function Product({
   }
   console.log('Rendering product...');
   return (
-    <Card position="relative" bg={theme === 'dark' ? 'gray.800' : 'white'} textColor={theme === 'dark' ? 'white' : 'black'} boxShadow={theme === 'dark' ? 'lg' : 'none'}>
+    <Card position="relative" bg={theme === 'dark' ? 'gray.700' : 'gray.400'} textColor={theme === 'dark' ? 'white' : 'black'} boxShadow={theme === 'dark' ? 'lg' : 'none'}>
       <CardHeader>
         <Heading size="md">{name}</Heading>
         <Button 

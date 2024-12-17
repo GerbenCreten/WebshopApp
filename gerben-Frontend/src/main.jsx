@@ -40,7 +40,7 @@ const router = createBrowserRouter([
             element: <AddOrEditProduct />,
           },
           {
-            path: 'add/:id',
+            path: 'edit/:id',
             element: <AddOrEditProduct />,
           }
         ],

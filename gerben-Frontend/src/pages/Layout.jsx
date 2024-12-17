@@ -8,7 +8,7 @@ export default function Layout() {
   return (
     <ThemeContext.Provider value={{ theme: 'dark' }}>
 
-    <div className='container-xl'>
+    <div className='container-xl bg-dark' >
       <Navbar />
       <Outlet />
       <ScrollRestoration /> 

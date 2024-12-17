@@ -42,7 +42,6 @@ model OrderProduct {
   id Int @id @default(autoincrement()) @db.UnsignedInt
   order_id   Int @db.UnsignedInt
   product_id Int @db.UnsignedInt
-  status     String @db.VarChar(25)
   order     Order   @relation(fields: [order_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_orderproduct_order")
   product   Product @relation(fields: [product_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_orderproduct_product")
 }

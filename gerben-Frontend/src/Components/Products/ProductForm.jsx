@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router';
 import { 
@@ -16,6 +16,7 @@ import {
   CardHeader,
   Heading
 } from '@chakra-ui/react';
+import { ThemeContext } from '../../contexts/Theme.context';
 
 const validationRules = {
   name: {
@@ -59,6 +60,7 @@ export default function ProductForm({
   saveProduct 
 }) {
   const navigate = useNavigate();
+  const { theme } = useContext(ThemeContext);
 
   const { 
     register, 
@@ -98,6 +100,8 @@ export default function ProductForm({
         variant="outline" 
         w="full" 
         boxShadow="md"
+        bg={theme === 'dark' ? 'gray.700' : 'gray.400'} 
+        textColor={theme === 'dark' ? 'white' : 'black'}
       >
         <CardHeader>
           <Heading size="lg" textAlign="center">

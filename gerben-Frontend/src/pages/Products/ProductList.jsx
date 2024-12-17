@@ -46,7 +46,7 @@ const ProductList = () => {
   console.log('rendering products...')
   return (
       <AsyncData loading={isLoading} error={error || deleteError} >
-        <SimpleGrid spacing={4} templateColumns='repeat(auto-fill, minmax(400px, 1fr))' bg={theme === 'dark' ? 'gray.700' : 'gray.100'} textColor={theme === 'dark' ? 'white' : 'black'}>
+        <SimpleGrid spacing={4} templateColumns='repeat(auto-fill, minmax(400px, 1fr))' textColor={theme === 'dark' ? 'white' : 'black'}>
           {products.map((p) => (
             <div className='col' key={p.id}>
               <Product {...p}  onDelete={

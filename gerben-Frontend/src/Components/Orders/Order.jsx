@@ -6,7 +6,7 @@ function Order(props) {
   const { theme } = useContext(ThemeContext);
   const { id, status, trackAndTraceCode, user, orderProducts } = props;
   return (
-    <Card bg={theme === 'dark' ? 'gray.800' : 'white'} textColor={theme === 'dark' ? 'white' : 'black'} boxShadow={theme === 'dark' ? 'lg' : 'none'}>
+    <Card bg={theme === 'dark' ? 'gray.700' : 'gray.400'}  textColor={theme === 'dark' ? 'white' : 'black'} boxShadow={theme === 'dark' ? 'lg' : 'none'}>
       <CardHeader>
         <Heading size="md">Order #{id}</Heading>
         <Text>Status: {status}</Text>
