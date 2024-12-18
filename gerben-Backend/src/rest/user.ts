@@ -14,6 +14,7 @@ import type {
   GetUserRequest,
   LoginResponse,
   PublicUser,
+  PublicUserRoles,
 }
   from '../types/users';
 
@@ -57,7 +58,23 @@ getUserById.validationScheme = {
     ),
   },
 };
-
+const getUserRolesById = async (
+  ctx: KoaContext<PublicUserRoles, GetUserRequest>,
+) => {
+  const userRoles = await userService.getUserRolesById(
+    ctx.params.id === 'me' ? ctx.state.session.userId : ctx.params.id,
+  );
+  ctx.status = 200;
+  ctx.body = userRoles;
+};
+getUserRolesById.validationScheme = {
+  params: {
+    id: Joi.alternatives().try(
+      Joi.number().integer().positive(),
+      Joi.string().valid('me'),
+    ),
+  },
+};
 const deleteUser = async (ctx: KoaContext<void, IdParams>) => {
   await userService.deleteById(Number(ctx.params.id));
   ctx.status = 204;
@@ -97,8 +114,8 @@ export default (parent: KoaRouter) => {
   const requireAdmin = makeRequireRole(Role.ADMIN);
 
   router.get('/',
-    // requireAuthentication,
-    // requireAdmin,
+    requireAuthentication,
+    requireAdmin,
     validate(getAllUsers.validationScheme),
     getAllUsers);
   
@@ -108,7 +125,13 @@ export default (parent: KoaRouter) => {
     validate(getUserById.validationScheme),
     checkUserId,
     getUserById);
-
+  router.get(
+    '/:id/roles',
+    requireAuthentication,
+    validate(getUserRolesById.validationScheme),
+    checkUserId,
+    getUserRolesById);
+  
   router.delete('/:id',
     requireAuthentication,
     validate(deleteUser.validationScheme),

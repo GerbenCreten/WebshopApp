@@ -14,7 +14,6 @@ axios.interceptors.request.use((config) => {
   if (token) {
     config.headers['Authorization'] = `Bearer ${token}`;
   }
-
   return config;
 });
 
@@ -31,6 +30,11 @@ export const deletebyId = async (url, {arg: id}) => {
 }
 export const getById = async (url) => {
   const { data } = await axios.get(`${baseUrl}/${url}`);
+  return data;
+};
+export const getByIds = async (url, { arg: ids }) => {
+  const { data } = await axios.post(`${baseUrl}/${url}`, ids);
+
   return data;
 };
 export const updateById = async (url, { arg: body }) => {

@@ -1,3 +1,4 @@
+//src/rest/product.ts
 import Router from '@koa/router';
 import * as productService from '../service/products';
 import type {
@@ -46,6 +47,7 @@ const getAllProducts = async (ctx: KoaContext<GetAllProductsResponse>) => {
   };
   ctx.status = 200;
 };
+
 getAllProducts.validationScheme = null;
 
 const getProductById = async (ctx: KoaContext<GetProductByIdResponse, IdParams>) => {
@@ -122,6 +124,21 @@ deleteProduct.validationScheme = {
     id: Joi.number().integer().positive().required(),
   },
 };
+
+const getProductsByIds = async (ctx: KoaContext<GetAllProductsResponse, void, { ids: number[] }>) => {
+  const products = await productService.getByIds(ctx.request.body.ids);
+  ctx.body = {
+    items: products,
+  };
+  ctx.status = 200;
+};
+
+getProductsByIds.validationScheme = {
+  body: {
+    ids: Joi.array().items(Joi.number().integer().positive().required()).required(),
+  },
+};
+
 export default (parent: KoaRouter) => {
   const router = new Router<GerbenBackendAppState, GerbenBackendAppContext>({
     prefix: '/products',
@@ -136,21 +153,24 @@ export default (parent: KoaRouter) => {
   const requireSeller = makeRequireRole(Role.SELLER);
 
   router.post('/',
-    // requireAuthentication,
-    // requireSeller,
+    requireAuthentication,
+    requireSeller,
     validate(createProduct.validationScheme),
     createProduct);
   router.put('/:id',
-    // requireAuthentication,
-    // requireSeller,
-    // checkProductOwner,
+    requireAuthentication,
+    requireSeller,
+    checkProductOwner,
     validate(updateProduct.validationScheme),
     updateProduct);
   router.delete('/:id',
-    // requireAuthentication,
-    // checkProductOwner,
+    requireAuthentication,
+    checkProductOwner,
     validate(deleteProduct.validationScheme),
     deleteProduct);
+  router.post('/by-ids',
+    validate(getProductsByIds.validationScheme),
+    getProductsByIds);
 
   parent.use(router.routes())
     .use(router.allowedMethods());

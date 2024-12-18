@@ -1,15 +1,31 @@
 import { NavLink } from 'react-router-dom';
-import { Box, Flex, Link, HStack, Center, theme } from '@chakra-ui/react';
-import { IoHome } from "react-icons/io5";
+import { Box, Flex, Link, HStack, Center, theme, Text } from '@chakra-ui/react';
+import { IoHome, IoCart } from "react-icons/io5"; // Added IoCart
 import { themes, ThemeContext } from '../contexts/Theme.context';
-import { useContext } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { IoMoonSharp, IoSunny } from 'react-icons/io5'; // 👈 4
 import { useAuth } from '../contexts/auth';
+import { getById } from '../api';
+import useSWR from 'swr';
 
 
 export default function Navbar() {
   const { isAuthed } = useAuth();
   const { theme, toggleTheme } = useContext(ThemeContext); // 👈 2
+  const [cartCount, setCartCount] = useState(0); // Added state for cart count
+
+  useEffect(() => {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    setCartCount(cart.length);
+  }, []);
+
+  const {
+    data: userRoles = [],
+    isLoading,
+    error,
+  } = useSWR(isAuthed ? 'users/me/roles' : null, getById);
+
+  const roles = userRoles.roles ? JSON.parse(userRoles.roles) : [];
 
   return (
     <Box as="nav" bg={theme === 'dark' ? 'gray.700' : 'gray.400'} textColor={theme === 'dark' ? 'white' : 'black'} p={4} boxShadow="md" position="sticky" top={0} zIndex={1}>
@@ -45,15 +61,26 @@ export default function Navbar() {
                 Login
               </Link>
             )}
-            <button
-          className='btn btn-secondary'
-          type='button'
-          onClick={toggleTheme}
-        >
-          {theme === themes.dark ? <IoSunny /> : <IoMoonSharp />}
-        </button>
+            { isAuthed && (
+              <Text data-cy="user-roles" px={2} py={1} rounded="md">
+                Roles: {roles.join(', ')}
+              </Text>
+            )}
           </HStack>
           <Box flexGrow={1}></Box>
+          <HStack spacing={4}>
+            <Link as={NavLink} data-cy="cart" to="/cart" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
+              <IoCart />
+              <Text as="span" ml={1} data-cy="cart-count">{cartCount}</Text>
+            </Link>
+            <button
+              className='btn btn-secondary'
+              type='button'
+              onClick={toggleTheme}
+            >
+              {theme === themes.dark ? <IoSunny /> : <IoMoonSharp />}
+            </button>
+          </HStack>
         </Flex>
       </Center>
     </Box>

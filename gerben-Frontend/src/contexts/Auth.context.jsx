@@ -25,6 +25,14 @@ export const AuthProvider = ({ children }) => {
   } = useSWRMutation('sessions', api.post);
 
   const {
+    data: userRoles = [],
+    isLoading,
+    error,
+  } = useSWR(token ? 'users/me/roles' : null, api.getById);
+
+  const roles = userRoles.roles ? JSON.parse(userRoles.roles) : [];
+
+  const {
     isMutating: registerLoading,
     error: registerError,
     trigger: doRegister,
@@ -37,6 +45,13 @@ export const AuthProvider = ({ children }) => {
     },
     [],
   );
+
+  const isAdmin = useMemo(() => {
+    return roles.includes('admin');
+  }, [roles]);
+  const isSeller = useMemo(() => {
+    return roles.includes('seller');
+  }, [roles]);
 
   const login = useCallback(
     async (email, password) => {
@@ -91,9 +106,10 @@ export const AuthProvider = ({ children }) => {
       login,
       logout,
       register,
+      isAdmin, // Add isAdmin to the value object
     }),
     [token, user, loginError, loginLoading, userError, userLoading, registerError,
-      registerLoading, login, logout, register],
+      registerLoading, login, logout, register, isAdmin, isSeller], // Add isAdmin to the dependencies
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

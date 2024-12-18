@@ -2,7 +2,7 @@ import type { User} from '@prisma/client';
 import { prisma } from '../data';
 import ServiceError from '../core/serviceError'; 
 import handleDBError from './_handleDBError';
-import type { PublicUser, UserCreateInput } from '../types/users'; 
+import type { PublicUser, PublicUserRoles, UserCreateInput } from '../types/users'; 
 import jwt from 'jsonwebtoken';
 import { hashPassword, verifyPassword } from '../core/password';
 import { generateJWT, verifyJWT } from '../core/jwt';
@@ -84,6 +84,10 @@ const makeExposedUser = ({ id, name, email }: User): PublicUser => ({
   id,
   name,
   email,
+});
+const makeUserRoleList = ({ id, roles }: User): PublicUserRoles => ({
+  id,
+  roles,
 });
 
 export const register = async ({
@@ -177,4 +181,18 @@ export const checkProductOwner = async (userId: number, productId: number): Prom
   if (product.user_id !== userId) {
     throw ServiceError.forbidden('You are not allowed to modify this product');
   }
+};
+
+export const getUserRolesById = async (id: number): Promise<PublicUserRoles> => {
+  const user = await prisma.user.findUnique({
+    where: {
+      id: id,
+    },
+  });
+  
+  if (!user) {
+    throw ServiceError.notFound('No user with this id exists');
+  }
+  
+  return makeUserRoleList(user);
 };

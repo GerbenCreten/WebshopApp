@@ -92,14 +92,14 @@ export default (parent: KoaRouter) => {
     prefix: '/orders',
   });
   router.get('/', 
-    // requireAuthentication,
-    // requireAdmin,
+    requireAuthentication,
+    requireAdmin,
     validate(getAllOrders.validationScheme),
     getAllOrders);
   router.get('/:id',
-    // requireAuthentication,
+    requireAuthentication,
     validate(getOrderByUserId.validationScheme),
-    // checkUserId,
+    checkUserId,
     getOrderByUserId);
   router.get('/seller/:id',
     requireAuthentication,

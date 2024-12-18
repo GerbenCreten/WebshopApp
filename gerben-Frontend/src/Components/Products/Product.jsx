@@ -13,12 +13,22 @@ const ProductMemoized = memo(function Product({
   user,
   imgUrl,
   description,
-  onDelete
+  onDelete,
+  isAdmin
 }) {
   const { theme } = useContext(ThemeContext);
 
   const handleAddToCart = () => {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    if (!cart.includes(id)) {
+      cart.push(id);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      console.log(`Product with id: ${id} added to cart`);
+    } else {
+      console.log(`Product with id: ${id} is already in the cart`);
+    }
   }
+
   const handleDelete = () => {
     console.log(`Delete clicked for product: ${name} with id: ${id} (type: ${typeof id}, length: ${id.length || 'N/A'})`);
     onDelete(id);
@@ -28,7 +38,7 @@ const ProductMemoized = memo(function Product({
     <Card position="relative" bg={theme === 'dark' ? 'gray.700' : 'gray.400'} textColor={theme === 'dark' ? 'white' : 'black'} boxShadow={theme === 'dark' ? 'lg' : 'none'}>
       <CardHeader>
         <Heading size="md" data-cy='product-name'>{name}</Heading>
-        <Button 
+        {isAdmin &&(<Button 
           as={Link} 
           to={`/products/edit/${id}`} 
           colorScheme="cyan" 
@@ -38,7 +48,7 @@ const ProductMemoized = memo(function Product({
           data-cy="edit-product"
         >
           <IoPencilOutline />
-        </Button>
+        </Button>)}
       </CardHeader>
       <CardBody>
         <Text data-cy="product-price">€{price}</Text>
@@ -67,9 +77,11 @@ const ProductMemoized = memo(function Product({
           <Button variant={'solid'} colorScheme='cyan' width='90%' data-cy="product-addToCart" onClick={handleAddToCart}>
             Add to cart
           </Button>
-          <Button variant={'solid'} colorScheme='red' width='10%' onClick={handleDelete} p={0} data-cy="product-delete">
-            <IoTrashOutline />
-          </Button>
+          {isAdmin && (
+      <Button variant={'solid'} colorScheme='red' width='10%' onClick={handleDelete} p={0} data-cy="product-delete">
+        <IoTrashOutline />
+      </Button>
+    )}
         </HStack>
       </CardFooter>
     </Card>

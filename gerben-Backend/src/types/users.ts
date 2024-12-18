@@ -46,6 +46,8 @@ export interface RegisterUserRequest{
 export interface UserUpdateInput
   extends Pick<UserCreateInput, 'name' | 'email' | 'huisnummer' | 'straat' | 'land' | 'postcode' | 'stad'> {}
 export interface PublicUser extends Pick<User, 'id' | 'name' | 'email'> {}
+export interface PublicUserRoles extends Pick<User, 'id' | 'roles'> {}
+
 export interface UserUpdateInput extends UserCreateInput {}
 
 export interface CreateUserRequest extends UserCreateInput {}

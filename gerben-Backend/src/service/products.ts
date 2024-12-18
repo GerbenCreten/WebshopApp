@@ -49,6 +49,17 @@ export const getById = async (id: number): Promise<ProductWithDetails> => {
   return product;
 };
 
+export const getByIds = async (ids: number[]): Promise<ProductWithDetails[]> => {
+  return prisma.product.findMany({
+    where: {
+      id: {
+        in: ids,
+      },
+    },
+    select: PRODUCT_SELECT,
+  });
+};
+
 // update functions
 
 export const updateById = async (id: number, changes: ProductUpdateInput): Promise<Product> => {

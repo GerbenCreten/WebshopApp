@@ -19,6 +19,7 @@ import { AuthProvider } from './contexts/Auth.context';
 import Login from './pages/Login.jsx'
 import PrivateRoute from './Components/PrivateRoute.jsx'
 import Logout from './pages/Logout.jsx'
+import Cart from './Components/cart.jsx'
 
 const router = createBrowserRouter([
   {
@@ -63,6 +64,10 @@ const router = createBrowserRouter([
       {
         path: '/about',
         element: <About />,
+      },
+      {
+        path: '/cart',
+        element: <Cart />,
       },
       {
         path: '/login',
