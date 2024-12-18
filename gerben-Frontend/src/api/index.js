@@ -1,7 +1,22 @@
 //src/api/index.js
-import axios from 'axios';
+import axiosRoot from 'axios';
+import { JWT_TOKEN_KEY } from '../contexts/Auth.context';
 
 const baseUrl = import.meta.env.VITE_API_URL;
+
+export const axios = axiosRoot.create({
+  baseURL: baseUrl,
+});
+
+axios.interceptors.request.use((config) => {
+  const token = localStorage.getItem(JWT_TOKEN_KEY);
+
+  if (token) {
+    config.headers['Authorization'] = `Bearer ${token}`;
+  }
+
+  return config;
+});
 
 export async function getAll(url) {
   try{
@@ -20,7 +35,7 @@ export const getById = async (url) => {
 };
 export const updateById = async (url, { arg: body }) => {
   const { id, ...values } = body;
-  await axios.put(`${baseUrl}/${url}/${id}`, values);
+  await axios.put(`${baseUrl}/${url}/${id}`, values);  
 };
 export async function save(url, { arg: { id, ...data } }) {
   await axios({
@@ -28,4 +43,9 @@ export async function save(url, { arg: { id, ...data } }) {
     url: `${baseUrl}/${url}/${id ?? ''}`,
     data,
   })
+};
+export const post = async (url, { arg }) => {
+  const { data } = await axios.post(`${baseUrl}/${url}`, arg);
+
+  return data;
 };

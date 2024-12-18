@@ -4,8 +4,11 @@ import { IoHome } from "react-icons/io5";
 import { themes, ThemeContext } from '../contexts/Theme.context';
 import { useContext } from 'react';
 import { IoMoonSharp, IoSunny } from 'react-icons/io5'; // 👈 4
+import { useAuth } from '../contexts/auth';
+
 
 export default function Navbar() {
+  const { isAuthed } = useAuth();
   const { theme, toggleTheme } = useContext(ThemeContext); // 👈 2
 
   return (
@@ -33,6 +36,15 @@ export default function Navbar() {
             <Link as={NavLink} data-cy="orders" to="/orders" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
               Orders
             </Link>
+            { isAuthed ? (
+              <Link as={NavLink} data-cy="logout" to="/logout" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
+                Logout
+              </Link>
+            ) : (
+              <Link as={NavLink} data-cy="login" to="/login" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
+                Login
+              </Link>
+            )}
             <button
           className='btn btn-secondary'
           type='button'

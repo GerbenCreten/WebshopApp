@@ -104,8 +104,8 @@ export default (parent: KoaRouter) => {
   
   router.get(
     '/:id',
-    // requireAuthentication,
-    // validate(getUserById.validationScheme),
+    requireAuthentication,
+    validate(getUserById.validationScheme),
     checkUserId,
     getUserById);
 

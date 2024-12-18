@@ -15,6 +15,10 @@ import OrderList from './pages/Orders/OrderList.jsx'
 import ProductList from './pages/Products/ProductList.jsx'
 import AddOrEditProduct from './pages/Products/AddOrEditProduct.jsx'
 import { ThemeProvider } from './contexts/Theme.context'; 
+import { AuthProvider } from './contexts/Auth.context';
+import Login from './pages/Login.jsx'
+import PrivateRoute from './Components/PrivateRoute.jsx'
+import Logout from './pages/Logout.jsx'
 
 const router = createBrowserRouter([
   {
@@ -30,6 +34,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/products',
+        element: <PrivateRoute/>,
         children: [
           {
             index: true, 
@@ -47,15 +52,25 @@ const router = createBrowserRouter([
       },
       {
         path: '/categories',
+        element: <PrivateRoute/>,
         element: <CategoryList />,
       },
       {
         path: '/orders',
+        element: <PrivateRoute/>,
         element: <OrderList />,
       },
       {
         path: '/about',
         element: <About />,
+      },
+      {
+        path: '/login',
+        element: <Login />,
+      },
+      {
+        path: '/logout',
+        element: <Logout />,
       },
 
       { path: '*', element: <NotFound /> },
@@ -67,6 +82,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
+        <AuthProvider>
+
     <ThemeProvider>
 
     <ChakraProvider theme={theme}>
@@ -75,7 +92,7 @@ createRoot(document.getElementById('root')).render(
 
     </ChakraProvider>
     </ThemeProvider>
-
+</AuthProvider>
 
   </StrictMode>,
 

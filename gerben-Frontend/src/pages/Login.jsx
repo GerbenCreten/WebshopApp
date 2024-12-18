@@ -1,0 +1,140 @@
+import { useCallback, useContext } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { FormProvider, useForm } from 'react-hook-form';
+import {
+  FormControl,
+  FormLabel,
+  Input,
+  Button,
+  VStack,
+  Container,
+  Text,
+  FormErrorMessage,
+  Card,
+  CardBody,
+  CardHeader,
+  Heading,
+} from '@chakra-ui/react';
+import { ThemeContext } from '../contexts/Theme.context';
+import { useAuth } from '../contexts/auth';
+
+const validationRules = {
+  email: {
+    required: 'Email is required',
+  },
+  password: {
+    required: 'Password is required',
+  },
+};
+
+export default function Login() {
+  const { search } = useLocation();
+  const { error, loading, login } = useAuth();
+  const navigate = useNavigate();
+  const { theme } = useContext(ThemeContext);
+
+  const methods = useForm({
+    defaultValues: {
+      email: 'bob@gmail.com',
+      password: '12345678',
+    },
+  });
+  const { handleSubmit, reset, register, formState: { errors } } = methods;
+
+  const handleCancel = useCallback(() => {
+    reset();
+  }, [reset]);
+
+  const handleLogin = useCallback(
+    async ({ email, password }) => {
+      const loggedIn = await login(email, password);
+      if (loggedIn) {
+        const params = new URLSearchParams(search);
+        navigate({
+          pathname: params.get('redirect') || '/',
+          replace: true,
+        });
+      }
+    },
+    [login, navigate, search],
+  );
+
+  return (
+    <FormProvider {...methods}>
+      <Container maxW="container.sm" pt={10}>
+        <Card
+          variant="outline"
+          w="full"
+          boxShadow="md"
+          bg={theme === 'dark' ? 'gray.700' : 'gray.400'}
+          textColor={theme === 'dark' ? 'white' : 'black'}
+        >
+          <CardHeader>
+            <Heading size="lg" textAlign="center">
+              Sign In
+            </Heading>
+          </CardHeader>
+          <CardBody>
+            <VStack
+              as="form"
+              onSubmit={handleSubmit(handleLogin)}
+              spacing={4}
+              align="stretch"
+            >
+              {error && (
+                <Text color="red.500" textAlign="center" data-cy="login-error">
+                  {error}
+                </Text>
+              )}
+
+              <FormControl isInvalid={!!errors.email}>
+                <FormLabel>Email</FormLabel>
+                <Input
+                  {...register('email', validationRules.email)}
+                  type="email"
+                  placeholder="your@email.com"
+                  data-cy="login-email-input"
+                />
+                <FormErrorMessage>{errors.email && errors.email.message}</FormErrorMessage>
+              </FormControl>
+
+              <FormControl isInvalid={!!errors.password}>
+                <FormLabel>Password</FormLabel>
+                <Input
+                  {...register('password', validationRules.password)}
+                  type="password"
+                  placeholder="Enter your password"
+                  data-cy="login-password-input"
+                />
+                <FormErrorMessage>{errors.password && errors.password.message}</FormErrorMessage>
+              </FormControl>
+
+              <VStack spacing={2} w="full">
+                <Button
+                  type="submit"
+                  colorScheme="blue"
+                  size="lg"
+                  w="full"
+                  isLoading={loading}
+                  data-cy="login-submit-button"
+                >
+                  Sign In
+                </Button>
+                <Button
+                  type="button"
+                  colorScheme="gray"
+                  size="lg"
+                  w="full"
+                  onClick={handleCancel}
+                  data-cy="login-cancel-button"
+                >
+                  Cancel
+                </Button>
+              </VStack>
+            </VStack>
+          </CardBody>
+        </Card>
+      </Container>
+    </FormProvider>
+  );
+}
