@@ -1,16 +1,14 @@
 import { Card, CardHeader, CardBody, Heading, Text, Button } from '@chakra-ui/react';
 import { useContext } from 'react';
 import { ThemeContext } from '../../contexts/Theme.context';
+import { post } from '../../api';
 
-const User = ({ id, name, email, straat, huisnummer, postcode, stad, land, roles }) => {
+const User = ({ id, name, email, straat, huisnummer, postcode, stad, land, roles, reloadUsers }) => {
   const { theme } = useContext(ThemeContext);
 
-  const handleAddSellerRole = () => {
-    // Empty function to add seller role
-  };
-
-  const handleRemoveSellerRole = () => {
-    // Empty function to remove seller role
+  const handleUpdateSellerRole = async () => {
+    await post(`users/${id}/seller`);
+    reloadUsers(); // Reload users after updating the seller role
   };
 
   const parsedRoles = typeof roles === 'string' ? JSON.parse(roles) : roles;
@@ -27,11 +25,11 @@ const User = ({ id, name, email, straat, huisnummer, postcode, stad, land, roles
         <Text>Address: {straat} {huisnummer}, {postcode} {stad}, {land}</Text>
         <Text>Roles: {Array.isArray(parsedRoles) ? parsedRoles.join(', ') : parsedRoles}</Text>
         {isSeller ? (
-          <Button colorScheme="red" onClick={handleRemoveSellerRole} mt={4}>
+          <Button colorScheme="red" onClick={handleUpdateSellerRole} mt={4}>
             Remove Seller Role
           </Button>
         ) : (
-          <Button colorScheme="green" onClick={handleAddSellerRole} mt={4}>
+          <Button colorScheme="green" onClick={handleUpdateSellerRole} mt={4}>
             Make Seller
           </Button>
         )}

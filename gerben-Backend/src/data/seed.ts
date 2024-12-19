@@ -47,7 +47,7 @@ async function main() {
       {
         id: 4,
         password_hash: password_hash,
-        roles: [Role.USER],
+        roles: JSON.stringify([Role.USER]),
         email: 'david@gmail.com',
         name: 'davidsmith',
         huisnummer: 5,

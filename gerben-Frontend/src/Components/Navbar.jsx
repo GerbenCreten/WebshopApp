@@ -36,6 +36,7 @@ export default function Navbar() {
   } = useSWR(isAuthed ? 'users/me/roles' : null, getById);
 
   const roles = userRoles.roles ? JSON.parse(userRoles.roles) : [];
+  const isAdmin = roles.includes('admin');
 
   return (
     <Box as="nav" bg={theme === 'dark' ? 'gray.700' : 'gray.400'} textColor={theme === 'dark' ? 'white' : 'black'} p={4} boxShadow="md" position="sticky" top={0} zIndex={1}>
@@ -62,6 +63,11 @@ export default function Navbar() {
             <Link as={NavLink} data-cy="orders" to="/orders" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
               Orders
             </Link>
+            {isAdmin && (
+              <Link as={NavLink} data-cy="users" to="/users" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
+                Users
+              </Link>
+            )}
             { isAuthed ? (
               <Link as={NavLink} data-cy="logout" to="/logout" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
                 Logout

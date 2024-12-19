@@ -105,7 +105,17 @@ registerUser.validationScheme = {
     land: Joi.string().max(255),
   },
 };
-
+const addOrRemoveSeller = async (
+  ctx: KoaContext<void, IdParams>,
+) => {
+  await userService.addOrRemoveSeller(Number(ctx.params.id));
+  ctx.status = 204;
+};
+addOrRemoveSeller.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive().required(),
+  },
+};
 export default (parent: KoaRouter) => {
   const router = new Router<GerbenBackendAppState, GerbenBackendAppContext>({
     prefix: '/users',
@@ -137,6 +147,11 @@ export default (parent: KoaRouter) => {
     validate(deleteUser.validationScheme),
     checkUserId,
     deleteUser);
+  router.post('/:id/seller',
+    requireAuthentication,
+    requireAdmin,
+    validate(addOrRemoveSeller.validationScheme),
+    addOrRemoveSeller);
 
   parent.use(router.routes())
     .use(router.allowedMethods());

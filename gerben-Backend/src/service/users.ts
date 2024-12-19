@@ -1,4 +1,4 @@
-import type { User} from '@prisma/client';
+import type { User } from '@prisma/client';
 import { prisma } from '../data';
 import ServiceError from '../core/serviceError'; 
 import handleDBError from './_handleDBError';
@@ -8,6 +8,7 @@ import { hashPassword, verifyPassword } from '../core/password';
 import { generateJWT, verifyJWT } from '../core/jwt';
 import type { SessionInfo } from '../types/auth';
 import { getLogger } from '../core/logging';
+import Role from '../core/roles';
 
 // jwt verificatie
 export const checkAndParseSession = async (
@@ -108,7 +109,7 @@ export const register = async ({
         name,
         email,
         password_hash: passwordHash,
-        roles: ['user'],
+        roles: JSON.stringify(['user']),
         huisnummer,
         straat,
         postcode,
@@ -195,4 +196,45 @@ export const getUserRolesById = async (id: number): Promise<PublicUserRoles> => 
   }
   
   return makeUserRoleList(user);
+};
+export const addOrRemoveSeller = async (id: number): Promise<void> => {
+  // get user
+  const user = await prisma.user.findUnique({
+    where: {
+      id,
+    },
+  });
+
+  if (!user) {
+    throw ServiceError.notFound('No user with this id exists');
+  }
+
+  // Parse roles from JSON string
+  const roles = user.roles ? (JSON.parse(user.roles as string) as (typeof Role)[keyof typeof Role][]) : [];
+
+  // check if user is seller
+  const isSeller = roles.includes(Role.SELLER);
+
+  // add or remove seller role
+  if (isSeller) {
+    getLogger().info('Removing seller role from user', { id });
+    await prisma.user.update({
+      where: {
+        id,
+      },
+      data: {
+        roles: JSON.stringify(roles.filter((role) => role !== Role.SELLER)),
+      },
+    });
+  } else {
+    getLogger().info('Adding seller role to user', { id });
+    await prisma.user.update({
+      where: {
+        id,
+      },
+      data: {
+        roles: JSON.stringify([...new Set([...roles, Role.SELLER])]),
+      },
+    });
+  }
 };

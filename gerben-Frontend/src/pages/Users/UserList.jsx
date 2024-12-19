@@ -16,6 +16,7 @@ const UserList = () => {
         data: response = {},
         isLoading,
         error,
+        mutate: reloadUsers, // Add mutate function to reload users
     } = useSWR(apiUrl, getAll);
 
     const userData = response.items || [];
@@ -26,7 +27,7 @@ const UserList = () => {
             <SimpleGrid spacing={4} templateColumns='repeat(auto-fill, minmax(400px, 1fr))' textColor={theme === 'dark' ? 'white' : 'black'}>
                 {Array.isArray(userData) ? (
                     userData.map((user) => (
-                        <User key={user.id} {...user} />
+                        <User key={user.id} {...user} reloadUsers={reloadUsers} />
                     ))
                 ) : (
                     <p>No users found.</p>
