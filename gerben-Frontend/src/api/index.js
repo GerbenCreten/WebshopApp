@@ -18,13 +18,18 @@ axios.interceptors.request.use((config) => {
 });
 
 export async function getAll(url) {
-  try{
-  const { data } = await axios.get(`${baseUrl}/${url}`); // 👈 3
-  return data;
-} catch (error) {
-  console.error('Error:', error);
-  throw error;}
+  console.log('Fetching URL:', `${baseUrl}/${url}`);
+  try {
+    const { data } = await axios.get(`${baseUrl}/${url}`);
+    console.log('API Response:', data); // 👈 Log the response
+    return data;
+  } catch (error) {
+    console.error('Error fetching data from:', url, error);
+    throw error;
+  }
 }
+
+
 export const deletebyId = async (url, {arg: id}) => {
   await axios.delete(`${baseUrl}/${url}/${id}`);
 }

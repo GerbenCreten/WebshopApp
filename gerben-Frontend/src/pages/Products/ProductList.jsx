@@ -8,7 +8,7 @@ import { deletebyId, getAll } from "../../api";
 import useSWR from "swr";
 import useSWRMutation from "swr/mutation";
 import AsyncData from "../../components/AsyncData";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useContext } from 'react'; 
 import { ThemeContext } from '../../contexts/Theme.context'; 
 import { AuthContext } from "../../contexts/Auth.context";
@@ -18,12 +18,15 @@ const ProductList = () => {
   const { isAdmin, isSeller } = useContext(AuthContext);
   const [text, setText] = useState('');
   const [loading, setLoading] = useState(true); // 👈 1
+  const { id } = useParams();
+
+  const apiUrl = id ? `categories/${id}/products` : 'products';
 
   const {
     data: productsData = [],
     isLoading,
     error,
-  } = useSWR('products', getAll);
+  } = useSWR(apiUrl, getAll);
   
   const { trigger: deleteProduct, error: deleteError } = useSWRMutation(
     'products',
@@ -32,21 +35,14 @@ const ProductList = () => {
   const handleDeleteProduct = useCallback(
     async (id) => {
       await deleteProduct(id);
-      alert('Transaction is removed');
+      alert('product is removed');
     },
     [deleteProduct],
   );
-
-  const handleAddProduct = () => {
-    // Logic to add a new product
-    console.log('Add Product button clicked');
-  };
-
   // Ensure productsData is an array and handle its structure correctly
   const products = Array.isArray(productsData.items) ? productsData.items : [];
 
-  console.log('rendering products...')
-  console.log("isadmin: ", isAdmin);
+
 
   return (
       <AsyncData loading={isLoading} error={error || deleteError} >

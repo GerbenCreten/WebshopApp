@@ -29,7 +29,12 @@ const getCategoryById = async (ctx: KoaContext<GetCategoryByIdResponse, IdParams
   ctx.body = await categoryService.getById(Number(ctx.params.id));
 };
 const getProductsByCategoryID = async (ctx: Context) => {
-  ctx.body = await categoryService.getProductsByCategoryID(Number(ctx.params.id));
+  //ctx.body = await categoryService.getProductsByCategoryID(Number(ctx.params.id));
+  const products = await categoryService.getProductsByCategoryID(Number(ctx.params.id));
+  ctx.body = {
+    items: products,
+  };
+  ctx.status = 200;
 };
 
 getCategoryById.validationScheme = {

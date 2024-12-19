@@ -54,7 +54,16 @@ const router = createBrowserRouter([
       {
         path: '/categories',
         element: <PrivateRoute/>,
-        element: <CategoryList />,
+        children: [
+          {
+            index: true,
+            element: <CategoryList />,
+          },
+          {
+            path: ':id/products',
+            element: <ProductList />,
+          }
+        ],
       },
       {
         path: '/orders',

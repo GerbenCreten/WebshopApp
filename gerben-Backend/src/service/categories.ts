@@ -3,6 +3,27 @@ import { prisma } from '../data';
 import { getLogger } from '../core/logging';
 import ServiceError from '../core/serviceError'; // 👈 1
 import handleDBError from './_handleDBError';
+import type { ProductWithDetails } from '../types/products';
+
+const PRODUCT_SELECT = {
+  id: true,
+  name: true,
+  description: true,
+  price: true,
+  imgUrl: true,
+  category: {
+    select: {
+      id: true,
+      name: true,
+    },
+  },
+  user: {
+    select: {
+      id: true,
+      name: true,
+    },
+  },
+};
 
 export const getAll = async (): Promise<Category[]> => {
   const category = await prisma.category.findMany();
@@ -22,11 +43,12 @@ export const getById = async (id: number): Promise<Category> => {
 
   return category;
 };
-export const getProductsByCategoryID = async (id: number): Promise<Product[]> => {
+export const getProductsByCategoryID = async (id: number): Promise<ProductWithDetails[]> => {
   const products = await prisma.product.findMany({
     where: {
       category_id: id,
     },
+    select: PRODUCT_SELECT,
   });
 
   if (!products || products.length === 0) {

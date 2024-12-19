@@ -147,6 +147,7 @@ export default (parent: KoaRouter) => {
   router.get('/',
     validate(getAllProducts.validationScheme),
     getAllProducts);
+    
   router.get('/:id',
     validate(getProductById.validationScheme),
     getProductById);
