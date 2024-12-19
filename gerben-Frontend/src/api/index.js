@@ -48,6 +48,9 @@ export async function save(url, { arg: { id, ...data } }) {
     data,
   })
 };
+export async function placeOrder(url, { arg }) {
+  await axios.post(`${baseUrl}/${url}`, arg);
+}
 export const post = async (url, { arg }) => {
   const { data } = await axios.post(`${baseUrl}/${url}`, arg);
 

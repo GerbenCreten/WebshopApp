@@ -1,3 +1,4 @@
+//src/service/order.ts
 import ServiceError from '../core/serviceError';
 import { prisma } from '../data';
 // import user from '../rest/user';
@@ -103,11 +104,6 @@ export const placeOrder = async (order: { productIds: number[] }, userId: number
         id: productId, 
       }, 
     }, 
-    user: {
-      connect: {
-        id: userId,
-      },
-    },
   })); 
  
   const newOrder = await prisma.order.create({ 
@@ -127,6 +123,7 @@ export const placeOrder = async (order: { productIds: number[] }, userId: number
     products: newOrder.orderProducts.map((op) => op.product), 
   }; 
 };
+
 export const deleteById = async (id: number): Promise<void> => {
   try{
     await prisma.order.delete({

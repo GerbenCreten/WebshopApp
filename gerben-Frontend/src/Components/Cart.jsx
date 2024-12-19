@@ -1,6 +1,6 @@
 import { useEffect, useState, useContext } from 'react';
 import { Box, Text, VStack, Button, Divider } from '@chakra-ui/react';
-import { getByIds } from '../api'; // Update the import to use the correct function
+import { getByIds, placeOrder } from '../api'; // Update the import to use the correct function
 import useSWR from 'swr';
 import { ThemeContext } from '../contexts/Theme.context'; 
 
@@ -23,10 +23,13 @@ export default function Cart() {
     fetcher
   );
 
-  const totalPrice = products.reduce((total, product) => total + product.price, 0);
+  const totalPrice = Array.isArray(products) ? products.reduce((total, product) => total + product.price, 0) : 0;
 
-  const handleBuy = () => {
-    console.log('Buy button clicked');
+  const handleBuy = async () => {
+    await placeOrder("orders", { arg: { productIds: cartItems } });
+    localStorage.removeItem('cart');
+    setCartItems([]);
+    window.dispatchEvent(new Event('cartUpdated')); // Dispatch the custom event
   };
 
   if (error) return <Text>Error loading products</Text>;

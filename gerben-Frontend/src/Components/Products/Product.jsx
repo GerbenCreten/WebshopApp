@@ -23,9 +23,10 @@ const ProductMemoized = memo(function Product({
     if (!cart.includes(id)) {
       cart.push(id);
       localStorage.setItem('cart', JSON.stringify(cart));
-      console.log(`Product with id: ${id} added to cart`);
+      alert(`Product with id: ${id} added to cart`);
+      window.dispatchEvent(new Event('cartUpdated')); // Dispatch the custom event
     } else {
-      console.log(`Product with id: ${id} is already in the cart`);
+      alert(`Product with id: ${id} is already in the cart`);
     }
   }
 

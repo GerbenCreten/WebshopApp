@@ -59,7 +59,7 @@ const ProductList = () => {
                   console.log(`Delete clicked for product with id: ${id}`);
                   handleDeleteProduct(id);
                 }
-              } isAdmin={isAdmin} />
+              } isAdmin={isAdmin} /> {/* Remove the updateCartCount prop */}
             </div>
           ))}
                  {isAdmin || isSeller && (
