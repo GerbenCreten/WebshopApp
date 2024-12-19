@@ -19,7 +19,6 @@ const OrderList = () => {
 
     const orders = ordersData || []; // Removed .items
 
-    console.log('Orders data:', orders);
     return (
         <AsyncData loading={isLoading} error={error}>
         <SimpleGrid spacing={4} templateColumns='repeat(auto-fill, minmax(400px, 1fr))'  textColor={theme === 'dark' ? 'white' : 'black'}>

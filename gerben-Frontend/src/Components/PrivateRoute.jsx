@@ -6,7 +6,6 @@ import { useAuth } from '../contexts/auth'; // 👈 2
 export default function PrivateRoute() {
   const { ready, isAuthed, isSeller, isAdmin } = useAuth(); // 👈 2
   const { pathname } = useLocation(); // 👈 4
-  console.log('isSeller', isSeller, 'isAdmin', isAdmin);
 
   // 👇 2
   if (!ready) {
@@ -53,8 +52,6 @@ export function RequireSeller() {
       </div>
     );
   }
-  console.log('eklfjseklmfjeskljfkl')
-  console.log('isSeleeeeeeeeeler', isSeller, 'isAdmin', isAdmin);
 
   if (isAuthed && (isSeller || isAdmin)) {
     return <Outlet />;
@@ -63,7 +60,7 @@ export function RequireSeller() {
   return <Navigate replace to={`/home`} />;
 }
 
-export function requireAdmin() {
+export function RequireAdmin() {
   const { ready, isAuthed, isAdmin } = useAuth();
   const { pathname } = useLocation();
 

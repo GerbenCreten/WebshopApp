@@ -34,7 +34,6 @@ const ProductMemoized = memo(function Product({
     console.log(`Delete clicked for product: ${name} with id: ${id} (type: ${typeof id}, length: ${id.length || 'N/A'})`);
     onDelete(id);
   }
-  console.log('Rendering product...');
   return (
     <Card position="relative" bg={theme === 'dark' ? 'gray.700' : 'gray.400'} textColor={theme === 'dark' ? 'white' : 'black'} boxShadow={theme === 'dark' ? 'lg' : 'none'}>
       <CardHeader>

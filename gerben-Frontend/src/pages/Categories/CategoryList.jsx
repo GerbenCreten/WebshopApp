@@ -19,7 +19,6 @@ const CategoryList = () => {
   } = useSWR('categories', getAll);
 
   const categories = categoriesData.items || [];
-  console.log('Categories data:', categories);
 
   const sortedCategories = Array.isArray(categories) ? categories.sort((a, b) =>
     a.name.toUpperCase().localeCompare(b.name.toUpperCase())

@@ -9,7 +9,7 @@ import useSWR from "swr";
 import useSWRMutation from "swr/mutation";
 import AsyncData from "../../components/AsyncData";
 import { Link, useParams } from "react-router-dom";
-import { useContext } from 'react'; 
+import { useContext } from 'react';   
 import { ThemeContext } from '../../contexts/Theme.context'; 
 import { AuthContext } from "../../contexts/Auth.context";
 
@@ -41,8 +41,7 @@ const ProductList = () => {
   );
   // Ensure productsData is an array and handle its structure correctly
   const products = Array.isArray(productsData.items) ? productsData.items : [];
-  console.log('isadmin', isAdmin);
-  console.log('isSeller', isSeller);
+
 
 
   return (
@@ -53,7 +52,6 @@ const ProductList = () => {
               <Product {...p} onDelete={
                 //log the id of the product to be deleted
                 (id) => {
-                  console.log(`Delete clicked for product with id: ${id}`);
                   handleDeleteProduct(id);
                 }
               } isAdmin={isAdmin} /> {/* Remove the updateCartCount prop */}

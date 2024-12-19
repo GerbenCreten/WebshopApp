@@ -17,9 +17,10 @@ import AddOrEditProduct from './pages/Products/AddOrEditProduct.jsx';
 import { ThemeProvider } from './contexts/Theme.context'; 
 import { AuthProvider } from './contexts/Auth.context';
 import Login from './pages/Login.jsx';
-import PrivateRoute, { RequireSeller } from './Components/PrivateRoute.jsx';
+import PrivateRoute, { RequireSeller , RequireAdmin} from './Components/PrivateRoute.jsx';
 import Logout from './pages/Logout.jsx';
 import Cart from './Components/cart.jsx';
+import UserList from './pages/Users/UserList.jsx';
 
 const router = createBrowserRouter([
   {
@@ -94,6 +95,21 @@ const router = createBrowserRouter([
       {
         path: '/cart',
         element: <Cart />,
+      },
+      {
+        path: '/users',
+        element: <PrivateRoute />,
+        children: [
+          {
+            element: <RequireAdmin />,
+            children: [
+              {
+                index: true,
+                element: <UserList />,
+              },
+            ],
+          },
+        ],
       },
       {
         path: '/login',
