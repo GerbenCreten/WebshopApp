@@ -26,8 +26,8 @@ export const AuthProvider = ({ children }) => {
 
   const {
     data: userRoles = [],
-    isLoading,
-    error,
+    isLoading: rolesLoading,
+    error: rolesError,
   } = useSWR(token ? 'users/me/roles' : null, api.getById);
 
   const roles = userRoles.roles ? JSON.parse(userRoles.roles) : [];
@@ -47,6 +47,7 @@ export const AuthProvider = ({ children }) => {
   );
 
   const isAdmin = useMemo(() => {
+    console.log('isAdmin', roles);
     return roles.includes('admin');
   }, [roles]);
   const isSeller = useMemo(() => {
@@ -56,7 +57,6 @@ export const AuthProvider = ({ children }) => {
   const login = useCallback(
     async (email, password) => {
       try {
-
         const { token } = await doLogin({
           email,
           password,
@@ -67,7 +67,6 @@ export const AuthProvider = ({ children }) => {
         localStorage.setItem(JWT_TOKEN_KEY, token);
 
         return true;
-
       } catch (error) {
         console.error(error);
         return false;
@@ -99,18 +98,18 @@ export const AuthProvider = ({ children }) => {
   const value = useMemo(
     () => ({
       user,
-      error: loginError || userError || registerError,
-      loading: loginLoading || userLoading || registerLoading,
+      error: loginError || userError || registerError || rolesError,
+      loading: loginLoading || userLoading || registerLoading || rolesLoading,
       isAuthed: Boolean(token),
-      ready: !userLoading,
+      ready: !userLoading && !rolesLoading,
       login,
       logout,
       register,
-      isAdmin, // Add isAdmin to the value object
+      isAdmin,
       isSeller,
     }),
     [token, user, loginError, loginLoading, userError, userLoading, registerError,
-      registerLoading, login, logout, register, isAdmin, isSeller], // Add isAdmin to the dependencies
+      registerLoading, rolesError, rolesLoading, login, logout, register, isAdmin, isSeller],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

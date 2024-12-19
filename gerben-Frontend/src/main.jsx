@@ -1,26 +1,25 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import App from './App.jsx'
-import './index.css'
-import { ChakraProvider, extendTheme, OrderedList } from '@chakra-ui/react'
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+import './index.css';
+import { ChakraProvider } from '@chakra-ui/react';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
-import NotFound from './pages/NotFound.jsx'
-import Home from './pages/Home.jsx'
-import CategoryList from './pages/Categories/CategoryList.jsx'
+import NotFound from './pages/NotFound.jsx';
+import Home from './pages/Home.jsx';
+import CategoryList from './pages/Categories/CategoryList.jsx';
 import theme from './theme';
-import Layout from './pages/Layout.jsx'
-import { Navigate } from 'react-router-dom'
-import About from './pages/About.jsx'
-import OrderList from './pages/Orders/OrderList.jsx'
-import ProductList from './pages/Products/ProductList.jsx'
-import AddOrEditProduct from './pages/Products/AddOrEditProduct.jsx'
+import Layout from './pages/Layout.jsx';
+import { Navigate } from 'react-router-dom';
+import About from './pages/About.jsx';
+import OrderList from './pages/Orders/OrderList.jsx';
+import ProductList from './pages/Products/ProductList.jsx';
+import AddOrEditProduct from './pages/Products/AddOrEditProduct.jsx';
 import { ThemeProvider } from './contexts/Theme.context'; 
 import { AuthProvider } from './contexts/Auth.context';
-import Login from './pages/Login.jsx'
-import PrivateRoute from './Components/PrivateRoute.jsx'
-import { RequireSeller } from './Components/PrivateRoute.jsx'
-import Logout from './pages/Logout.jsx'
-import Cart from './Components/cart.jsx'
+import Login from './pages/Login.jsx';
+import PrivateRoute, { RequireSeller } from './Components/PrivateRoute.jsx';
+import Logout from './pages/Logout.jsx';
+import Cart from './Components/cart.jsx';
 
 const router = createBrowserRouter([
   {
@@ -36,7 +35,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/products',
-        element: <PrivateRoute/>,
+        element: <PrivateRoute />,
         children: [
           {
             index: true, 
@@ -66,7 +65,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/categories',
-        element: <PrivateRoute/>,
+        element: <PrivateRoute />,
         children: [
           {
             index: true,
@@ -80,8 +79,13 @@ const router = createBrowserRouter([
       },
       {
         path: '/orders',
-        element: <PrivateRoute/>,
-        element: <OrderList />,
+        element: <PrivateRoute />,
+        children: [
+          {
+            index: true,
+            element: <OrderList />,
+          },
+        ],
       },
       {
         path: '/about',
@@ -99,28 +103,19 @@ const router = createBrowserRouter([
         path: '/logout',
         element: <Logout />,
       },
-
       { path: '*', element: <NotFound /> },
-
-]},
+    ],
+  },
 ]);
-
-
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-        <AuthProvider>
-
-    <ThemeProvider>
-
-    <ChakraProvider theme={theme}>
-
-    <RouterProvider router={router} />
-
-    </ChakraProvider>
-    </ThemeProvider>
-</AuthProvider>
-
-  </StrictMode>,
-
-)
+    <AuthProvider>
+      <ThemeProvider>
+        <ChakraProvider theme={theme}>
+          <RouterProvider router={router} />
+        </ChakraProvider>
+      </ThemeProvider>
+    </AuthProvider>
+  </StrictMode>
+);

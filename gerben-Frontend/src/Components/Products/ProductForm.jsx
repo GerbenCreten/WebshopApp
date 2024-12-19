@@ -19,6 +19,7 @@ import {
 } from '@chakra-ui/react';
 import { ThemeContext } from '../../contexts/Theme.context';
 import { AuthContext } from '../../contexts/Auth.context';
+import { color } from 'framer-motion';
 
 const validationRules = {
   name: {
@@ -125,6 +126,7 @@ export default function ProductForm({
                 placeholder='Product Name'
                 required
                 data-cy="product-name-input"
+                _placeholder={{ color: 'gray.500' }}
               />
               <FormErrorMessage data-cy="product-name-error">{errors.name && errors.name.message}</FormErrorMessage>
             </FormControl>
@@ -137,9 +139,10 @@ export default function ProductForm({
                   placeholder='-- Select a user --'
                   required
                   data-cy="product-user-input"
+                  _placeholder={{ color: 'gray.500' }}
                 >
                   {users.map(({ id, name }) => (
-                    <option key={id} value={id}>
+                    <option key={id} value={id} style={{ color: 'black'}}>
                       {name}
                     </option>
                   ))}
@@ -167,9 +170,10 @@ export default function ProductForm({
                 placeholder='-- Select a category --'
                 required
                 data-cy="product-category-input"
+                _placeholder={{ color: 'gray.500' }}
               >
                 {categories.map(({ id, name }) => (
-                  <option key={id} value={id}>
+                  <option key={id} value={id} style={{ color: 'black'}}>
                     {name}
                   </option>
                 ))}
@@ -184,6 +188,7 @@ export default function ProductForm({
                 placeholder='Product Description'
                 required
                 data-cy="product-description-input"
+                _placeholder={{ color: 'gray.500' }}
               />
               <FormErrorMessage>{errors.description && errors.description.message}</FormErrorMessage>
             </FormControl>
@@ -194,6 +199,7 @@ export default function ProductForm({
                 {...register('imgUrl')}
                 placeholder='Image URL (Optional)'
                 data-cy="product-img-input"
+                _placeholder={{ color: 'gray.500' }}
               />
             </FormControl>
 
@@ -206,6 +212,7 @@ export default function ProductForm({
                 placeholder='Price'
                 required
                 data-cy="product-price-input"
+                _placeholder={{ color: 'gray.500' }}
               />
               <FormErrorMessage>{errors.price && errors.price.message}</FormErrorMessage>
             </FormControl>
