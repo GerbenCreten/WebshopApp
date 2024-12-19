@@ -13,7 +13,7 @@ import type { IdParams } from '../types/common';
 import type { GerbenBackendAppContext, GerbenBackendAppState, KoaContext, KoaRouter } from '../types/koa';
 import Joi from 'joi';
 import validate from '../core/validation';
-import { makeRequireRole, requireAuthentication } from '../core/auth';
+import { requireAuthentication } from '../core/auth';
 import Role from '../core/roles'; 
 import type { Next } from 'koa';
 
@@ -37,6 +37,14 @@ const checkProductOwner = async (ctx: KoaContext<unknown, { id: number }>, next:
     );
   }
 
+  return next();
+};
+
+const requireSellerOrAdmin = async (ctx: KoaContext, next: Next) => {
+  const { roles } = ctx.state.session;
+  if (!roles.includes(Role.SELLER) && !roles.includes(Role.ADMIN)) {
+    return ctx.throw(403, 'You need to be a seller or an admin to perform this action', { code: 'FORBIDDEN' });
+  }
   return next();
 };
 
@@ -151,24 +159,26 @@ export default (parent: KoaRouter) => {
   router.get('/:id',
     validate(getProductById.validationScheme),
     getProductById);
-  const requireSeller = makeRequireRole(Role.SELLER);
 
   router.post('/',
     requireAuthentication,
-    requireSeller,
+    requireSellerOrAdmin,
     validate(createProduct.validationScheme),
     createProduct);
+
   router.put('/:id',
     requireAuthentication,
-    requireSeller,
+    requireSellerOrAdmin,
     checkProductOwner,
     validate(updateProduct.validationScheme),
     updateProduct);
+
   router.delete('/:id',
     requireAuthentication,
     checkProductOwner,
     validate(deleteProduct.validationScheme),
     deleteProduct);
+
   router.post('/by-ids',
     validate(getProductsByIds.validationScheme),
     getProductsByIds);

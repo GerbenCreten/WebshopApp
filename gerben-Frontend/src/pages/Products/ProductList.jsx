@@ -41,7 +41,8 @@ const ProductList = () => {
   );
   // Ensure productsData is an array and handle its structure correctly
   const products = Array.isArray(productsData.items) ? productsData.items : [];
-
+  console.log('isadmin', isAdmin);
+  console.log('isSeller', isSeller);
 
 
   return (
@@ -58,13 +59,15 @@ const ProductList = () => {
               } isAdmin={isAdmin} /> {/* Remove the updateCartCount prop */}
             </div>
           ))}
-                 {isAdmin || isSeller && (
-          <Link to={"/products/add"}>
-            <Button colorScheme="teal" size="md" data-cy="add-product">
-              Add Product
-            </Button>
-          </Link>
-        )}
+          
+          {(isAdmin || isSeller) && (
+  <Link to={"/products/add"}>
+    <Button colorScheme="teal" size="md" data-cy="add-product">
+      Add Product
+    </Button>
+  </Link>
+)}
+
         </SimpleGrid>
       </AsyncData>
   );

@@ -107,6 +107,7 @@ export const AuthProvider = ({ children }) => {
       logout,
       register,
       isAdmin, // Add isAdmin to the value object
+      isSeller,
     }),
     [token, user, loginError, loginLoading, userError, userLoading, registerError,
       registerLoading, login, logout, register, isAdmin, isSeller], // Add isAdmin to the dependencies

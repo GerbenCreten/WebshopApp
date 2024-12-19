@@ -18,6 +18,7 @@ import { ThemeProvider } from './contexts/Theme.context';
 import { AuthProvider } from './contexts/Auth.context';
 import Login from './pages/Login.jsx'
 import PrivateRoute from './Components/PrivateRoute.jsx'
+import { RequireSeller } from './Components/PrivateRoute.jsx'
 import Logout from './pages/Logout.jsx'
 import Cart from './Components/cart.jsx'
 
@@ -43,11 +44,23 @@ const router = createBrowserRouter([
           },
           {
             path: 'add',
-            element: <AddOrEditProduct />,
+            element: <RequireSeller />,
+            children: [
+              {
+                index: true,
+                element: <AddOrEditProduct />,
+              },
+            ],
           },
           {
             path: 'edit/:id',
-            element: <AddOrEditProduct />,
+            element: <RequireSeller />,
+            children: [
+              {
+                index: true,
+                element: <AddOrEditProduct />,
+              },
+            ],
           }
         ],
       },

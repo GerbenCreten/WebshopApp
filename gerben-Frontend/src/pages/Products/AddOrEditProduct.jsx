@@ -2,17 +2,21 @@ import useSWR from "swr";
 import { getAll, getById, save } from "../../api";
 import AsyncData from "../../components/AsyncData";
 import ProductForm from "../../Components/Products/ProductForm";
-import { useEffect } from "react";
+import { useEffect, useContext } from "react";
 import useSWRMutation from "swr/mutation";
 import { useParams } from "react-router";
+import { AuthContext } from "../../contexts/Auth.context";
 
 export default function AddOrEditProduct() {
   const { id } = useParams();
+  const { isAdmin } = useContext(AuthContext);
+
   const {
     data: categoriesData = {},
     error: categoriesError,
     isLoading: categoriesLoading,
   } = useSWR('categories', getAll);
+
   const {
     data: product = {},
     error: productError,
@@ -23,11 +27,13 @@ export default function AddOrEditProduct() {
     data: usersData = {},
     error: usersError,
     isLoading: usersLoading,
-  } = useSWR('users', getAll);
+  } = useSWR(isAdmin ? 'users' : null, getAll); // Only fetch users if admin
+
   const { trigger: saveProduct, error: saveError } = useSWRMutation(
     'products',
     save,
   );
+
   const categories = Array.isArray(categoriesData.items) ? categoriesData.items : [];
   const users = Array.isArray(usersData.items) ? usersData.items : [];
 

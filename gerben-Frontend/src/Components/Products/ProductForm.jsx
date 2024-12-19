@@ -18,6 +18,7 @@ import {
   Heading
 } from '@chakra-ui/react';
 import { ThemeContext } from '../../contexts/Theme.context';
+import { AuthContext } from '../../contexts/Auth.context';
 
 const validationRules = {
   name: {
@@ -60,6 +61,7 @@ export default function ProductForm({
   product = EMPTY_PRODUCT, 
   saveProduct 
 }) {
+  const { isAdmin, isSeller, user } = useContext(AuthContext); // Add user to context
   const navigate = useNavigate();
   const { theme } = useContext(ThemeContext);
 
@@ -76,7 +78,7 @@ export default function ProductForm({
       price: product?.price,
       imgUrl: product?.imgUrl,
       description: product?.description,
-      user_id: product?.user?.id,
+      user_id: isAdmin ? product?.user?.id : user?.id, // Set user ID for non-admins
     },
   });
 
@@ -127,22 +129,36 @@ export default function ProductForm({
               <FormErrorMessage data-cy="product-name-error">{errors.name && errors.name.message}</FormErrorMessage>
             </FormControl>
 
-            <FormControl isInvalid={!!errors.user_id}>
-              <FormLabel>User</FormLabel>
-              <Select
-                {...register('user_id', validationRules.user_id)}
-                placeholder='-- Select a user --'
-                required
-                data-cy="product-user-input"
-              >
-                {users.map(({ id, name }) => (
-                  <option key={id} value={id}>
-                    {name}
-                  </option>
-                ))}
-              </Select>
-              <FormErrorMessage>{errors.user_id && errors.user_id.message}</FormErrorMessage>
-            </FormControl>
+            {isAdmin ? (
+              <FormControl isInvalid={!!errors.user_id}>
+                <FormLabel>User</FormLabel>
+                <Select
+                  {...register('user_id', validationRules.user_id)}
+                  placeholder='-- Select a user --'
+                  required
+                  data-cy="product-user-input"
+                >
+                  {users.map(({ id, name }) => (
+                    <option key={id} value={id}>
+                      {name}
+                    </option>
+                  ))}
+                </Select>
+                <FormErrorMessage>{errors.user_id && errors.user_id.message}</FormErrorMessage>
+              </FormControl>
+            ) : (
+              user && (
+                <>
+                  <Input type="hidden" {...register('user_id')} value={user.id} />
+                  <FormControl>
+                    <FormLabel>User</FormLabel>
+                    <Text p={2} borderRadius="md" data-cy="product-user-display">
+                      {user.name}
+                    </Text>
+                  </FormControl>
+                </>
+              )
+            )}
 
             <FormControl isInvalid={!!errors.category_id}>
               <FormLabel>Category</FormLabel>

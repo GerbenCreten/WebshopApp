@@ -1,4 +1,4 @@
-import type { Category, Product } from '@prisma/client';
+import type { Category } from '@prisma/client';
 import { prisma } from '../data';
 import { getLogger } from '../core/logging';
 import ServiceError from '../core/serviceError'; // 👈 1
