@@ -22,6 +22,7 @@ import Logout from './pages/Logout.jsx';
 import Cart from './Components/cart.jsx';
 import UserList from './pages/Users/UserList.jsx';
 import EditOrderStatus from './pages/Orders/EditOrderStatus.jsx';
+import RegistrationForm from './Components/Users/RegistrationForm.jsx';
 
 const router = createBrowserRouter([
   {
@@ -135,6 +136,10 @@ const router = createBrowserRouter([
       {
         path: '/login',
         element: <Login />,
+      },
+      {
+        path: '/register',
+        element: <RegistrationForm />,
       },
       {
         path: '/logout',

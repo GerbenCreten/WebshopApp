@@ -87,7 +87,7 @@ export const AuthProvider = ({ children }) => {
     },
     [doRegister, setSession],
   );
-
+  
   const logout = useCallback(() => {
     setToken(null);
 

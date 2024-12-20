@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { useForm } from 'react-hook-form';
 import {
   FormControl,
@@ -17,6 +17,7 @@ import {
   Box,
 } from '@chakra-ui/react';
 import { redirect, useNavigate } from 'react-router';
+import { ThemeContext } from '../../contexts/Theme.context';
 
 const EMPTY_ORDER = {
   id: 0,
@@ -35,7 +36,8 @@ const EMPTY_ORDER = {
 };
 
 export default function OrderForm({ order = EMPTY_ORDER, updateOrder }) {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
+  const { theme } = useContext(ThemeContext);
   const {
     register,
     handleSubmit,
@@ -63,7 +65,13 @@ export default function OrderForm({ order = EMPTY_ORDER, updateOrder }) {
 
   return (
     <Container maxW="container.md" pt={10}>
-      <Card variant="outline" w="full" boxShadow="md">
+      <Card 
+        variant="outline" 
+        w="full" 
+        boxShadow="md"
+        bg={theme === 'dark' ? 'gray.700' : 'gray.400'} 
+        textColor={theme === 'dark' ? 'white' : 'black'}
+      >
         <CardHeader>
           <Heading size="lg" textAlign="center">
             Update Order
