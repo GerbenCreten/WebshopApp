@@ -4,7 +4,7 @@ import useSWR from 'swr';
 import { SimpleGrid } from '@chakra-ui/react';
 import Category from '../../Components/Categories/Category';
 import { getAll } from '../../api';
-import AsyncData from '../../components/AsyncData';
+import AsyncData from '../../Components/AsyncData';
 import { ThemeContext } from '../../contexts/Theme.context';
 
 const CategoryList = () => {
