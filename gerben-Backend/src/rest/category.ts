@@ -17,6 +17,58 @@ import type { IdParams } from '../types/common';
 import type { GerbenBackendAppContext, GerbenBackendAppState, KoaContext, KoaRouter } from '../types/koa';
 import { makeRequireRole, requireAuthentication } from '../core/auth';
 
+/**
+ * @swagger
+ * tags:
+ *   name: Categories
+ *   description: Category management and retrieval
+ */
+
+/**
+ * @swagger
+ * /api/categories:
+ *   get:
+ *     summary: Get all categories
+ *     tags:
+ *       - Categories
+ *     responses:
+ *       200:
+ *         description: A list of categories
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 items:
+ *                   type: array
+ *                   items:
+ *                     $ref: '#/components/schemas/Category'
+ *       403:
+ *         $ref: '#/components/responses/403Forbidden'
+ */
+
+/**
+ * @swagger
+ * /api/categories/{id}:
+ *   get:
+ *     summary: Get category by ID
+ *     tags:
+ *       - Categories
+ *     parameters:
+ *       - $ref: '#/components/parameters/idParam'
+ *     responses:
+ *       200:
+ *         description: A category object
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Category'
+ *       403:
+ *         $ref: '#/components/responses/403Forbidden'
+ *       404:
+ *         $ref: '#/components/responses/404NotFound'
+ */
+
 const getAllCategories = async (ctx: KoaContext<GetAllCategoriesResponse>) => {
   ctx.body = {
     items: await categoryService.getAll(),

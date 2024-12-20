@@ -9,6 +9,55 @@ import Joi from 'joi';
 import { checkUserId } from './user';
 import type { IdParams } from '../types/common';
 
+/**
+ * @swagger
+ * tags:
+ *   name: Orders
+ *   description: Order management and retrieval
+ */
+
+/**
+ * @swagger
+ * /api/orders:
+ *   get:
+ *     summary: Get all orders
+ *     tags:
+ *       - Orders
+ *     responses:
+ *       200:
+ *         description: A list of orders
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/Order'
+ *       403:
+ *         $ref: '#/components/responses/403Forbidden'
+ */
+
+/**
+ * @swagger
+ * /api/orders/{id}:
+ *   get:
+ *     summary: Get order by ID
+ *     tags:
+ *       - Orders
+ *     parameters:
+ *       - $ref: '#/components/parameters/idParam'
+ *     responses:
+ *       200:
+ *         description: An order object
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Order'
+ *       403:
+ *         $ref: '#/components/responses/403Forbidden'
+ *       404:
+ *         $ref: '#/components/responses/404NotFound'
+ */
+
 const getAllOrders = async (ctx: KoaContext<OrderWithDetails[]>) => {
   const orders = await orderService.getAll();
   ctx.body = orders;

@@ -48,6 +48,36 @@ const requireSellerOrAdmin = async (ctx: KoaContext, next: Next) => {
   return next();
 };
 
+/**
+ * @swagger
+ * tags:
+ *   name: Products
+ *   description: Product management and retrieval
+ */
+
+/**
+ * @swagger
+ * /api/products:
+ *   get:
+ *     summary: Get all products
+ *     tags:
+ *       - Products
+ *     responses:
+ *       200:
+ *         description: A list of products
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 items:
+ *                   type: array
+ *                   items:
+ *                     $ref: '#/components/schemas/Product'
+ *       403:
+ *         $ref: '#/components/responses/403Forbidden'
+ */
+
 const getAllProducts = async (ctx: KoaContext<GetAllProductsResponse>) => {
   const products = await productService.getAll();
   ctx.body = {
@@ -57,6 +87,28 @@ const getAllProducts = async (ctx: KoaContext<GetAllProductsResponse>) => {
 };
 
 getAllProducts.validationScheme = null;
+
+/**
+ * @swagger
+ * /api/products/{id}:
+ *   get:
+ *     summary: Get product by ID
+ *     tags:
+ *       - Products
+ *     parameters:
+ *       - $ref: '#/components/parameters/idParam'
+ *     responses:
+ *       200:
+ *         description: A product object
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Product'
+ *       403:
+ *         $ref: '#/components/responses/403Forbidden'
+ *       404:
+ *         $ref: '#/components/responses/404NotFound'
+ */
 
 const getProductById = async (ctx: KoaContext<GetProductByIdResponse, IdParams>) => {
   ctx.body = await productService.getById(Number(ctx.params.id));
