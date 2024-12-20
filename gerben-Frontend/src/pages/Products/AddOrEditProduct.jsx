@@ -1,6 +1,6 @@
 import useSWR from "swr";
 import { getAll, getById, save } from "../../api";
-import AsyncData from "../../components/AsyncData";
+import AsyncData from "../../Components/AsyncData";
 import ProductForm from "../../Components/Products/ProductForm";
 import { useEffect, useContext } from "react";
 import useSWRMutation from "swr/mutation";
