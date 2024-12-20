@@ -16,7 +16,6 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
     await prisma.user.createMany({
       data: [
         {
-          id: 1,
           name: 'Test User',
           email: 'test.user@hogent.be',
           password_hash: passwordHash,
@@ -28,13 +27,23 @@ export default function withServer(setter: (s: supertest.Agent) => void): void {
           land: 'Testland',
         },
         {
-          id: 2,
           name: 'Admin User',
           email: 'admin.user@hogent.be',
           password_hash: passwordHash,
           roles: JSON.stringify([Role.ADMIN, Role.USER]),
           huisnummer: 2,
           straat: 'Adminstraat',
+          postcode: '2000',
+          stad: 'Adminstad',
+          land: 'Adminland',
+        },
+        {
+          name: 'SellerUser',
+          email: 'seller.user@hogent.be',
+          password_hash: passwordHash,
+          roles: JSON.stringify([Role.SELLER, Role.USER]),
+          huisnummer: 2,
+          straat: 'sellerstraat',
           postcode: '2000',
           stad: 'Adminstad',
           land: 'Adminland',

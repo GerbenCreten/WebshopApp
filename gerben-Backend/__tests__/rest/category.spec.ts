@@ -1,7 +1,8 @@
-import supertest from 'supertest'; // 👈 1
-import createServer from '../../src/createServer'; // 👈 1
-import type { Server } from '../../src/createServer';
+import type supertest from 'supertest'; // 👈 1
+
 import { prisma } from '../../src/data';
+import { loginAdmin } from '../helpers/login';
+import withServer from '../helpers/withServer';
 
 const data = {
   categories: [
@@ -29,16 +30,13 @@ const dataToDelete = {
 };
 
 describe('Categories', () => {
-  let server: Server;
   let request: supertest.Agent;
+  let adminAuthHeader: string;
+  withServer((r) => (request = r));
   const url = '/api/categories'; 
-
   beforeAll(async () => {
-    server = await createServer();
-    request = supertest(server.getApp().callback());
-  });
-  afterAll(async () => {
-    await server.stop();
+    await prisma.category.createMany({data : data.categories});
+    adminAuthHeader = await loginAdmin(request);
   });
 
   describe('GET /api/categories', () => {
@@ -118,13 +116,12 @@ describe('Categories', () => {
         description: 'New Category Description',
         imgUrl: 'https://via.placeholder.com/150',
       };
-      const response = await request.post(url).send(newCategory);
+      const response = await request.post(url).send(newCategory).set('Authorization', adminAuthHeader);
       expect(response.status).toBe(201);
       expect(response.body).toEqual({
         ...newCategory,
       });
     });
-    //TODO: add test for invalid input
   });
 
   // delete
@@ -136,13 +133,13 @@ describe('Categories', () => {
       await prisma.category.deleteMany({where : {id : {in : dataToDelete.categories}}});
     });
     it('should 204 and delete the category', async () => {
-      const response = await request.delete(`${url}/1`);
+      const response = await request.delete(`${url}/1`).set('Authorization', adminAuthHeader);
       expect(response.status).toBe(204);
       const categories = await prisma.category.findMany();
       expect(categories).toHaveLength(2); 
     });
     it('should 404 if the category does not exist', async () => {
-      const response = await request.delete(`${url}/400`);
+      const response = await request.delete(`${url}/400`).set('Authorization', adminAuthHeader);
       expect(response.body).toEqual(expect.objectContaining({
         message: 'No category with this id exists',
         code: 'NOT_FOUND',
