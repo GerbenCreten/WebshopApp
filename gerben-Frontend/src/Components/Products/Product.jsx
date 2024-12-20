@@ -51,7 +51,7 @@ const ProductMemoized = memo(function Product({
       </CardHeader>
       <CardBody>
         <Text data-cy="product-price">€{price}</Text>
-        <Text data-cy="product-categoryName">{category.name}</Text>
+        <Text data-cy="product-category">{category.name}</Text>
         <Box 
           border="2px solid black" 
           borderRadius="15px" 
@@ -73,11 +73,11 @@ const ProductMemoized = memo(function Product({
       </CardBody>
       <CardFooter>
         <HStack width="100%">
-          <Button variant={'solid'} colorScheme='cyan' width='90%' data-cy="product-addToCart" onClick={handleAddToCart}>
+          <Button variant={'solid'} colorScheme='cyan' width='90%' data-cy="add-to-cart-button" onClick={handleAddToCart}>
             Add to cart
           </Button>
           {isAdmin && (
-      <Button variant={'solid'} colorScheme='red' width='10%' onClick={handleDelete} p={0} data-cy="product-delete">
+      <Button variant={'solid'} colorScheme='red' width='10%' onClick={handleDelete} p={0} data-cy="delete-product-button">
         <IoTrashOutline />
       </Button>
     )}

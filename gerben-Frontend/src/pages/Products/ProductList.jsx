@@ -48,7 +48,7 @@ const ProductList = () => {
       <AsyncData loading={isLoading} error={error || deleteError} >
         <SimpleGrid spacing={4} templateColumns='repeat(auto-fill, minmax(400px, 1fr))' textColor={theme === 'dark' ? 'white' : 'black'} >
           {products.map((p) => (
-            <div className='col' key={p.id} data-cy="product-list">
+            <div className='col' key={p.id} data-cy="product-item">
               <Product {...p} onDelete={
                 //log the id of the product to be deleted
                 (id) => {
@@ -60,7 +60,7 @@ const ProductList = () => {
           
           {(isAdmin || isSeller) && (
   <Link to={"/products/add"}>
-    <Button colorScheme="teal" size="md" data-cy="add-product">
+    <Button colorScheme="teal" size="md" data-cy="add-product-button">
       Add Product
     </Button>
   </Link>

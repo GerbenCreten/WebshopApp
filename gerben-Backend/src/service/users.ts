@@ -2,7 +2,7 @@ import type { User } from '@prisma/client';
 import { prisma } from '../data';
 import ServiceError from '../core/serviceError'; 
 import handleDBError from './_handleDBError';
-import type { PublicUser, PublicUserRoles, UserCreateInput } from '../types/users'; 
+import type { PublicUser, PublicUserRoles, UserCreateInput, UserDetailed } from '../types/users'; 
 import jwt from 'jsonwebtoken';
 import { hashPassword, verifyPassword } from '../core/password';
 import { generateJWT, verifyJWT } from '../core/jwt';
@@ -86,6 +86,18 @@ const makeExposedUser = ({ id, name, email }: User): PublicUser => ({
   name,
   email,
 });
+const makePrivateUser = ({ id, name, email, roles, huisnummer, straat, postcode, stad, land }: User): UserDetailed => ({
+  id,
+  name,
+  email,
+  roles,
+  huisnummer,
+  straat,
+  postcode,
+  stad,
+  land,
+
+});
 const makeUserRoleList = ({ id, roles }: User): PublicUserRoles => ({
   id,
   roles,
@@ -146,6 +158,19 @@ export const getById = async (id: number): Promise<PublicUser> => {
   }
   
   return makeExposedUser(user);
+};
+export const getByIdComplex = async (id: number): Promise<UserDetailed> => {
+  const user = await prisma.user.findUnique({
+    where: {
+      id: id,
+    },
+  });
+  
+  if (!user) {
+    throw ServiceError.notFound('No user with this id exists');
+  }
+  
+  return makePrivateUser(user);
 };
 export const checkUserExists = async (id: number) => {
   const count = await prisma.user.count({

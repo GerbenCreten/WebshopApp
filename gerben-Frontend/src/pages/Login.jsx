@@ -35,8 +35,8 @@ export default function Login() {
 
   const methods = useForm({
     defaultValues: {
-      email: 'bob@gmail.com',
-      password: '12345678',
+      email: '',
+      password: '',
     },
   });
   const { handleSubmit, reset, register, formState: { errors } } = methods;
@@ -82,8 +82,8 @@ export default function Login() {
               align="stretch"
             >
               {error && (
-                <Text color="red.500" textAlign="center" data-cy="login-error">
-                  {error}
+                <Text color="red.500" textAlign="center" data-cy="login-error-message">
+                  {error.message}
                 </Text>
               )}
 
@@ -93,7 +93,8 @@ export default function Login() {
                   {...register('email', validationRules.email)}
                   type="email"
                   placeholder="your@email.com"
-                  data-cy="login-email-input"
+                  data-cy='email-input'
+
                 />
                 <FormErrorMessage>{errors.email && errors.email.message}</FormErrorMessage>
               </FormControl>
@@ -104,7 +105,7 @@ export default function Login() {
                   {...register('password', validationRules.password)}
                   type="password"
                   placeholder="Enter your password"
-                  data-cy="login-password-input"
+                  data-cy="password-input"
                 />
                 <FormErrorMessage>{errors.password && errors.password.message}</FormErrorMessage>
               </FormControl>
@@ -136,7 +137,7 @@ export default function Login() {
                   colorScheme="teal"
                   size="lg"
                   w="full"
-                  data-cy="register-button"
+                  data-cy="register-link-button"
                 >
                   Register
                 </Button>

@@ -15,6 +15,7 @@ import type {
   LoginResponse,
   PublicUser,
   PublicUserRoles,
+  UserDetailed,
 }
   from '../types/users';
 
@@ -50,7 +51,27 @@ const getUserById = async (
   ctx.status = 200;
   ctx.body = user;
 };
+
 getUserById.validationScheme = {
+  params: {
+    id: Joi.alternatives().try(
+      Joi.number().integer().positive(),
+      Joi.string().valid('me'),
+    ),
+  },
+};
+
+const getByIdComplex = async (
+  ctx: KoaContext<UserDetailed, GetUserRequest>,
+) => {
+  const user = await userService.getByIdComplex(
+    ctx.params.id === 'me' ? ctx.state.session.userId : ctx.params.id,
+  );
+  ctx.status = 200;
+  ctx.body = user;
+};
+
+getByIdComplex.validationScheme = {
   params: {
     id: Joi.alternatives().try(
       Joi.number().integer().positive(),
@@ -135,6 +156,12 @@ export default (parent: KoaRouter) => {
     validate(getUserById.validationScheme),
     checkUserId,
     getUserById);
+  router.get(
+    '/:id/complex',
+    requireAuthentication,
+    validate(getByIdComplex.validationScheme),
+    checkUserId,
+    getByIdComplex);
   router.get(
     '/:id/roles',
     requireAuthentication,

@@ -28,7 +28,7 @@ const CategoryList = () => {
     <AsyncData loading={isLoading} error={error}>
       <SimpleGrid spacing={4} templateColumns='repeat(auto-fill, minmax(400px, 1fr))' textColor={theme === 'dark' ? 'white' : 'black'}>
         {sortedCategories.map((c) => (
-          <div className='col' key={c.id}>
+          <div className='col' key={c.id} data-cy="category-item">
             <Category {...c} />
           </div>
         ))}
