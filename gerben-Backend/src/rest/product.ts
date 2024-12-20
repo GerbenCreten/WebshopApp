@@ -153,14 +153,17 @@ export default (parent: KoaRouter) => {
   });
     
   router.get('/',
+    requireAuthentication,
     validate(getAllProducts.validationScheme),
     getAllProducts);
     
   router.get('/:id',
+    requireAuthentication,
     validate(getProductById.validationScheme),
     getProductById);
 
   router.post('/',
+    
     requireAuthentication,
     requireSellerOrAdmin,
     validate(createProduct.validationScheme),
@@ -180,6 +183,7 @@ export default (parent: KoaRouter) => {
     deleteProduct);
 
   router.post('/by-ids',
+    requireAuthentication,
     validate(getProductsByIds.validationScheme),
     getProductsByIds);
 
