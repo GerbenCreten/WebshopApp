@@ -24,6 +24,21 @@ export interface OrderWithDetails extends Entity {
     };
   }[];
 }
+export interface Order extends Entity {
+  id: number;
+  status: string;
+  trackAndTraceCode: string;
+  user: {
+    id: number;
+    name: string;
+    straat: string;
+    huisnummer: number;
+    postcode: string;
+    stad: string;
+    land: string;
+  };
+}
+export interface getOrderByIdResponse extends Order {}
 export interface updateOrderRequest {
   status?: string;
   trackAndTraceCode?: string;

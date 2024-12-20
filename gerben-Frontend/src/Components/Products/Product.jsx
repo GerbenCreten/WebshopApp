@@ -31,7 +31,6 @@ const ProductMemoized = memo(function Product({
   }
 
   const handleDelete = () => {
-    console.log(`Delete clicked for product: ${name} with id: ${id} (type: ${typeof id}, length: ${id.length || 'N/A'})`);
     onDelete(id);
   }
   return (

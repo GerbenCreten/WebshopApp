@@ -68,6 +68,10 @@ export default function Navbar() {
                 Users
               </Link>
             )}
+            {isAdmin && (
+                  <Link as={NavLink} data-cy="all-orders" to="/orders/all" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
+                  All Orders
+                </Link>)}
             { isAuthed ? (
               <Link as={NavLink} data-cy="logout" to="/logout" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
                 Logout

@@ -21,6 +21,7 @@ import PrivateRoute, { RequireSeller , RequireAdmin} from './Components/PrivateR
 import Logout from './pages/Logout.jsx';
 import Cart from './Components/cart.jsx';
 import UserList from './pages/Users/UserList.jsx';
+import EditOrderStatus from './pages/Orders/EditOrderStatus.jsx';
 
 const router = createBrowserRouter([
   {
@@ -85,6 +86,26 @@ const router = createBrowserRouter([
           {
             index: true,
             element: <OrderList />,
+          },
+          {
+            path: 'all',
+            element: <RequireAdmin />,
+            children: [
+              {
+                index: true,
+                element: <OrderList />,
+              },
+            ],
+          },
+          {
+            path: 'edit/:id',
+            element: <RequireAdmin />,
+            children: [
+              {
+                index: true,
+                element: <EditOrderStatus />,
+              },
+            ],
           },
         ],
       },

@@ -1,14 +1,29 @@
-import { Card, CardHeader, CardBody, Heading, Text, Box } from '@chakra-ui/react'
+import { Card, CardHeader, CardBody, Heading, Text, Box, Button } from '@chakra-ui/react'
 import { useContext } from 'react';
 import { ThemeContext } from '../../contexts/Theme.context';
+import { Link as RouterLink } from 'react-router-dom';
+import { IoPencilOutline } from 'react-icons/io5';
 
 function Order(props) {
   const { theme } = useContext(ThemeContext);
-  const { id, status, trackAndTraceCode, user, orderProducts } = props;
+  const { id, status, trackAndTraceCode, user, orderProducts, isAdmin } = props; // Added isAdmin prop
   return (
-    <Card bg={theme === 'dark' ? 'gray.700' : 'gray.400'}  textColor={theme === 'dark' ? 'white' : 'black'} boxShadow={theme === 'dark' ? 'lg' : 'none'}>
+    <Card bg={theme === 'dark' ? 'gray.700' : 'gray.400'}  textColor={theme === 'dark' ? 'white' : 'black'} boxShadow={theme === 'dark' ? 'lg' : 'none'} position="relative">
       <CardHeader>
         <Heading size="md">Order #{id}</Heading>
+        {isAdmin && (
+          <Button 
+            as={RouterLink} 
+            to={`/orders/edit/${id}`} 
+            colorScheme="cyan" 
+            position="absolute" 
+            top="10px" 
+            right="10px"
+            data-cy="edit-order"
+          >
+            <IoPencilOutline />
+          </Button>
+        )}
         <Text>Status: {status}</Text>
         <Text>Track & Trace Code: {trackAndTraceCode}</Text>
       </CardHeader>

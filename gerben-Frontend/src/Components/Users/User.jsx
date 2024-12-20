@@ -13,7 +13,6 @@ const User = ({ id, name, email, straat, huisnummer, postcode, stad, land, roles
 
   const parsedRoles = typeof roles === 'string' ? JSON.parse(roles) : roles;
   const isSeller = Array.isArray(parsedRoles) ? parsedRoles.includes('seller') : parsedRoles === 'seller';
-  console.log('user ' +  name + " is seller?:"+  isSeller);
 
   return (
     <Card key={id} bg={theme === 'dark' ? 'gray.700' : 'gray.400'} textColor={theme === 'dark' ? 'white' : 'black'} boxShadow={theme === 'dark' ? 'lg' : 'none'}>

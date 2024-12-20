@@ -18,10 +18,8 @@ axios.interceptors.request.use((config) => {
 });
 
 export async function getAll(url) {
-  console.log('Fetching URL:', `${baseUrl}/${url}`);
   try {
     const { data } = await axios.get(`${baseUrl}/${url}`);
-    console.log('API Response:', data); // 👈 Log the response
     return data;
   } catch (error) {
     console.error('Error fetching data from:', url, error);
@@ -35,6 +33,7 @@ export const deletebyId = async (url, {arg: id}) => {
 }
 export const getById = async (url) => {
   const { data } = await axios.get(`${baseUrl}/${url}`);
+  console.log('API Responseeeeee:', data); // 👈 Log the response
   return data;
 };
 export const getByIds = async (url, { arg: ids }) => {
@@ -44,7 +43,7 @@ export const getByIds = async (url, { arg: ids }) => {
 };
 export const updateById = async (url, { arg: body }) => {
   const { id, ...values } = body;
-  await axios.put(`${baseUrl}/${url}/${id}`, values);  
+  await axios.put(`${baseUrl}/${url}`, values);  
 };
 export async function save(url, { arg: { id, ...data } }) {
   await axios({

@@ -94,7 +94,23 @@ export const checkOrderExists = async (id: number): Promise<void> => {
     throw ServiceError.notFound('No order with this id exists');
   }
 };
+export const getById = async (id: number): Promise<OrderWithDetails> => {
+  const order = await prisma.order.findUnique({
+    where: {
+      id,
+    },
+    select: ORDER_SELECT,
+  });
 
+  if (!order) {
+    throw ServiceError.notFound('No order with this id exists');
+  }
+
+  return {
+    ...order,
+    products: order.orderProducts.map((op) => op.product),
+  };
+};
 export const placeOrder = async (order: { productIds: number[] }, userId: number): Promise<OrderWithDetails> => { 
   await Promise.all(order.productIds.map((productId) => checkProductExists(productId)));
 

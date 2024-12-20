@@ -30,6 +30,15 @@ getOrderByUserId.validationScheme = {
     ),
   },
 };
+const getOrdersById = async (ctx: KoaContext<GetOrderByUserRequest, IdParams>) => {
+  ctx.status = 200;
+  ctx.body = await orderService.getById(Number(ctx.params.id));
+};
+getOrdersById.validationScheme = {
+  params: {
+    id: Joi.number().integer().positive().required(),
+  },
+};
 
 const getOrdersBySellerId = async (ctx: KoaContext<OrderWithDetails[], GetOrderByUserRequest>) => {
   const orders = await orderService.getOrdersBySellerId(
@@ -101,6 +110,12 @@ export default (parent: KoaRouter) => {
     validate(getOrderByUserId.validationScheme),
     checkUserId,
     getOrderByUserId);
+  router.get('/admin/:id',
+    requireAuthentication,
+    requireAdmin,
+    validate(getOrdersById.validationScheme),
+    getOrdersById,
+  );
   router.get('/seller/:id',
     requireAuthentication,
     validate(getOrdersBySellerId.validationScheme),

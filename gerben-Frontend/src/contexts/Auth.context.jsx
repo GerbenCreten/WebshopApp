@@ -47,7 +47,6 @@ export const AuthProvider = ({ children }) => {
   );
 
   const isAdmin = useMemo(() => {
-    console.log('isAdmin', roles);
     return roles.includes('admin');
   }, [roles]);
   const isSeller = useMemo(() => {
