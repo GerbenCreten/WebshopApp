@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { Box, Flex, Link, HStack, Center, theme, Text } from '@chakra-ui/react';
-import { IoHome, IoCart } from "react-icons/io5"; // Added IoCart
+import { IoHome, IoCart } from "react-icons/io5"; // Removed MdAccountCircle
+import { MdAccountCircle } from "react-icons/md"; // Corrected import for MdAccountCircle
 import { themes, ThemeContext } from '../contexts/Theme.context';
 import { useContext, useEffect, useState } from 'react';
 import { IoMoonSharp, IoSunny } from 'react-icons/io5'; // 👈 4
@@ -86,6 +87,7 @@ export default function Navbar() {
                 Roles: {roles.join(', ')}
               </Text>
             )}
+         
           </HStack>
           <Box flexGrow={1}></Box>
           <HStack spacing={4}>
@@ -100,6 +102,12 @@ export default function Navbar() {
             >
               {theme === themes.dark ? <IoSunny /> : <IoMoonSharp />}
             </button>
+            { isAuthed && (
+             <Link as={NavLink} data-cy="myAccount" to="/users/me/complex" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
+              <MdAccountCircle />
+              
+           </Link>
+            )}
           </HStack>
         </Flex>
       </Center>

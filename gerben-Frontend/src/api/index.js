@@ -33,7 +33,6 @@ export const deletebyId = async (url, {arg: id}) => {
 }
 export const getById = async (url) => {
   const { data } = await axios.get(`${baseUrl}/${url}`);
-  console.log('API Responseeeeee:', data); // 👈 Log the response
   return data;
 };
 export const getByIds = async (url, { arg: ids }) => {

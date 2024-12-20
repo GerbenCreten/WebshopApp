@@ -23,6 +23,7 @@ import Cart from './Components/cart.jsx';
 import UserList from './pages/Users/UserList.jsx';
 import EditOrderStatus from './pages/Orders/EditOrderStatus.jsx';
 import RegistrationForm from './Components/Users/RegistrationForm.jsx';
+import UserComplex from './pages/Users/UserComplex.jsx.jsx';
 
 const router = createBrowserRouter([
   {
@@ -131,6 +132,10 @@ const router = createBrowserRouter([
               },
             ],
           },
+          {
+            path: 'me/complex',
+            element: <UserComplex />,
+          }
         ],
       },
       {
