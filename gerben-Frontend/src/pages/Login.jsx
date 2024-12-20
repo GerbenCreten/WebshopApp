@@ -1,5 +1,5 @@
 import { useCallback, useContext } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { FormProvider, useForm } from 'react-hook-form';
 import {
   FormControl,
@@ -129,6 +129,16 @@ export default function Login() {
                   data-cy="login-cancel-button"
                 >
                   Cancel
+                </Button>
+                <Button
+                  as={Link}
+                  to="/register"
+                  colorScheme="teal"
+                  size="lg"
+                  w="full"
+                  data-cy="register-button"
+                >
+                  Register
                 </Button>
               </VStack>
             </VStack>

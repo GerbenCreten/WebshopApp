@@ -112,7 +112,7 @@ export const register = async ({
         roles: JSON.stringify(['user']),
         huisnummer,
         straat,
-        postcode,
+        postcode: postcode.toString(), // Ensure postcode is a string
         stad,
         land,
       },
