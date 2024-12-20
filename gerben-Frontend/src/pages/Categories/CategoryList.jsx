@@ -2,7 +2,7 @@
 import { useState, useMemo, useEffect, useContext } from 'react';
 import useSWR from 'swr';
 import { SimpleGrid } from '@chakra-ui/react';
-import Category from '../../components/Categories/Category';
+import Category from '../../Components/Categories/Category';
 import { getAll } from '../../api';
 import AsyncData from '../../components/AsyncData';
 import { ThemeContext } from '../../contexts/Theme.context';
