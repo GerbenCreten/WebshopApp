@@ -33,4 +33,4 @@ const sizes = {
   }),
 }
 
-export const cardTheme = defineMultiStyleConfig({ baseStyle, sizes })
+export const Card = defineMultiStyleConfig({ baseStyle, sizes })
