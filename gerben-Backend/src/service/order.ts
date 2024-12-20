@@ -1,4 +1,3 @@
-//src/service/order.ts
 import ServiceError from '../core/serviceError';
 import { prisma } from '../data';
 // import user from '../rest/user';
@@ -94,23 +93,7 @@ export const checkOrderExists = async (id: number): Promise<void> => {
     throw ServiceError.notFound('No order with this id exists');
   }
 };
-export const getById = async (id: number): Promise<OrderWithDetails> => {
-  const order = await prisma.order.findUnique({
-    where: {
-      id,
-    },
-    select: ORDER_SELECT,
-  });
 
-  if (!order) {
-    throw ServiceError.notFound('No order with this id exists');
-  }
-
-  return {
-    ...order,
-    products: order.orderProducts.map((op) => op.product),
-  };
-};
 export const placeOrder = async (order: { productIds: number[] }, userId: number): Promise<OrderWithDetails> => { 
   await Promise.all(order.productIds.map((productId) => checkProductExists(productId)));
 
@@ -120,6 +103,11 @@ export const placeOrder = async (order: { productIds: number[] }, userId: number
         id: productId, 
       }, 
     }, 
+    user: {
+      connect: {
+        id: userId,
+      },
+    },
   })); 
  
   const newOrder = await prisma.order.create({ 
@@ -139,7 +127,6 @@ export const placeOrder = async (order: { productIds: number[] }, userId: number
     products: newOrder.orderProducts.map((op) => op.product), 
   }; 
 };
-
 export const deleteById = async (id: number): Promise<void> => {
   try{
     await prisma.order.delete({
