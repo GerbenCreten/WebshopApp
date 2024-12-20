@@ -19,7 +19,7 @@ import { AuthProvider } from './contexts/Auth.context';
 import Login from './pages/Login.jsx';
 import PrivateRoute, { RequireSeller , RequireAdmin} from './Components/PrivateRoute.jsx';
 import Logout from './pages/Logout.jsx';
-import Cart from './Components/cart.jsx';
+import Cart from './Components/Cart.jsx';
 import UserList from './pages/Users/UserList.jsx';
 import EditOrderStatus from './pages/Orders/EditOrderStatus.jsx';
 import RegistrationForm from './Components/Users/RegistrationForm.jsx';
