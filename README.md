@@ -44,10 +44,14 @@ en zet het volgende erin:
 ## Testen
 
 > Schrijf hier hoe we de testen uitvoeren (.env bestanden aanmaken, commando's om uit te voeren...)
-
+>
 ## Back-end
 
+zorg dat backend aanstaat
+
 ## Opstarten
+
+yarn test
 
 > Schrijf hier hoe we de applicatie starten (.env bestanden aanmaken, commando's om uit te voeren...)
 Initializeer yarn met
@@ -61,6 +65,8 @@ Maak een .env bestand aan met
 ```
 NODE_ENV=production
 DATABASE_URL="mysql://root:root@localhost:3306/projectGerben"
+of 
+DATABASE_URL="mysql://naam_db:wachtwoord_db@localhost:3306/naam"
 ```
 
 je kan ```root:root``` veranderen met ```naam_db:wachtwoord_db```
@@ -80,3 +86,5 @@ Maak eerst een bestand toe in je root map genaamd .test.env
 NODE_ENV=testing
 DATABASE_URL="mysql://root:root@localhost:3306/projectGerben"
 ```
+
+dan yarn test
