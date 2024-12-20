@@ -7,7 +7,7 @@ import { SimpleGrid } from '@chakra-ui/react';
 import { deletebyId, getAll } from "../../api";
 import useSWR from "swr";
 import useSWRMutation from "swr/mutation";
-import AsyncData from "../../components/AsyncData";
+import AsyncData from "../../Components/AsyncData";
 import { Link, useParams } from "react-router-dom";
 import { useContext } from 'react';   
 import { ThemeContext } from '../../contexts/Theme.context'; 

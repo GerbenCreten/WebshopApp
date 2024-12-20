@@ -1,5 +1,5 @@
 import { background, extendTheme } from '@chakra-ui/react';
-import { cardTheme } from './components/Card';
+import { cardTheme } from './Components/Card';
 
 const theme = extendTheme({
   styles: {

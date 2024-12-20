@@ -3,7 +3,7 @@ import useSWR from "swr";
 import { getAll } from "../../api";
 import { SimpleGrid } from "@chakra-ui/react";
 import Order from "../../Components/Orders/Order";
-import AsyncData from "../../components/AsyncData";
+import AsyncData from "../../Components/AsyncData";
 import { ThemeContext } from '../../contexts/Theme.context';
 import { useLocation } from 'react-router-dom';
 

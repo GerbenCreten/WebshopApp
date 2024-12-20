@@ -1,6 +1,6 @@
 import useSWR from "swr";
 import { getById, updateById } from "../../api";
-import AsyncData from "../../components/AsyncData";
+import AsyncData from "../../Components/AsyncData";
 import { useEffect } from "react";
 import useSWRMutation from "swr/mutation";
 import { useParams } from "react-router";
