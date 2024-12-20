@@ -1,161 +1,257 @@
-// import supertest from 'supertest';
-// import createServer from '../../src/createServer'; // 👈 1
-// import type { Server } from '../../src/createServer';
-// import { prisma } from '../../src/data';
+import type supertest from 'supertest';
+import { prisma } from '../../src/data';
+import withServer from '../helpers/withServer';
+import { login, loginAdmin } from '../helpers/login';
+import testAuthHeader from '../helpers/testAuthHeader';
 
-// const data = {
-//   users : [
-//     {
-//       id: 1,
-//       email: 'alice@gmail.com',
-//       role: 'user',
-//       name: 'alicesmith',
-//       huisnummer: 1,
-//       straat: 'Kerkstraat',
-//       postcode: '1234AB',
-//       stad: 'Amsterdam',
-//       land: 'Nederland',
-//     },
-//     {
-//       id: 2,
-//       email: 'bob@gmail.com',
-//       role: 'user',
-//       name: 'bobsmith',
-//       huisnummer: 10,
-//       straat: 'Hoogstraat',
-//       postcode: '2000',
-//       stad: 'Antwerpen',
-//       land: 'België',
-//     },
-//     {
-//       id: 3,
-//       email: 'charlotte@gmail.com',
-//       role: 'seller',
-//       name: 'charlottesmith',
-//       huisnummer: 22,
-//       straat: 'Nieuwstraat',
-//       postcode: '1000',
-//       stad: 'Brussel',
-//       land: 'België',
-//     },
-//   ],
-// };
+describe('Users', () => {
 
-// const dataToDelete = {
-//   users: [1, 2, 3],
-// };
+  let request: supertest.Agent;
+  let authHeader: string;
+  let adminAuthHeader: string;
 
-// describe('Users', () => {
-//   let server: Server;
-//   let request: supertest.Agent;
-//   beforeAll(async () => {
-//     server = await createServer();
-//     request = supertest(server.getApp().callback());
-//   });
+  withServer((r) => (request = r));
 
-//   afterAll(async () => {
-//     await server.stop();
-//   });
-  
-//   const url = '/api/users'; 
+  beforeAll(async () => {
+    authHeader = await login(request);
+    adminAuthHeader = await loginAdmin(request);
+  });
 
-//   describe('GET /api/users', () => {
-//     beforeAll(async () => {
-//       await prisma.user.createMany({data : data.users});
-//     });
-//     afterAll(async () => {
-//       await prisma.user.deleteMany({where: {id: {in: dataToDelete.users}}});
-//     });
-//     it('should 200 and return all users', async () => {
-//       const response = await request.get(url); 
-//       expect(response.status).toBe(200); 
-//       expect(response.body.items).toHaveLength(3);
-      
-//       expect(response.body.items).toEqual([
-//         {
-//           id: 1,
-//           email: 'alice@gmail.com',
-//           role: 'user',
-//           name: 'alicesmith',
-//           huisnummer: 1,
-//           straat: 'Kerkstraat',
-//           postcode: '1234AB',
-//           stad: 'Amsterdam',
-//           land: 'Nederland',
-//         },
-//         {
-//           id: 2,
-//           email: 'bob@gmail.com',
-//           role: 'user',
-//           name: 'bobsmith',
-//           huisnummer: 10,
-//           straat: 'Hoogstraat',
-//           postcode: '2000',
-//           stad: 'Antwerpen',
-//           land: 'België',
-//         },
-//         {
-//           id: 3,
-//           email: 'charlotte@gmail.com',
-//           role: 'seller',
-//           name: 'charlottesmith',
-//           huisnummer: 22,
-//           straat: 'Nieuwstraat',
-//           postcode: '1000',
-//           stad: 'Brussel',
-//           land: 'België',
-//         }]);
-//     });
-//   });
-//   describe('GET /api/users/:id', () => {
-//     beforeAll(async () => {
-//       await prisma.user.createMany({data : data.users});
-//     });
-//     afterAll(async () => {
-//       await prisma.user.deleteMany({where: {id: {in: dataToDelete.users}}});
-//     });
-//     it('should 200 and return user with id 1', async () => {
-//       const response = await request.get(`${url}/1`);
-//       expect(response.status).toBe(200);
-//       expect(response.body).toEqual({
-//         id: 1,
-//         email: 'alice@gmail.com',
-//         role: 'user',
-//         name: 'alicesmith',
-//         huisnummer: 1,
-//         straat: 'Kerkstraat',
-//         postcode: '1234AB',
-//         stad: 'Amsterdam',
-//         land: 'Nederland',
-//       });
-//     });
-//     it('should 404 when user with id 4 does not exist', async () => {
-//       const response = await request.get(`${url}/400`);
-//       expect(response.status).toBe(404);
-//       expect(response.body).toEqual(expect.objectContaining({
-//         message: 'No user with this id exists',
-//         code: 'NOT_FOUND',
-//       }));
-//     });
-//   });
-//   describe('DELETE /api/users/:id', () => {
-//     beforeAll(async () => {
-//       await prisma.user.createMany({data : data.users});
-//     });
-//     afterAll(async () => {
-//       await prisma.user.deleteMany({});
-//     });
-//     it('should 204 when deleting user with id 1', async () => {
-//       const response = await request.delete(`${url}/1`);
-//       expect(response.status).toBe(204);
-//     });
-//     it('should 404 when deleting user with id 4', async () => {
-//       const response = await request.delete(`${url}/4`);
-//       expect(response.status).toBe(404);
-//       expect(response.body).toEqual(expect.objectContaining({
-//         message: 'No user with this id exists',
-//         code: 'NOT_FOUND',
-//       }));
-//     });
-//   });
-// });
+  const url = '/api/users';
+
+  describe('GET /api/users', () => {
+
+    it('should 200 and return all users for an admin', async () => {
+      const response = await request.get(url).set('Authorization', adminAuthHeader);
+
+      expect(response.statusCode).toBe(200);
+      expect(response.body.items.length).toBe(3);
+      expect(response.body.items).toEqual(expect.arrayContaining([
+        {
+          name: 'Test User',
+          email: 'test.user@hogent.be',
+          huisnummer: 1,
+          straat: 'Teststraat',
+          postcode: '1000',
+          stad: 'Teststad',
+          land: 'Testland',
+        },
+        {
+          name: 'Admin User',
+          email: 'admin.user@hogent.be',
+          huisnummer: 2,
+          straat: 'Adminstraat',
+          postcode: '2000',
+          stad: 'Adminstad',
+          land: 'Adminland',
+        },
+        {
+          name: 'SellerUser',
+          email: 'seller.user@hogent.be',
+          huisnummer: 2,
+          straat: 'sellerstraat',
+          postcode: '2000',
+          stad: 'Adminstad',
+          land: 'Adminland',
+        },
+      ]));
+    });
+
+    it('should 400 when given an argument', async () => {
+      const response = await request.get(`${url}?invalid=true`).set('Authorization', adminAuthHeader);
+
+      expect(response.statusCode).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+      expect(response.body.details.query).toHaveProperty('invalid');
+    });
+
+    it('should 403 when not an admin', async () => {
+      const response = await request.get(url).set('Authorization', authHeader);
+
+      expect(response.statusCode).toBe(403);
+      expect(response.body).toMatchObject({
+        code: 'FORBIDDEN',
+        message: 'You are not allowed to view this part of the application',
+      });
+    });
+
+    testAuthHeader(() => request.get(url));
+  });
+
+  describe('GET /api/user/:id', () => {
+
+    it('should 200 and return the requested user', async () => {
+      const response = await request.get(`${url}/1`).set('Authorization', authHeader);
+
+      expect(response.statusCode).toBe(200);
+      expect(response.body).toMatchObject({
+        name: 'Test User',
+        email: 'test.user@hogent.be',
+        huisnummer: 1,
+        straat: 'Teststraat',
+        postcode: '1000',
+        stad: 'Teststad',
+        land: 'Testland',
+      });
+    });
+
+    it('should 200 and return my user info when passing \'me\' as id', async () => {
+      const response = await request.get(`${url}/me`).set('Authorization', authHeader);
+
+      expect(response.statusCode).toBe(200);
+      expect(response.body).toMatchObject({
+        name: 'Test User',
+        email: 'test.user@hogent.be',
+        huisnummer: 1,
+        straat: 'Teststraat',
+        postcode: '1000',
+        stad: 'Teststad',
+        land: 'Testland',
+      });
+    });
+
+    it('should 404 with not existing user (and admin user requesting)', async () => {
+      const response = await request.get(`${url}/123`).set('Authorization', adminAuthHeader);
+
+      expect(response.statusCode).toBe(404);
+      expect(response.body).toMatchObject({
+        code: 'NOT_FOUND',
+        message: 'No user with this id exists',
+      });
+      expect(response.body.stack).toBeTruthy();
+    });
+
+    it('should 400 with invalid user id (and admin user requesting)', async () => {
+      const response = await request.get(`${url}/invalid`).set('Authorization', adminAuthHeader);
+
+      expect(response.statusCode).toBe(400);
+      expect(response.body.code).toBe('VALIDATION_FAILED');
+      expect(response.body.details.params).toHaveProperty('id');
+    });
+
+    it('should 403 when not an admin and not own user id', async () => {
+      const response = await request.get(`${url}/2`).set('Authorization', authHeader);
+
+      expect(response.statusCode).toBe(403);
+      expect(response.body).toMatchObject({
+        code: 'FORBIDDEN',
+        message: 'You are not allowed to view this user\'s information',
+      });
+    });
+
+    testAuthHeader(() => request.get(`${url}/1`));
+  });
+
+  describe('POST /api/users', () => {
+
+    afterAll(async () => {
+      await prisma.user.deleteMany({
+        where: {
+          email: 'new.user@hogent.be',
+        },
+      });
+    });
+
+    it('should 200 and return the registered user', async () => {
+      const response = await request.post(url)
+        .send({
+          name: 'New User',
+          email: 'new.user@hogent.be',
+          password: '123456789101112',
+          huisnummer: 3,
+          straat: 'Nieuwstraat',
+          postcode: '3000',
+          stad: 'Nieuwstad',
+          land: 'Nieuwland',
+        })
+        .set('Authorization', authHeader);
+
+      expect(response.statusCode).toBe(200);
+      expect(response.body.token).toBeDefined();
+    });
+  });
+
+  describe('PUT /api/users/:id', () => {
+
+    it('should 200 and return the updated user', async () => {
+      const response = await request.put(`${url}/1`)
+        .send({
+          name: 'Changed name',
+          email: 'new.user@hogent.be',
+          huisnummer: 1,
+          straat: 'Changedstraat',
+          postcode: '1000',
+          stad: 'Changedstad',
+          land: 'Changedland',
+        })
+        .set('Authorization', authHeader);
+
+      expect(response.statusCode).toBe(200);
+      expect(response.body).toEqual({
+        id: 1,
+        name: 'Changed name',
+        email: 'new.user@hogent.be',
+        huisnummer: 1,
+        straat: 'Changedstraat',
+        postcode: '1000',
+        stad: 'Changedstad',
+        land: 'Changedland',
+      });
+    });
+
+    it('should 403 when not an admin and not own user id', async () => {
+      const response = await request.put(`${url}/2`)
+        .send({
+          name: 'Changed name',
+          email: 'new.user@hogent.be',
+          huisnummer: 2,
+          straat: 'Changedstraat',
+          postcode: '2000',
+          stad: 'Changedstad',
+          land: 'Changedland',
+        })
+        .set('Authorization', authHeader);
+
+      expect(response.statusCode).toBe(403);
+      expect(response.body).toMatchObject({
+        code: 'FORBIDDEN',
+        message: 'You are not allowed to view this user\'s information',
+      });
+    });
+
+    testAuthHeader(() => request.put(`${url}/1`));
+  });
+
+  describe('DELETE /api/users/:id', () => {
+
+    it('should 204 and return nothing', async () => {
+      const response = await request.delete(`${url}/1`).set('Authorization', authHeader);
+
+      expect(response.statusCode).toBe(204);
+      expect(response.body).toEqual({});
+    });
+
+    it('should 404 with not existing user', async () => {
+      const response = await request.delete(`${url}/123`).set('Authorization', adminAuthHeader);
+
+      expect(response.statusCode).toBe(404);
+      expect(response.body).toMatchObject({
+        code: 'NOT_FOUND',
+        message: 'No user with this id exists',
+      });
+      expect(response.body.stack).toBeTruthy();
+    });
+
+    it('should 403 when not an admin and not own user id', async () => {
+      const response = await request.delete(`${url}/2`).set('Authorization', authHeader);
+
+      expect(response.statusCode).toBe(403);
+      expect(response.body).toMatchObject({
+        code: 'FORBIDDEN',
+        message: 'You are not allowed to view this user\'s information',
+      });
+    });
+
+    testAuthHeader(() => request.delete(`${url}/1`));
+  });
+});
