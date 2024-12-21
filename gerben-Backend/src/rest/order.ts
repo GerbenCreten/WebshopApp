@@ -8,7 +8,6 @@ import type { GetOrderByUserRequest, OrderWithDetails, updateOrderRequest } from
 import Joi from 'joi';
 import { checkUserId } from './user';
 import type { IdParams } from '../types/common';
-import { getLogger } from '../core/logging';
 
 const getAllOrders = async (ctx: KoaContext<OrderWithDetails[]>) => {
   const orders = await orderService.getAll();
