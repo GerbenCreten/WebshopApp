@@ -8,6 +8,7 @@ import type { GetOrderByUserRequest, OrderWithDetails, updateOrderRequest } from
 import Joi from 'joi';
 import { checkUserId } from './user';
 import type { IdParams } from '../types/common';
+import { getLogger } from '../core/logging';
 
 const getAllOrders = async (ctx: KoaContext<OrderWithDetails[]>) => {
   const orders = await orderService.getAll();
@@ -48,6 +49,8 @@ getOrdersBySellerId.validationScheme = {
 
 const placeOrder = async (ctx: KoaContext<OrderWithDetails>) => { 
   const orderData = ctx.request.body as { productIds: number[] };
+  getLogger().info('session', ctx.state.session);
+  getLogger().info(`userId: ${JSON.stringify(ctx.state.session.userId)}`);
   const order = await orderService.placeOrder(orderData, ctx.state.session.userId);
   ctx.body = order;
   ctx.status = 201;

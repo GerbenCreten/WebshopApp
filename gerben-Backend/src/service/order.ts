@@ -1,3 +1,4 @@
+import { getLogger } from '../core/logging';
 import ServiceError from '../core/serviceError';
 import { prisma } from '../data';
 // import user from '../rest/user';
@@ -96,17 +97,12 @@ export const checkOrderExists = async (id: number): Promise<void> => {
 
 export const placeOrder = async (order: { productIds: number[] }, userId: number): Promise<OrderWithDetails> => { 
   await Promise.all(order.productIds.map((productId) => checkProductExists(productId)));
-
+  getLogger().info('userId', JSON.stringify(userId)); // Corrected logging statement
   const orderProducts = order.productIds.map((productId) => ({ 
     product: { 
       connect: { 
         id: productId, 
       }, 
-    }, 
-    user: {
-      connect: {
-        id: userId,
-      },
     },
   })); 
  
