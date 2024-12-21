@@ -49,8 +49,6 @@ getOrdersBySellerId.validationScheme = {
 
 const placeOrder = async (ctx: KoaContext<OrderWithDetails>) => { 
   const orderData = ctx.request.body as { productIds: number[] };
-  getLogger().info('session', ctx.state.session);
-  getLogger().info(`userId: ${JSON.stringify(ctx.state.session.userId)}`);
   const order = await orderService.placeOrder(orderData, ctx.state.session.userId);
   ctx.body = order;
   ctx.status = 201;
