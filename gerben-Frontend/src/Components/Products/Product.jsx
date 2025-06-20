@@ -1,5 +1,20 @@
 //src/Components/Products/Product.jsx
-import { Card, CardHeader, CardBody, CardFooter, Heading, Text, Button, Box, HStack, NumberInput, NumberInputField, NumberInputStepper, NumberIncrementStepper, NumberDecrementStepper } from '@chakra-ui/react';
+import {
+  Card,
+  CardHeader,
+  CardBody,
+  CardFooter,
+  Heading,
+  Text,
+  Button,
+  Box,
+  HStack,
+  NumberInput,
+  NumberInputField,
+  NumberInputStepper,
+  NumberIncrementStepper,
+  NumberDecrementStepper,
+} from '@chakra-ui/react';
 import { memo, useContext, useState } from 'react';
 import { IoPencilOutline, IoTrashOutline } from 'react-icons/io5';
 import { Link } from 'react-router-dom';
@@ -21,21 +36,30 @@ const ProductMemoized = memo(function Product({
 
   const handleAddToCart = () => {
     let cart = JSON.parse(localStorage.getItem('cart')) || [];
-    if (!cart.includes(id)) {
-      cart.push(id);
-      localStorage.setItem('cart', JSON.stringify(cart));
+
+    const existingItem = cart.find((item) => item.id === id);
+    if (!existingItem) {
+      cart.push({ id, amount });
       alert(`Product with id: ${id} (amount: ${amount}) added to cart`);
-      window.dispatchEvent(new Event('cartUpdated'));
     } else {
-      alert(`Product with id: ${id} is already in the cart`);
+      existingItem.amount += amount;
+      alert(`Product with id: ${id} amount updated to: ${existingItem.amount}`);
     }
+
+    localStorage.setItem('cart', JSON.stringify(cart));
+    window.dispatchEvent(new Event('cartUpdated'));
   };
 
   const handleDelete = () => {
     onDelete(id);
   };
   return (
-    <Card position="relative" bg={theme === 'dark' ? 'gray.700' : 'gray.400'} textColor={theme === 'dark' ? 'white' : 'black'} boxShadow={theme === 'dark' ? 'lg' : 'none'}>
+    <Card 
+      position="relative" 
+      bg={theme === 'dark' ? 'gray.700' : 'gray.400'} 
+      textColor={theme === 'dark' ? 'white' : 'black'} 
+      boxShadow={theme === 'dark' ? 'lg' : 'none'}
+    >
       <CardHeader>
         <Heading size="md" data-cy='product-name'>{name}</Heading>
         {isAdmin &&(<Button 
