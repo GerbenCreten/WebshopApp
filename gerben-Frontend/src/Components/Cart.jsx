@@ -10,26 +10,66 @@ export default function Cart() {
 
   useEffect(() => {
     const cart = JSON.parse(localStorage.getItem('cart')) || [];
-    setCartItems(cart);
+    setCartItems(cart); // Now cartItems is an array of { id, amount }
   }, []);
 
+  // Build productCounts from cartItems as objects
+  const productCounts = cartItems.reduce((acc, item) => {
+    if (item && typeof item.id !== 'undefined') {
+      acc[item.id] = (acc[item.id] || 0) + (item.amount || 1);
+    }
+    return acc;
+  }, {});
+
+  const uniqueCartItemIds = Object.keys(productCounts)
+    .map(Number)
+    .filter((id) => !isNaN(id));
+
   const fetcher = async () => {
-    const response = await getByIds('products/by-ids', { arg: { ids: cartItems } });
+    const response = await getByIds('products/by-ids', { arg: { ids: uniqueCartItemIds } });
     return response.items;
   };
 
   const { data: products = [], error } = useSWR(
-    cartItems.length ? 'products' : null,
-    fetcher
+    uniqueCartItemIds.length ? 'products' : null,
+    fetcher,
   );
 
-  const totalPrice = Array.isArray(products) ? products.reduce((total, product) => total + product.price, 0) : 0;
+  const totalPrice = Array.isArray(products) ? products.reduce((total, product) => {
+    const count = productCounts[product.id] || 0;
+    return total + (product.price * count);
+  }, 0) : 0;
 
   const handleBuy = async () => {
-    await placeOrder("orders", { arg: { productIds: cartItems } });
+    await placeOrder('orders', { arg: { productIds: cartItems } });
     localStorage.removeItem('cart');
     setCartItems([]);
     window.dispatchEvent(new Event('cartUpdated')); // Dispatch the custom event
+  };
+
+  const handleIncrease = (id) => {
+    const updatedCart = cartItems.map((item) =>
+      item.id === id ? { ...item, amount: (item.amount || 1) + 1 } : item,
+    );
+    setCartItems(updatedCart);
+    localStorage.setItem('cart', JSON.stringify(updatedCart));
+    window.dispatchEvent(new Event('cartUpdated'));
+  };
+
+  const handleDecrease = (id) => {
+    const updatedCart = cartItems.map((item) => (
+      item.id === id ? { ...item, amount: Math.max((item.amount || 1) - 1, 1) } : item
+    ));
+    setCartItems(updatedCart);
+    localStorage.setItem('cart', JSON.stringify(updatedCart));
+    window.dispatchEvent(new Event('cartUpdated'));
+  };
+
+  const handleDelete = (id) => {
+    const updatedCart = cartItems.filter((item) => item.id !== id);
+    setCartItems(updatedCart);
+    localStorage.setItem('cart', JSON.stringify(updatedCart));
+    window.dispatchEvent(new Event('cartUpdated'));
   };
 
   if (error) return <Text>Error loading products</Text>;
@@ -38,11 +78,25 @@ export default function Cart() {
   return (
     <Box p={5} textColor={theme === 'dark' ? 'white' : 'black'}>
       <VStack spacing={6} align="stretch">
-        {products.map(product => (
-          <Box key={product.id} p={4} borderWidth="1px" borderRadius="md" shadow="sm" bg={theme === 'dark' ? 'gray.600' : 'white'}>
+        {products.map((product) => (
+          <Box 
+            key={product.id} 
+            p={4} 
+            borderWidth="1px" 
+            borderRadius="md" 
+            shadow="sm" 
+            bg={theme === 'dark' ? 'gray.600' : 'white'}
+          >
             <Text fontSize="lg" fontWeight="bold">{product.name}</Text>
+            <Text>Quantity: {productCounts[product.id]}</Text>
+            <Text>Unit price: ${product.price.toFixed(2)}</Text>
+            <Text>Total: ${(product.price * productCounts[product.id]).toFixed(2)}</Text>
             <Text>{product.description}</Text>
-            <Text color="teal.600" fontWeight="semibold">Price: ${product.price}</Text>
+            <Box mt={2} display="flex" alignItems="center" gap={2}>
+              <Button size="sm" onClick={() => handleDecrease(product.id)}>-</Button>
+              <Button size="sm" onClick={() => handleIncrease(product.id)}>+</Button>
+              <Button size="sm" colorScheme="red" onClick={() => handleDelete(product.id)}>Delete</Button>
+            </Box>
           </Box>
         ))}
       </VStack>
