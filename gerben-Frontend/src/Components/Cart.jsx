@@ -10,10 +10,9 @@ export default function Cart() {
 
   useEffect(() => {
     const cart = JSON.parse(localStorage.getItem('cart')) || [];
-    setCartItems(cart); // Now cartItems is an array of { id, amount }
+    setCartItems(cart);
   }, []);
 
-  // Build productCounts from cartItems as objects
   const productCounts = cartItems.reduce((acc, item) => {
     if (item && typeof item.id !== 'undefined') {
       acc[item.id] = (acc[item.id] || 0) + (item.amount || 1);

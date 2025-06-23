@@ -95,8 +95,9 @@ export const checkOrderExists = async (id: number): Promise<void> => {
   }
 };
 
-export const placeOrder = async (order: { productIds: number[] }, userId: number): Promise<OrderWithDetails> => { 
-  await Promise.all(order.productIds.map((productId) => checkProductExists(productId)));
+export const placeOrder = async (order: { products: { id: number; amount: number }[] },
+  userId: number): Promise<OrderWithDetails> => {
+  await Promise.all(order.products.map((id) => checkProductExists(id)));
   getLogger().info('userId', JSON.stringify(userId)); // Corrected logging statement
   const orderProducts = order.productIds.map((productId) => ({ 
     product: { 

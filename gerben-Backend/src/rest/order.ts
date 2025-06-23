@@ -47,14 +47,24 @@ getOrdersBySellerId.validationScheme = {
 };
 
 const placeOrder = async (ctx: KoaContext<OrderWithDetails>) => { 
-  const orderData = ctx.request.body as { productIds: number[] };
-  const order = await orderService.placeOrder(orderData, ctx.state.session.userId);
+  const { products } = ctx.request.body as { products: { id: number; amount: number }[] };
+
+  const order = await orderService.placeOrder(products, ctx.state.session.userId);
   ctx.body = order;
   ctx.status = 201;
 };
+
 placeOrder.validationScheme = {
   body: {
-    productIds: Joi.array().items(Joi.number().integer().positive()).min(1).required(),
+    products: Joi.array()
+      .items(
+        Joi.object({
+          id: Joi.number().integer().positive().required(),
+          amount: Joi.number().integer().positive().required(),
+        }),
+      )
+      .min(1)
+      .required(),
   },
 };
 const deleteOrder = async (ctx: KoaContext<void, IdParams>) => {

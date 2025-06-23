@@ -27,10 +27,9 @@ export async function getAll(url) {
   }
 }
 
-
 export const deletebyId = async (url, {arg: id}) => {
   await axios.delete(`${baseUrl}/${url}/${id}`);
-}
+};
 export const getById = async (url) => {
   const { data } = await axios.get(`${baseUrl}/${url}`);
   return data;
@@ -49,9 +48,10 @@ export async function save(url, { arg: { id, ...data } }) {
     method: id ? 'PUT' : 'POST',
     url: `${baseUrl}/${url}/${id ?? ''}`,
     data,
-  })
+  });
 };
 export async function placeOrder(url, { arg }) {
+  console.log('Placing order with data:', arg);
   await axios.post(`${baseUrl}/${url}`, arg);
 }
 export const post = async (url, { arg } = {}) => {
