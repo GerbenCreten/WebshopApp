@@ -99,31 +99,31 @@ export const placeOrder = async (order: { products: { id: number; amount: number
   userId: number): Promise<OrderWithDetails> => {
   await Promise.all(order.products.map((product) => checkProductExists(product.id)));
   getLogger().info('userId', JSON.stringify(userId)); // Corrected logging statement
-  const orderProducts = order.products.map((productId) => ({ 
-    product: { 
-      connect: { 
-        id: productId.id, 
-        amount: productId.amount, // Assuming amount is part of the product object
-      }, 
+  const orderProducts = order.products.map((product) => ({
+    amount: product.amount,
+    product: {
+      connect: {
+        id: product.id,
+      },
     },
-  })); 
- 
-  const newOrder = await prisma.order.create({ 
-    data: { 
-      status: 'Processing', 
+  }));
+
+  const newOrder = await prisma.order.create({
+    data: {
+      status: 'Processing',
       user_id: userId, // Make sure to pass the userId
       trackAndTraceCode: 'fakecode', // You might want to generate this dynamically
-      orderProducts: { 
-        create: orderProducts, 
-      }, 
-    }, 
-    select: ORDER_SELECT, 
-  }); 
- 
-  return { 
-    ...newOrder, 
-    products: newOrder.orderProducts.map((op) => op.product), 
-  }; 
+      orderProducts: {
+        create: orderProducts,
+      },
+    },
+    select: ORDER_SELECT,
+  });
+
+  return {
+    ...newOrder,
+    products: newOrder.orderProducts.map((op) => op.product),
+  };
 };
 export const deleteById = async (id: number): Promise<void> => {
   try{
