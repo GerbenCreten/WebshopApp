@@ -40,7 +40,7 @@ export default function Cart() {
   }, 0) : 0;
 
   const handleBuy = async () => {
-    await placeOrder('orders', { arg: { productIds: cartItems } });
+    await placeOrder('orders', { arg: { products: cartItems } });
     localStorage.removeItem('cart');
     setCartItems([]);
     window.dispatchEvent(new Event('cartUpdated')); // Dispatch the custom event

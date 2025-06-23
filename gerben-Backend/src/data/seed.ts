@@ -224,26 +224,37 @@ async function main() {
     data: [
       {
         order_id: 1,
+        amount: 1,
         product_id: 1,
       },
       {
         order_id: 1,
+        amount: 4,
+
         product_id: 2,
       },
       {
         order_id: 2,
+        amount: 4,
+
         product_id: 3,
       },
       {
         order_id: 3,
+        amount: 4,
+
         product_id: 4,
       },
       {
         order_id: 4,
+        amount: 1,
+
         product_id: 5,
       },
       {
         order_id: 5,
+        amount: 2,
+
         product_id: 5,
       },
     ],
