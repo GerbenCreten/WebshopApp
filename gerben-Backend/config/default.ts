@@ -13,7 +13,7 @@ export default {
     jwt: {
       audience: 'gerben.hogent.be',
       issuer: 'gerben.hogent.be',
-      expirationInterval: 60 * 60, // s (1 hour)
+      expirationInterval: 60 * 60 * 24 * 7, // s (1 week)
       secret:
         'eenveeltemoeilijksecretdatniemandooitzalradenandersisdesitegehacked',
     },

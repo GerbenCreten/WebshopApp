@@ -37,6 +37,7 @@ const ORDER_SELECT = {
           },
         },
       },
+      amount: true,
     },
   },
 };
