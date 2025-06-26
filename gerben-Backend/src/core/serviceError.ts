@@ -5,6 +5,7 @@ const UNAUTHORIZED = 'UNAUTHORIZED';
 const FORBIDDEN = 'FORBIDDEN';
 const INTERNAL_SERVER_ERROR = 'INTERNAL_SERVER_ERROR';
 const CONFLICT = 'CONFLICT';
+const BAD_REQUEST = 'BAD_REQUEST';
 
 export default class ServiceError extends Error {
   code: string;
@@ -39,6 +40,10 @@ export default class ServiceError extends Error {
     return new ServiceError(CONFLICT, message);
   }
 
+  static badRequest(message: string) {
+    return new ServiceError(BAD_REQUEST, message);
+  }
+
   get isNotFound(): boolean {
     return this.code === NOT_FOUND;
   }
@@ -61,5 +66,9 @@ export default class ServiceError extends Error {
 
   get isConflict(): boolean {
     return this.code === CONFLICT;
+  }
+
+  get isBadRequest(): boolean {
+    return this.code === BAD_REQUEST;
   }
 }

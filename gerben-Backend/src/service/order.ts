@@ -99,7 +99,34 @@ export const checkOrderExists = async (id: number): Promise<void> => {
 export const placeOrder = async (order: { products: { id: number; amount: number }[] },
   userId: number): Promise<OrderWithDetails> => {
   await Promise.all(order.products.map((product) => checkProductExists(product.id)));
-  getLogger().info('userId', JSON.stringify(userId)); // Corrected logging statement
+  getLogger().info('userId', JSON.stringify(userId));
+
+  // Fetch all products in the order with their current stock
+  const productIds = order.products.map((p) => p.id);
+  const productsInDb = await prisma.product.findMany({
+    where: { id: { in: productIds } },
+    select: { id: true, unitsInStock: true },
+  });
+
+  // Check stock for each product
+  for (const item of order.products) {
+    const dbProduct = productsInDb.find((p) => p.id === item.id);
+    if (!dbProduct) {
+      throw ServiceError.notFound(`Product with id ${item.id} not found`);
+    }
+    if (dbProduct.unitsInStock < item.amount) {
+      throw ServiceError.badRequest(`Not enough stock for product ${item.id}`);
+    }
+  }
+
+  // Subtract stock for each product
+  await Promise.all(order.products.map(async (item) => {
+    await prisma.product.update({
+      where: { id: item.id },
+      data: { unitsInStock: { decrement: item.amount } },
+    });
+  }));
+
   const orderProducts = order.products.map((product) => ({
     amount: product.amount,
     product: {
@@ -112,8 +139,8 @@ export const placeOrder = async (order: { products: { id: number; amount: number
   const newOrder = await prisma.order.create({
     data: {
       status: 'Processing',
-      user_id: userId, // Make sure to pass the userId
-      trackAndTraceCode: 'fakecode', // You might want to generate this dynamically
+      user_id: userId,
+      trackAndTraceCode: 'fakecode',
       orderProducts: {
         create: orderProducts,
       },

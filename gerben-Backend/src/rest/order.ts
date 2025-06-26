@@ -8,6 +8,7 @@ import type { GetOrderByUserRequest, OrderWithDetails, updateOrderRequest } from
 import Joi from 'joi';
 import { checkUserId } from './user';
 import type { IdParams } from '../types/common';
+import ServiceError from '../core/serviceError';
 
 const getAllOrders = async (ctx: KoaContext<OrderWithDetails[]>) => {
   const orders = await orderService.getAll();
@@ -46,12 +47,24 @@ getOrdersBySellerId.validationScheme = {
   },
 };
 
-const placeOrder = async (ctx: KoaContext<OrderWithDetails>) => { 
-  const { products } = ctx.request.body as { products: { id: number; amount: number }[] };
-
-  const order = await orderService.placeOrder({ products }, ctx.state.session.userId);
-  ctx.body = order;
-  ctx.status = 201;
+const placeOrder = async (ctx: KoaContext) => { 
+  try {
+    const { products } = ctx.request.body as { products: { id: number; amount: number }[] };
+    const order = await orderService.placeOrder({ products }, ctx.state.session.userId);
+    ctx.body = order;
+    ctx.status = 201;
+  } catch (error) {
+    if (error instanceof ServiceError) {
+      ctx.status = error.code === 'BAD_REQUEST' ? 400 : 500;
+      ctx.body = { message: error.message, code: error.code };
+    } else if (error instanceof Error) {
+      ctx.status = 500;
+      ctx.body = { message: error.message };
+    } else {
+      ctx.status = 500;
+      ctx.body = { message: 'Internal server error' };
+    }
+  }
 };
 
 placeOrder.validationScheme = {
