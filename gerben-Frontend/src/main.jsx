@@ -24,6 +24,8 @@ import UserList from './pages/Users/UserList.jsx';
 import EditOrderStatus from './pages/Orders/EditOrderStatus.jsx';
 import RegistrationForm from './Components/Users/RegistrationForm.jsx';
 import UserComplex from './pages/Users/UserComplex.jsx.jsx';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const router = createBrowserRouter([
   {
@@ -64,7 +66,7 @@ const router = createBrowserRouter([
                 element: <AddOrEditProduct />,
               },
             ],
-          }
+          },
         ],
       },
       {
@@ -78,7 +80,7 @@ const router = createBrowserRouter([
           {
             path: ':id/products',
             element: <ProductList />,
-          }
+          },
         ],
       },
       {
@@ -135,7 +137,7 @@ const router = createBrowserRouter([
           {
             path: 'me/complex',
             element: <UserComplex />,
-          }
+          },
         ],
       },
       {
@@ -161,8 +163,20 @@ createRoot(document.getElementById('root')).render(
       <ThemeProvider>
         <ChakraProvider theme={theme}>
           <RouterProvider router={router} />
+          <ToastContainer
+            position="top-right"
+            autoClose={4000}
+            hideProgressBar={false}
+            newestOnTop={false}
+            closeOnClick
+            rtl={false}
+            pauseOnFocusLoss
+            draggable
+            pauseOnHover
+            theme={typeof window !== 'undefined' && sessionStorage.getItem('themeMode') === 'dark' ? 'dark' : 'light'}
+          />
         </ChakraProvider>
       </ThemeProvider>
     </AuthProvider>
-  </StrictMode>
+  </StrictMode>,
 );

@@ -1,8 +1,9 @@
 import { useEffect, useState, useContext } from 'react';
 import { Box, Text, VStack, Button, Divider } from '@chakra-ui/react';
-import { getByIds, placeOrder } from '../api'; // Update the import to use the correct function
+import { getByIds, placeOrder } from '../api';
 import useSWR from 'swr';
 import { ThemeContext } from '../contexts/Theme.context'; 
+import { toast } from 'react-toastify';
 
 export default function Cart() {
   const { theme } = useContext(ThemeContext);
@@ -40,10 +41,21 @@ export default function Cart() {
   }, 0) : 0;
 
   const handleBuy = async () => {
-    await placeOrder('orders', { arg: { products: cartItems } });
-    localStorage.removeItem('cart');
-    setCartItems([]);
-    window.dispatchEvent(new Event('cartUpdated')); // Dispatch the custom event
+    try {
+      await placeOrder('orders', { arg: { products: cartItems } });
+      localStorage.removeItem('cart');
+      setCartItems([]);
+      window.dispatchEvent(new Event('cartUpdated'));
+      toast.success('Order placed successfully!');
+    } catch (err) {
+      let msg = 'Failed to place order.';
+      if (err?.response?.data?.message) {
+        msg = err.response.data.message;
+      } else if (err?.message) {
+        msg = err.message;
+      }
+      toast.error(msg);
+    }
   };
 
   const handleIncrease = (id) => {
