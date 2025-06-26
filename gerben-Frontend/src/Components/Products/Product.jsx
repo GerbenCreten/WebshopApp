@@ -30,6 +30,7 @@ const ProductMemoized = memo(function Product({
   description,
   onDelete,
   isAdmin,
+  unitsInStock,
 }) {
   const { theme } = useContext(ThemeContext);
   const [amount, setAmount] = useState(1);
@@ -77,6 +78,9 @@ const ProductMemoized = memo(function Product({
       <CardBody>
         <Text data-cy="product-price">€{price}</Text>
         <Text data-cy="product-category">{category.name}</Text>
+        <Text data-cy="product-units-in-stock" color={theme === 'dark' ? 'White' : 'black'}>
+          Amount left: {typeof unitsInStock !== 'undefined' ? unitsInStock : 'N/A'}
+        </Text>
         <Box 
           border="2px solid black" 
           borderRadius="15px" 
