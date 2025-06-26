@@ -141,6 +141,7 @@ export const placeOrder = async (order: { products: { id: number; amount: number
       status: 'Processing',
       user_id: userId,
       trackAndTraceCode: 'fakecode',
+      order_date: new Date(),
       orderProducts: {
         create: orderProducts,
       },
