@@ -145,6 +145,7 @@ async function main() {
         imgUrl: 'https://via.placeholder.com/150',
         category_id: 1,
         user_id: 1,
+        unitsInStock: 50,
       },
       {
         id: 2,
@@ -154,6 +155,7 @@ async function main() {
         imgUrl: 'https://via.placeholder.com/150',
         category_id: 1,
         user_id: 2,
+        unitsInStock: 30,
       },
       {
         id: 3,
@@ -163,6 +165,7 @@ async function main() {
         imgUrl: 'https://via.placeholder.com/150',
         category_id: 2,
         user_id: 3,
+        unitsInStock: 100,
       },
       {
         id: 4,
@@ -172,6 +175,7 @@ async function main() {
         imgUrl: 'https://via.placeholder.com/150',
         category_id: 4,
         user_id: 4,
+        unitsInStock: 25,
       },
       {
         id: 5,
@@ -181,6 +185,7 @@ async function main() {
         imgUrl: 'https://via.placeholder.com/150',
         category_id: 3,
         user_id: 1,
+        unitsInStock: 75,
       },
     ],
   });

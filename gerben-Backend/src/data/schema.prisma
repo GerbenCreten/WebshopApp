@@ -57,6 +57,7 @@ model Product {
   imgUrl      String  @db.VarChar(255)
   category_id  Int    @db.UnsignedInt
   user_id    Int   @db.UnsignedInt
+  unitsInStock Int @db.UnsignedInt
   category    Category       @relation(fields: [category_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_product_category_id")
   user      User           @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_product_user")
   orderProducts OrderProduct[]

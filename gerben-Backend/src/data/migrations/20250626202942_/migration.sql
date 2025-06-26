@@ -44,6 +44,7 @@ CREATE TABLE `product` (
     `imgUrl` VARCHAR(255) NOT NULL,
     `category_id` INTEGER UNSIGNED NOT NULL,
     `user_id` INTEGER UNSIGNED NOT NULL,
+    `unitsInStock` INTEGER UNSIGNED NOT NULL,
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
