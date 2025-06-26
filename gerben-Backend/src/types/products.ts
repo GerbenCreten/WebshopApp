@@ -18,6 +18,7 @@ export interface ProductCreateInput {
   imgUrl: string;
   category_id: number;
   user_id: number;
+  unitsInStock: number;
 }
 export interface CreateProductResponse {
   name: string;

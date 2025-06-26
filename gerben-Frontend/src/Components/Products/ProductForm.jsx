@@ -15,7 +15,7 @@ import {
   Card,
   CardBody,
   CardHeader,
-  Heading
+  Heading,
 } from '@chakra-ui/react';
 import { ThemeContext } from '../../contexts/Theme.context';
 import { AuthContext } from '../../contexts/Auth.context';
@@ -40,27 +40,32 @@ const validationRules = {
     required: 'Price is required',
     min: { value: 0.01, message: 'min 0.01' },
   },
+  unitsInStock: {
+    required: 'Units in stock is required',
+    min: { value: 0, message: 'Cannot be negative' },
+  },
 };
 
 const EMPTY_PRODUCT = {
   user: {
-    id: "",
-    name: "",
+    id: '',
+    name: '',
   },
   category: {
-    id: "",
-    name: "",
+    id: '',
+    name: '',
   },
   description: '',
   imgUrl: '',
   price: 0.0,
+  unitsInStock: 0,
 };
 
 export default function ProductForm({ 
   categories = [], 
   users = [], 
   product = EMPTY_PRODUCT, 
-  saveProduct 
+  saveProduct, 
 }) {
   const { isAdmin, isSeller, user } = useContext(AuthContext); // Add user to context
   const navigate = useNavigate();
@@ -70,7 +75,7 @@ export default function ProductForm({
     register, 
     handleSubmit, 
     formState: { errors, isValid }, 
-    reset 
+    reset, 
   } = useForm({
     mode: 'onBlur',
     defaultValues: {
@@ -92,7 +97,7 @@ export default function ProductForm({
     {
       throwOnError: false,
       onSuccess: () => {
-        navigate('/products')
+        navigate('/products');
       },
     });
     reset(); 
@@ -109,7 +114,7 @@ export default function ProductForm({
       >
         <CardHeader>
           <Heading size="lg" textAlign="center">
-            {product?.id ? "Edit Product" : "Add New Product"}
+            {product?.id ? 'Edit Product' : 'Add New Product'}
           </Heading>
         </CardHeader>
         <CardBody>
@@ -217,6 +222,24 @@ export default function ProductForm({
               <FormErrorMessage>{errors.price && errors.price.message}</FormErrorMessage>
             </FormControl>
 
+            <FormControl isInvalid={!!errors.unitsInStock}>
+              <FormLabel>Units In Stock</FormLabel>
+              <Input
+                {...register('unitsInStock', {
+                  required: 'Units in stock is required',
+                  min: { value: 0, message: 'Cannot be negative' },
+                })}
+                type='number'
+                step='1'
+                min='0'
+                placeholder='Units in stock'
+                required
+                data-cy="product-units-in-stock-input"
+                _placeholder={{ color: 'gray.500' }}
+              />
+              <FormErrorMessage>{errors.unitsInStock && errors.unitsInStock.message}</FormErrorMessage>
+            </FormControl>
+
             <Button 
               type='submit' 
               colorScheme='blue' 
@@ -225,7 +248,7 @@ export default function ProductForm({
               mt={4}
               data-cy="save-product"
             >
-              {product?.id ? "Save Product" : "Add Product"}
+              {product?.id ? 'Save Product' : 'Add Product'}
             </Button>
           </VStack>
         </CardBody>

@@ -130,6 +130,7 @@ const createProduct = async (ctx: KoaContext<CreateProductResponse, void, Create
     imgUrl: ctx.request.body.imgUrl ?? '',
     category_id: Number(ctx.request.body.category_id),
     user_id: Number(ctx.request.body.user_id),
+    unitsInStock: Number(ctx.request.body.unitsInStock),
   });
 
   ctx.status = 201;
@@ -145,6 +146,7 @@ createProduct.validationScheme = {
     imgUrl: Joi.string().optional(),
     category_id: Joi.number().integer().positive().required(),
     user_id: Joi.number().integer().positive().required(),
+    unitsInStock: Joi.number().integer().min(0).required(),
   },
 };
 
@@ -157,6 +159,7 @@ const updateProduct = async (ctx: KoaContext<UpdateProductResponse, IdParams, Up
     imgUrl: ctx.request.body.imgUrl ?? '',
     category_id: Number(ctx.request.body.category_id),
     user_id: Number(ctx.request.body.user_id),
+    unitsInStock: Number(ctx.request.body.unitsInStock),
   });
 };
 
@@ -171,6 +174,7 @@ updateProduct.validationScheme = {
     imgUrl: Joi.string().optional(),
     category_id: Joi.number().integer().positive().optional(),
     user_id: Joi.number().integer().positive().optional(),
+    unitsInStock: Joi.number().integer().min(0).required(),
   },
 };
 

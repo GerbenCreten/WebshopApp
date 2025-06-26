@@ -106,6 +106,7 @@ export const create = async (product: Product): Promise<Product> => {
         imgUrl: product.imgUrl,
         category_id: product.category_id,
         user_id: product.user_id,
+        unitsInStock: product.unitsInStock,
       },
     });
     return createdProduct;
