@@ -1,14 +1,13 @@
 import { NavLink } from 'react-router-dom';
 import { Box, Flex, Link, HStack, Center, theme, Text } from '@chakra-ui/react';
-import { IoHome, IoCart } from "react-icons/io5"; // Removed MdAccountCircle
-import { MdAccountCircle } from "react-icons/md"; // Corrected import for MdAccountCircle
+import { IoHome, IoCart } from 'react-icons/io5'; // Removed MdAccountCircle
+import { MdAccountCircle } from 'react-icons/md'; // Corrected import for MdAccountCircle
 import { themes, ThemeContext } from '../contexts/Theme.context';
 import { useContext, useEffect, useState } from 'react';
 import { IoMoonSharp, IoSunny } from 'react-icons/io5'; // 👈 4
 import { useAuth } from '../contexts/auth';
 import { getById } from '../api';
 import useSWR from 'swr';
-
 
 export default function Navbar() {
   const { isAuthed } = useAuth();
@@ -38,6 +37,7 @@ export default function Navbar() {
 
   const roles = userRoles.roles ? JSON.parse(userRoles.roles) : [];
   const isAdmin = roles.includes('admin');
+  const isSeller = roles.includes('seller');
 
   return (
     <Box as="nav" bg={theme === 'dark' ? 'gray.700' : 'gray.400'} textColor={theme === 'dark' ? 'white' : 'black'} p={4} boxShadow="md" position="sticky" top={0} zIndex={1}>
@@ -64,15 +64,21 @@ export default function Navbar() {
             <Link as={NavLink} data-cy="orders" to="/orders" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
               Orders
             </Link>
+            {isSeller && (
+              <Link as={NavLink} data-cy="dashboard" to="/dashboard" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
+                Dashboard
+              </Link>
+            )}
+
             {isAdmin && (
               <Link as={NavLink} data-cy="users" to="/users" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
                 Users
               </Link>
-            )}
+            )}    
             {isAdmin && (
-                  <Link as={NavLink} data-cy="all-orders" to="/orders/all" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
-                  All Orders
-                </Link>)}
+              <Link as={NavLink} data-cy="all-orders" to="/orders/all" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
+                All Orders
+              </Link>)}
             { isAuthed ? (
               <Link as={NavLink} data-cy="logout" to="/logout" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
                 Logout
@@ -103,10 +109,10 @@ export default function Navbar() {
               {theme === themes.dark ? <IoSunny /> : <IoMoonSharp />}
             </button>
             { isAuthed && (
-             <Link as={NavLink} data-cy="myAccount" to="/users/me/complex" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
-              <MdAccountCircle />
+              <Link as={NavLink} data-cy="myAccount" to="/users/me/complex" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
+                <MdAccountCircle />
               
-           </Link>
+              </Link>
             )}
           </HStack>
         </Flex>
