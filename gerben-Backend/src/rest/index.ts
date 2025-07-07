@@ -6,6 +6,7 @@ import installHealthRouter from './health';
 import installUserRouter from './user';
 import installSessionRouter from './session';
 import installOrderRouter from './order';
+import installSellerApplicationsRouter from './sellerApplications';
 /**
  * @swagger
  * components:
@@ -54,6 +55,7 @@ export default (app: KoaApplication) => {
   installUserRouter(router);
   installSessionRouter(router);
   installOrderRouter(router);
+  installSellerApplicationsRouter(router);
   
   getLogger().info('Routes installed.');
   app
