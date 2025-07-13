@@ -1,6 +1,5 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './App.jsx';
 import './index.css';
 import { ChakraProvider } from '@chakra-ui/react';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
@@ -26,6 +25,7 @@ import RegistrationForm from './Components/Users/RegistrationForm.jsx';
 import UserComplex from './pages/Users/UserComplex.jsx.jsx';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { UserSellerApplicationForm, AdminSellerApplicationsList } from './pages/SellerApplications';
 
 const router = createBrowserRouter([
   {
@@ -151,6 +151,26 @@ const router = createBrowserRouter([
       {
         path: '/logout',
         element: <Logout />,
+      },
+      {
+        path: '/seller-applications',
+        element: <PrivateRoute />, // Only for authed users
+        children: [
+          {
+            index: true,
+            element: <UserSellerApplicationForm />, // User page
+          },
+          {
+            path: 'admin',
+            element: <RequireAdmin />, // Only for admins
+            children: [
+              {
+                index: true,
+                element: <AdminSellerApplicationsList />, // Admin page
+              },
+            ],
+          },
+        ],
       },
       { path: '*', element: <NotFound /> },
     ],
