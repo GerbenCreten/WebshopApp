@@ -38,3 +38,23 @@ export const create = async (userId: number, data: CreateSellerApplicationReques
     throw handleDBError(error);
   }
 };
+
+const approveApplication = async (userId: number, appId: number) => {
+  const user = await prisma.user.findUnique({ where: { id: userId } });
+  if (user) {
+    const roles = user.roles ? (JSON.parse(user.roles as string) as string[]) : [];
+    if (!roles.includes('seller')) {
+      await prisma.user.update({
+        where: { id: userId },
+        data: { roles: JSON.stringify([...roles, 'seller']) },
+      });
+    }
+  }
+  await prisma.sellerApplication.delete({ where: { id: appId } });
+};
+
+const denyApplication = async (appId: number) => {
+  await prisma.sellerApplication.delete({ where: { id: appId } });
+};
+
+export { approveApplication, denyApplication };

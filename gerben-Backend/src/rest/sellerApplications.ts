@@ -4,6 +4,7 @@ import { requireAuthentication, makeRequireRole } from '../core/auth';
 import Role from '../core/roles';
 import validate from '../core/validation';
 import * as sellerApplicationsService from '../service/sellerApplications';
+import { approveApplication, denyApplication } from '../service/sellerApplications';
 import type { SellerApplicationListResponse, CreateSellerApplicationRequest } from '../types/sellerApplications';
 import type { KoaContext, KoaRouter } from '../types/koa';
 
@@ -27,6 +28,29 @@ createApplication.validationScheme = {
   },
 };
 
+const approve = async (ctx: KoaContext) => {
+  const { appId, userId } = ctx.request.body as { appId: number; userId: number };
+  await approveApplication(userId, appId);
+  ctx.status = 204;
+};
+approve.validationScheme = {
+  body: {
+    appId: Joi.number().integer().positive().required(),
+    userId: Joi.number().integer().positive().required(),
+  },
+};
+
+const deny = async (ctx: KoaContext) => {
+  const { appId } = ctx.request.body as { appId: number };
+  await denyApplication(appId);
+  ctx.status = 204;
+};
+deny.validationScheme = {
+  body: {
+    appId: Joi.number().integer().positive().required(),
+  },
+};
+
 export default (router: KoaRouter) => {
   router.get(
     '/seller-applications',
@@ -40,5 +64,19 @@ export default (router: KoaRouter) => {
     requireAuthentication,
     validate(createApplication.validationScheme),
     createApplication,
+  );
+  router.post(
+    '/seller-applications/approve',
+    requireAuthentication,
+    requireAdmin,
+    validate(approve.validationScheme),
+    approve,
+  );
+  router.post(
+    '/seller-applications/deny',
+    requireAuthentication,
+    requireAdmin,
+    validate(deny.validationScheme),
+    deny,
   );
 };

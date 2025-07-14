@@ -1,15 +1,24 @@
 import { useContext } from 'react';
 import useSWR from 'swr';
-import { getAll } from '../../api';
+import { getAll, post } from '../../api';
 import { AuthContext } from '../../contexts/Auth.context';
 import { ThemeContext } from '../../contexts/Theme.context';
-import { Card, CardHeader, CardBody, Heading, Text, SimpleGrid, Container } from '@chakra-ui/react';
+import { Card, CardHeader, CardBody, Heading, Text, SimpleGrid, Container, Button } from '@chakra-ui/react';
 
 export default function SellerApplicationsAdminList() {
   const { isAdmin } = useContext(AuthContext);
   const { theme } = useContext(ThemeContext);
   const { data = {}, isLoading, error } = useSWR(isAdmin ? 'seller-applications' : null, getAll);
   const applications = data.items || [];
+
+  const handleApprove = async (appId, userId) => {
+    await post('seller-applications/approve', { arg: { appId, userId } });
+    window.location.reload();
+  };
+  const handleDeny = async (appId) => {
+    await post('seller-applications/deny', { arg: { appId } });
+    window.location.reload();
+  };
 
   if (!isAdmin) return <Text textColor={theme === 'dark' ? 'white' : 'black'}>You are not authorized to view this page.</Text>;
   if (isLoading) return <Text textColor={theme === 'dark' ? 'white' : 'black'}>Loading...</Text>;
@@ -37,6 +46,14 @@ export default function SellerApplicationsAdminList() {
                 <Text mt={2} fontSize="sm" color="gray.500">
                   Submitted: {new Date(app.createdAt).toLocaleString()}
                 </Text>
+                <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem' }}>
+                  <Button colorScheme="green" onClick={() => handleApprove(app.id, app.user.id)}>
+                    Approve
+                  </Button>
+                  <Button colorScheme="red" onClick={() => handleDeny(app.id)}>
+                    Deny
+                  </Button>
+                </div>
               </CardBody>
             </Card>
           ))
