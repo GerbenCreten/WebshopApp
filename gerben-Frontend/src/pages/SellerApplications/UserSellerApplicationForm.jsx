@@ -20,16 +20,18 @@ export default function SellerApplicationForm() {
     <Container maxW="container.sm" pt={10}>
       <Card bg={theme === 'dark' ? 'gray.700' : 'gray.400'} textColor={theme === 'dark' ? 'white' : 'black'}>
         <CardHeader>
-          <Heading size="lg" textAlign="center">Apply to Become a Seller</Heading>
+          <Heading size="lg" textAlign="center" textColor={theme === 'dark' ? 'white' : 'black'}>Apply to Become a Seller</Heading>
         </CardHeader>
         <CardBody>
           <form onSubmit={handleSubmit(onSubmit)}>
             <FormControl isInvalid={!!errors.message} mb={4}>
-              <FormLabel>Motivation Message</FormLabel>
+              <FormLabel textColor={theme === 'dark' ? 'white' : 'black'}>Motivation Message</FormLabel>
               <Textarea
                 {...register('message', { required: 'Message is required', minLength: { value: 10, message: 'Minimum 10 characters' }, maxLength: { value: 1000, message: 'Maximum 1000 characters' } })}
                 placeholder="Why do you want to become a seller?"
                 rows={5}
+                textColor={theme === 'dark' ? 'white' : 'black'}
+                bg={theme === 'dark' ? 'gray.800' : 'white'}
               />
               <FormErrorMessage>{errors.message && errors.message.message}</FormErrorMessage>
             </FormControl>
