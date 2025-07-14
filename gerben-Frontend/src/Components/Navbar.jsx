@@ -64,12 +64,17 @@ export default function Navbar() {
             <Link as={NavLink} data-cy="orders" to="/orders" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
               Orders
             </Link>
-            {isSeller && (
-              <Link as={NavLink} data-cy="dashboard" to="/dashboard" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
-                Dashboard
+            {/* Seller Applications links */}
+            {isAuthed && !isSeller && !isAdmin && (
+              <Link as={NavLink} data-cy="seller-applications" to="/seller-applications" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
+                Become a Seller
               </Link>
             )}
-
+            {isAdmin && (
+              <Link as={NavLink} data-cy="admin-seller-applications" to="/seller-applications/admin" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
+                Seller Applications
+              </Link>
+            )}
             {isAdmin && (
               <Link as={NavLink} data-cy="users" to="/users" px={2} py={1} rounded="md" _hover={{ bg: theme === 'dark' ? 'gray.600' : 'gray.200' }}>
                 Users
