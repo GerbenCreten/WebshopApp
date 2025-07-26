@@ -1,17 +1,17 @@
 import request from 'supertest';
 import { prisma } from '../../src/data';
 import { setupTestServer } from '../helpers/setupTestServer';
-import { createTestUser } from '../helpers/setupTestServer';
+// import { createTestUser } from '../helpers/setupTestServer';
 import Role from '../../src/core/roles';
 import { hashPassword } from '../../src/core/password';
-import { login } from '../helpers/login';
+// import { login } from '../helpers/login';
+// import exp from 'node:constants';
 
 describe('Product API', () => {
   let app: any;
   let sellerToken: string;
   let userToken: string;
-  let user: any;
-  let seller: any;
+  let adminToken: string;
 
   beforeAll(async () => {
     const passwordhash = await hashPassword('wachtwoord');
@@ -60,6 +60,32 @@ describe('Product API', () => {
     const loginResponseSeller = await request(app)
       .post('/api/sessions')
       .send({ email: 'seller@gmail.com', password: 'wachtwoord' });
+    sellerToken = loginResponseSeller.body.token;
+
+    const loginResponseUser = await request(app)
+      .post('/api/sessions')
+      .send({ email: 'user@gmail.com', password: 'wachtwoord' });
+    userToken = loginResponseUser.body.token;
+
+    const loginResponseAdmin = await request(app)
+      .post('/api/sessions')
+      .send({ email: 'admin@gmail.com', password: 'wachtwoord' });
+    adminToken = loginResponseAdmin.body.token;
+    
   });
-  sellerToken = loginResponseSeller.body.token;
+  afterAll(async () => {
+    await prisma.product.deleteMany();
+    await prisma.user.deleteMany();
+    await prisma.category.deleteMany();
+  });
+  describe('test logins', () => {
+    it('should login as seller', async () => {
+      expect(sellerToken).toBeDefined();
+      expect(userToken).toBeDefined();
+      expect(adminToken).toBeDefined();
+      console.log('Seller Token:', sellerToken);
+      console.log('User Token:', userToken);
+      console.log('Admin Token:', adminToken);
+    });
+  });
 });
