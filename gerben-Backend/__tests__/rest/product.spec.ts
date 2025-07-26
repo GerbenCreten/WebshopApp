@@ -4,7 +4,6 @@ import { setupTestServer } from '../helpers/setupTestServer';
 // import { createTestUser } from '../helpers/setupTestServer';
 import Role from '../../src/core/roles';
 import { hashPassword } from '../../src/core/password';
-import category from '../../src/rest/category';
 // import { login } from '../helpers/login';
 // import exp from 'node:constants';
 
@@ -86,7 +85,7 @@ describe('Product API', () => {
           price: 1299.99,
           imgUrl: 'https://via.placeholder.com/150',
           category_id: 1,
-          user_id: 2,
+          user_id: 1,
           unitsInStock: 30,
         },
         {
@@ -96,7 +95,7 @@ describe('Product API', () => {
           price: 19.99,
           imgUrl: 'https://via.placeholder.com/150',
           category_id: 2,
-          user_id: 3,
+          user_id: 1,
           unitsInStock: 100,
         },
         {
@@ -106,7 +105,7 @@ describe('Product API', () => {
           price: 49.99,
           imgUrl: 'https://via.placeholder.com/150',
           category_id: 2,
-          user_id: 4,
+          user_id: 1,
           unitsInStock: 25,
         }],
     };
