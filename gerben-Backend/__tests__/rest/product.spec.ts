@@ -4,6 +4,7 @@ import { setupTestServer } from '../helpers/setupTestServer';
 // import { createTestUser } from '../helpers/setupTestServer';
 import Role from '../../src/core/roles';
 import { hashPassword } from '../../src/core/password';
+import category from '../../src/rest/category';
 // import { login } from '../helpers/login';
 // import exp from 'node:constants';
 
@@ -19,6 +20,7 @@ describe('Product API', () => {
     const data = {
       user: [
         {
+          id: 1,
           roles: JSON.stringify([Role.USER, Role.SELLER]),
           email: 'seller@gmail.com',
           password_hash: passwordhash,
@@ -52,27 +54,91 @@ describe('Product API', () => {
           land: 'België',
         },      
       ],
+      category: [
+        {
+          id: 1,
+          name: 'Electronics',
+          description: 'Devices and gadgets',
+          image: 'https://example.com/electronics.jpg',
+        },
+        {
+          id: 2,
+          name: 'Books',
+          description: 'Various genres of books',
+          image: 'https://example.com/books.jpg',
+        },
+      ],
+      products: [
+        {
+          id: 1,
+          name: 'Smartphone',
+          description: 'Latest model smartphone',
+          price: 699.99,
+          imgUrl: 'https://via.placeholder.com/150',
+          category_id: 1,
+          user_id: 1,
+          unitsInStock: 50,
+        },
+        {
+          id: 2,
+          name: 'Laptop',
+          description: 'High performance laptop',
+          price: 1299.99,
+          imgUrl: 'https://via.placeholder.com/150',
+          category_id: 1,
+          user_id: 2,
+          unitsInStock: 30,
+        },
+        {
+          id: 3,
+          name: 'T-shirt',
+          description: 'Comfortable cotton t-shirt',
+          price: 19.99,
+          imgUrl: 'https://via.placeholder.com/150',
+          category_id: 2,
+          user_id: 3,
+          unitsInStock: 100,
+        },
+        {
+          id: 4,
+          name: 'Blender',
+          description: 'Powerful kitchen blender',
+          price: 49.99,
+          imgUrl: 'https://via.placeholder.com/150',
+          category_id: 2,
+          user_id: 4,
+          unitsInStock: 25,
+        }],
     };
     app = await setupTestServer();
-    await prisma.user.createMany({
-      data: data.user,
+    // Create users one by one to ensure they are available for login
+    for (const user of data.user) {
+      await prisma.user.create({ data: user });
+    }
+    // Create categories
+    for (const category of data.category) {
+      await prisma.category.create({ data: category });
+    }
+    // Create products
+    await prisma.product.createMany({
+      data: data.products,
     });
-    const loginResponseSeller = await request(app)
+    const loginResponseSeller = await request(app.callback())
       .post('/api/sessions')
       .send({ email: 'seller@gmail.com', password: 'wachtwoord' });
     sellerToken = loginResponseSeller.body.token;
 
-    const loginResponseUser = await request(app)
+    const loginResponseUser = await request(app.callback())
       .post('/api/sessions')
       .send({ email: 'user@gmail.com', password: 'wachtwoord' });
     userToken = loginResponseUser.body.token;
 
-    const loginResponseAdmin = await request(app)
+    const loginResponseAdmin = await request(app.callback())
       .post('/api/sessions')
       .send({ email: 'admin@gmail.com', password: 'wachtwoord' });
     adminToken = loginResponseAdmin.body.token;
     
-  });
+  }, 20000);
   afterAll(async () => {
     await prisma.product.deleteMany();
     await prisma.user.deleteMany();
