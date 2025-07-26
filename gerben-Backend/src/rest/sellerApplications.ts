@@ -1,11 +1,11 @@
-import Router from '@koa/router';
+// import Router from '@koa/router';
 import Joi from 'joi';
 import { requireAuthentication, makeRequireRole } from '../core/auth';
 import Role from '../core/roles';
 import validate from '../core/validation';
 import * as sellerApplicationsService from '../service/sellerApplications';
 import { approveApplication, denyApplication } from '../service/sellerApplications';
-import type { SellerApplicationListResponse, CreateSellerApplicationRequest } from '../types/sellerApplications';
+import type { SellerApplicationListResponse } from '../types/sellerApplications';
 import type { KoaContext, KoaRouter } from '../types/koa';
 
 const requireAdmin = makeRequireRole(Role.ADMIN);
