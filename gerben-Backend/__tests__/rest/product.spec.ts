@@ -59,13 +59,13 @@ describe('Product API', () => {
           id: 1,
           name: 'Electronics',
           description: 'Devices and gadgets',
-          image: 'https://example.com/electronics.jpg',
+          imgUrl: 'https://example.com/electronics.jpg',
         },
         {
           id: 2,
           name: 'Books',
           description: 'Various genres of books',
-          image: 'https://example.com/books.jpg',
+          imgUrl: 'https://example.com/books.jpg',
         },
       ],
       products: [
