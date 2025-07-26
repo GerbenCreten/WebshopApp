@@ -153,4 +153,125 @@ describe('Product API', () => {
       console.log('Admin Token:', adminToken);
     });
   });
+  describe('Product API endpoints', () => {
+    it('should get all products', async () => {
+      const res = await request(app.callback())
+        .get('/api/products')
+        .set('Authorization', `Bearer ${userToken}`);
+      expect(res.status).toBe(200);
+      expect(Array.isArray(res.body.items)).toBe(true);
+      expect(res.body.items.length).toBeGreaterThanOrEqual(4);
+    });
+
+    it('should get a product by id', async () => {
+      const res = await request(app.callback())
+        .get('/api/products/1')
+        .set('Authorization', `Bearer ${userToken}`);
+      expect(res.status).toBe(200);
+      expect(res.body).toHaveProperty('id', 1);
+      expect(res.body).toHaveProperty('name', 'Smartphone');
+    });
+
+    it('should return 404 for non-existing product', async () => {
+      const res = await request(app.callback())
+        .get('/api/products/9999')
+        .set('Authorization', `Bearer ${userToken}`);
+      expect(res.status).toBe(404);
+    });
+
+    it('should create a product as seller', async () => {
+      const newProduct = {
+        name: 'Headphones',
+        description: 'Noise cancelling',
+        price: 199.99,
+        imgUrl: 'https://via.placeholder.com/150',
+        category_id: 1,
+        user_id: 1,
+        unitsInStock: 10,
+      };
+      const res = await request(app.callback())
+        .post('/api/products')
+        .set('Authorization', `Bearer ${sellerToken}`)
+        .send(newProduct);
+      expect(res.status).toBe(201);
+      expect(res.body).toHaveProperty('id');
+      expect(res.body).toHaveProperty('name', 'Headphones');
+    });
+
+    it('should not allow user to create a product', async () => {
+      const newProduct = {
+        name: 'Tablet',
+        description: 'Android tablet',
+        price: 299.99,
+        imgUrl: 'https://via.placeholder.com/150',
+        category_id: 1,
+        unitsInStock: 5,
+      };
+      const res = await request(app.callback())
+        .post('/api/products')
+        .set('Authorization', `Bearer ${userToken}`)
+        .send(newProduct);
+      expect(res.status).toBe(403);
+    });
+
+    it('should update a product as seller', async () => {
+      const res = await request(app.callback())
+        .put('/api/products/1')
+        .set('Authorization', `Bearer ${sellerToken}`)
+        .send({
+          name: 'Smartphone Pro',
+          description: 'Latest model smartphone',
+          price: 699.99,
+          imgUrl: 'https://via.placeholder.com/150',
+          category_id: 1,
+          user_id: 1,
+          unitsInStock: 50,
+        });
+      expect([200, 204]).toContain(res.status);
+    });
+
+    it('should not allow user to update a product', async () => {
+      const res = await request(app.callback())
+        .put('/api/products/1')
+        .set('Authorization', `Bearer ${userToken}`)
+        .send({ name: 'Hacked' });
+      expect(res.status).toBe(403);
+    });
+
+    it('should delete a product as seller', async () => {
+      // First, create a product to delete
+      const createRes = await request(app.callback())
+        .post('/api/products')
+        .set('Authorization', `Bearer ${sellerToken}`)
+        .send({
+          name: 'ToDelete',
+          description: 'To be deleted',
+          price: 10,
+          imgUrl: 'https://via.placeholder.com/150',
+          category_id: 1,
+          user_id: 1,
+          unitsInStock: 1,
+        });
+      const productId = createRes.body.id;
+      const res = await request(app.callback())
+        .delete(`/api/products/${productId}`)
+        .set('Authorization', `Bearer ${sellerToken}`);
+      expect([200, 204]).toContain(res.status);
+    });
+
+    it('should not allow user to delete a product', async () => {
+      const res = await request(app.callback())
+        .delete('/api/products/1')
+        .set('Authorization', `Bearer ${userToken}`);
+      expect(res.status).toBe(403);
+    });
+
+    it('should return 400 for invalid product creation', async () => {
+      const res = await request(app.callback())
+        .post('/api/products')
+        .set('Authorization', `Bearer ${sellerToken}`)
+        .send({});
+      expect(res.status).toBe(400);
+    });
+  });
 });
