@@ -4,61 +4,6 @@ import { setupTestServer } from '../helpers/setupTestServer';
 import Role from '../../src/core/roles';
 import { hashPassword } from '../../src/core/password';
 
-describe.skip('Product API', () => {
-  beforeAll(async () => {
-    const passwordhash = await hashPassword('wachtwoord');
-
-    const data = {
-      user: [
-        {
-          roles: JSON.stringify([Role.USER, Role.SELLER]),
-          email: 'seller@gmail.com',
-          password_hash: passwordhash,
-          name: 'seller',
-          huisnummer: 22,
-          straat: 'Nieuwstraat',
-          postcode: '1000',
-          stad: 'Brussel',
-          land: 'België',
-        },
-        {
-          roles: JSON.stringify([Role.USER]),
-          email: 'user@gmail.com',
-          password_hash: passwordhash,
-          name: 'user',
-          huisnummer: 5,
-          straat: 'Stationsstraat',
-          postcode: '3000',
-          stad: 'Leuven',
-          land: 'België',
-        },
-        {
-          roles: JSON.stringify([Role.ADMIN, Role.USER]),
-          email: 'admin@gmail.com',
-          password_hash: passwordhash,
-          name: 'admin',
-          huisnummer: 10,
-          straat: 'Hoogstraat',
-          postcode: '2000',
-          stad: 'Antwerpen',
-          land: 'België',
-        },      
-      ],
-    };
-    // Create users one by one to ensure they are available for login
-    for (const user of data.user) {
-      await prisma.user.create({ data: user });
-    }
-  }, 20000);
-  afterAll(async () => {
-    await prisma.product.deleteMany();
-    await prisma.user.deleteMany();
-    await prisma.category.deleteMany();
-    await prisma.sellerApplication.deleteMany();
-  });
-  
-});
-
 describe('Seller Applications API', () => {
   // Only keep variables that are actually used
   let app: any;
