@@ -135,5 +135,96 @@ describe('Product API', () => {
     await prisma.category.deleteMany();
     await prisma.order.deleteMany();
   });
-  
+
+  describe('Order API endpoints', () => {
+    let createdOrderId: number;
+    it('should place an order as user', async () => {
+      const res = await request(app.callback())
+        .post('/api/orders')
+        .set('Authorization', `Bearer ${userToken}`)
+        .send({
+          products: [
+            { id: 1, amount: 2 },
+            { id: 2, amount: 1 },
+          ],
+        });
+      expect(res.status).toBe(201);
+      expect(res.body).toHaveProperty('id');
+      expect(res.body.products.length).toBe(2);
+      createdOrderId = res.body.id;
+    });
+
+    it('should not place an order with insufficient stock', async () => {
+      const res = await request(app.callback())
+        .post('/api/orders')
+        .set('Authorization', `Bearer ${userToken}`)
+        .send({
+          products: [
+            { id: 1, amount: 9999 },
+          ],
+        });
+      expect(res.status).toBe(400);
+      expect(res.body).toHaveProperty('message');
+    });
+
+    it('should get user orders (as user)', async () => {
+      const res = await request(app.callback())
+        .get('/api/orders/me')
+        .set('Authorization', `Bearer ${userToken}`);
+      expect(res.status).toBe(200);
+      expect(Array.isArray(res.body)).toBe(true);
+    });
+
+    it('should get all orders as admin', async () => {
+      const res = await request(app.callback())
+        .get('/api/orders')
+        .set('Authorization', `Bearer ${adminToken}`);
+      expect(res.status).toBe(200);
+      expect(Array.isArray(res.body)).toBe(true);
+    });
+
+    it('should get orders by seller id as seller', async () => {
+      const res = await request(app.callback())
+        .get('/api/orders/seller/me')
+        .set('Authorization', `Bearer ${sellerToken}`);
+      expect(res.status).toBe(200);
+      expect(Array.isArray(res.body)).toBe(true);
+    });
+
+    it('should update order status as admin', async () => {
+      const res = await request(app.callback())
+        .put(`/api/orders/${createdOrderId}`)
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({ status: 'Shipped', trackAndTraceCode: 'track123' });
+      expect([200, 204]).toContain(res.status);
+    });
+
+    it('should not allow user to update order status', async () => {
+      const res = await request(app.callback())
+        .put(`/api/orders/${createdOrderId}`)
+        .set('Authorization', `Bearer ${userToken}`)
+        .send({ status: 'Delivered' });
+      expect(res.status).toBe(403);
+    });
+
+    it('should delete order as admin', async () => {
+      const res = await request(app.callback())
+        .delete(`/api/orders/${createdOrderId}`)
+        .set('Authorization', `Bearer ${adminToken}`);
+      expect([200, 204]).toContain(res.status);
+    });
+
+    it('should not allow user to delete order', async () => {
+      // Place a new order to try to delete
+      const orderRes = await request(app.callback())
+        .post('/api/orders')
+        .set('Authorization', `Bearer ${userToken}`)
+        .send({ products: [{ id: 1, amount: 1 }] });
+      const orderId = orderRes.body.id;
+      const res = await request(app.callback())
+        .delete(`/api/orders/${orderId}`)
+        .set('Authorization', `Bearer ${userToken}`);
+      expect(res.status).toBe(403);
+    });
+  });
 });
