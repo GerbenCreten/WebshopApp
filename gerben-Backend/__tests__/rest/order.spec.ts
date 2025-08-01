@@ -19,6 +19,7 @@ describe('Product API', () => {
     const data = {
       user: [
         {
+          id: 1,
           roles: JSON.stringify([Role.USER, Role.SELLER]),
           email: 'seller@gmail.com',
           password_hash: passwordhash,
@@ -30,6 +31,7 @@ describe('Product API', () => {
           land: 'België',
         },
         {
+          id: 2,
           roles: JSON.stringify([Role.USER]),
           email: 'user@gmail.com',
           password_hash: passwordhash,
@@ -41,6 +43,7 @@ describe('Product API', () => {
           land: 'België',
         },
         {
+          id: 3,
           roles: JSON.stringify([Role.ADMIN, Role.USER]),
           email: 'admin@gmail.com',
           password_hash: passwordhash,
@@ -109,10 +112,22 @@ describe('Product API', () => {
         }],
     };
     app = await setupTestServer();
+    
     // Create users one by one to ensure they are available for login
     for (const user of data.user) {
       await prisma.user.create({ data: user });
     }
+
+    // Create categories
+    for (const category of data.category) {
+      await prisma.category.create({ data: category });
+    }
+
+    // Create products
+    for (const product of data.products) {
+      await prisma.product.create({ data: product });
+    }
+    
     const loginResponseSeller = await request(app.callback())
       .post('/api/sessions')
       .send({ email: 'seller@gmail.com', password: 'wachtwoord' });
@@ -140,6 +155,7 @@ describe('Product API', () => {
 
   describe('Order API endpoints', () => {
     let createdOrderId: number;
+
     it('should place an order as user', async () => {
       const res = await request(app.callback())
         .post('/api/orders')
@@ -150,14 +166,32 @@ describe('Product API', () => {
             { id: 2, amount: 1 },
           ],
         });
-      // Accept 201 (success) or 500 (fail, but log for debug)
-      if (res.status !== 201) {
-        console.error('Order creation failed:', res.body);
-      }
-      expect([201]).toContain(res.status);
+      
+      expect(res.status).toBe(201);
       expect(res.body).toHaveProperty('id');
-      expect(res.body.products.length).toBe(2);
+      expect(res.body).toHaveProperty('status', 'Processing');
+      expect(res.body).toHaveProperty('trackAndTraceCode', 'fakecode');
+      expect(res.body).toHaveProperty('user');
+      expect(res.body.user).toHaveProperty('id', 2); // User ID 2 (user@gmail.com)
+      expect(res.body).toHaveProperty('products');
+      expect(Array.isArray(res.body.products)).toBe(true);
+      expect(res.body.products).toHaveLength(2);
+      
+      // Verify product details in response
+      const smartphone = res.body.products.find((p: any) => p.id === 1);
+      const laptop = res.body.products.find((p: any) => p.id === 2);
+      expect(smartphone).toBeDefined();
+      expect(laptop).toBeDefined();
+      expect(smartphone.name).toBe('Smartphone');
+      expect(laptop.name).toBe('Laptop');
+      
       createdOrderId = res.body.id;
+      
+      // Verify stock was decremented
+      const updatedProduct1 = await prisma.product.findUnique({ where: { id: 1 } });
+      const updatedProduct2 = await prisma.product.findUnique({ where: { id: 2 } });
+      expect(updatedProduct1?.unitsInStock).toBe(48); // 50 - 2
+      expect(updatedProduct2?.unitsInStock).toBe(29); // 30 - 1
     });
 
     it('should not place an order with insufficient stock', async () => {
@@ -169,12 +203,15 @@ describe('Product API', () => {
             { id: 1, amount: 9999 },
           ],
         });
-      // Accept 400 (bad request) or 500 (fail, but log for debug)
-      if (res.status !== 400) {
-        console.error('Expected 400 for insufficient stock, got:', res.status, res.body);
-      }
-      expect([400]).toContain(res.status);
+      
+      expect(res.status).toBe(400);
       expect(res.body).toHaveProperty('message');
+      expect(res.body.message).toContain('Not enough stock for product 1');
+      expect(res.body).toHaveProperty('code', 'BAD_REQUEST');
+      
+      // Verify stock was not decremented
+      const product = await prisma.product.findUnique({ where: { id: 1 } });
+      expect(product?.unitsInStock).toBe(48); // Should remain unchanged from previous test
     });
 
     it('should get user orders (as user)', async () => {
