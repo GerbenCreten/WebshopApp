@@ -51,26 +51,34 @@ describe('User API', () => {
         land: 'België',
       },
     ];
+    
     app = await setupTestServer();
-    for (const user of users) {
-      await prisma.user.create({ data: user });
-    }
+    
+    await prisma.user.createMany({ data: users });
+    
     const loginUser = await request(app.callback())
       .post('/api/sessions')
       .send({ email: 'user@gmail.com', password: 'wachtwoord' });
     userToken = loginUser.body.token;
     userId = 1;
+    
     const loginAdmin = await request(app.callback())
       .post('/api/sessions')
       .send({ email: 'admin@gmail.com', password: 'wachtwoord' });
     adminToken = loginAdmin.body.token;
     adminId = 2;
     // sellerToken and sellerId are not used in these tests
-  });
+  }, 20000);
 
   afterAll(async () => {
+    await prisma.orderProduct.deleteMany();
+    await prisma.order.deleteMany();
+    await prisma.product.deleteMany();
+    await prisma.sellerApplication.deleteMany();
     await prisma.user.deleteMany();
-  });
+    await prisma.category.deleteMany();
+    await prisma.$disconnect();
+  }, 15000); 
 
   it('admin can get all users', async () => {
     const res = await request(app.callback())
