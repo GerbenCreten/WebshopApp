@@ -56,13 +56,13 @@ describe('Login Form', () => {
   it('should show validation error for empty email', () => {
     cy.get('input#password').clear().type('12345678');
     cy.get('button[type="submit"]').click();
-    cy.get('input#email:invalid').should('exist');
+    cy.contains('Email is required').should('be.visible');
   });
 
   it('should show validation error for empty password', () => {
     cy.get('input#email').clear().type('alice@gmail.com');
     cy.get('button[type="submit"]').click();
-    cy.get('input#password:invalid').should('exist');
+    cy.contains('Password is required').should('be.visible');
   });
 
   it('should reset the form when Cancel is clicked', () => {

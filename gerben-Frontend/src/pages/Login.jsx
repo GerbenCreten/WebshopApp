@@ -21,6 +21,10 @@ import { useAuth } from '../contexts/auth';
 const validationRules = {
   email: {
     required: 'Email is required',
+    pattern: {
+      value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+      message: 'Invalid email format',
+    },
   },
   password: {
     required: 'Password is required',
