@@ -90,6 +90,7 @@ export default function Login() {
               <FormControl isInvalid={!!errors.email}>
                 <FormLabel>Email</FormLabel>
                 <Input
+                  id="email"
                   {...register('email', validationRules.email)}
                   type="email"
                   placeholder="your@email.com"
@@ -102,6 +103,7 @@ export default function Login() {
               <FormControl isInvalid={!!errors.password}>
                 <FormLabel>Password</FormLabel>
                 <Input
+                  id="password"
                   {...register('password', validationRules.password)}
                   type="password"
                   placeholder="Enter your password"
