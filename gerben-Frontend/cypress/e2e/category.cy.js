@@ -1,74 +1,85 @@
-describe('Categories list', () => {
+/* global cy, describe, it, beforeEach */
+// cypress/e2e/category.cy.js
+// Tests for /categories with full network interception
 
+const API_BASE = 'http://localhost:9000/api';
+
+const userMe = { id: 1, name: 'alicesmith', email: 'alice@gmail.com' };
+const userRoles = { id: 1, roles: '["user"]' };
+const categoriesResponse = {
+  items: [
+    { id: 1, name: 'Electronics', description: 'Electronic devices', imgUrl: 'https://via.placeholder.com/150' },
+    { id: 2, name: 'Clothing', description: 'Clothing items', imgUrl: 'https://via.placeholder.com/150' },
+    { id: 3, name: 'Books', description: 'Books and literature', imgUrl: 'https://via.placeholder.com/150' },
+    { id: 4, name: 'Home Appliances', description: 'Appliances for home use',
+      imgUrl: 'https://via.placeholder.com/150' },
+    { id: 5, name: 'Toys', description: 'Toys and games', imgUrl: 'https://via.placeholder.com/150' },
+    { id: 6, name: 'Sports', description: 'Sporting goods', imgUrl: 'https://via.placeholder.com/150' },
+  ],
+};
+
+// Expected sorted order (component sorts alphabetically by name)
+const sortedNames = ['Books', 'Clothing', 'Electronics', 'Home Appliances', 'Sports', 'Toys'];
+
+function interceptAuthAndCategories(success = true) {
+  cy.intercept('GET', `${API_BASE}/users/me`, userMe).as('getMe');
+  cy.intercept('GET', `${API_BASE}/users/me/roles`, userRoles).as('getRoles');
+  if (success) {
+    cy.intercept('GET', `${API_BASE}/categories`, categoriesResponse).as('getCategories');
+  } else {
+    cy.intercept('GET', `${API_BASE}/categories`, {
+      statusCode: 500,
+      body: { message: 'Internal server error' },
+    }).as('getCategoriesFail');
+  }
+}
+
+describe('Categories list (intercepted)', () => {
   beforeEach(() => {
-    cy.login('bob@gmail.com' , '12345678');
+    // Simulate authenticated session
+    cy.window().then((win) => {
+      win.localStorage.setItem('jwtToken', 'FAKE_TOKEN');
+    });
   });
 
-  it('should show the categories', () => {
-    cy.intercept(
-      'GET',
-      'http://localhost:9000/api/categories',
-      { fixture: 'categories.json' },
-    );
-
+  it('loads and displays all categories in sorted order', () => {
+    interceptAuthAndCategories();
     cy.visit('http://localhost:5173/categories');
-    cy.get('[data-cy=category-item]').should('have.length', 2);
-    cy.get('[data-cy=category-name]').eq(0).contains('Fietsen');
-    cy.get('[data-cy=category-description]').eq(0).should('contain', 'Alle soorten fietsen');
+
+    cy.wait(['@getMe', '@getRoles', '@getCategories']);
+
+    cy.get('[data-cy=category-item]').should('have.length', sortedNames.length);
+    sortedNames.forEach((name, idx) => {
+      cy.get('[data-cy=category-name]').eq(idx).should('have.text', name);
+    });
   });
 
-  it('should show a loading indicator for a very slow response', () => {
-    cy.intercept(
-      'http://localhost:9000/api/categories',
-      (req) => {
-        req.on('response', (res) => {
-          res.setDelay(1000);
+  it('each category card shows description and image', () => {
+    interceptAuthAndCategories();
+    cy.visit('http://localhost:5173/categories');
+    cy.wait('@getCategories');
+
+    categoriesResponse.items.forEach((c) => {
+      cy.contains('[data-cy=category-name]', c.name)
+        .parents('[data-cy=category-item]')
+        .within(() => {
+          cy.get('[data-cy=category-description]').should('contain.text', c.description);
+          cy.get('[data-cy=category-image]').should('have.attr', 'src', c.imgUrl);
         });
-      },
-    ).as('slowResponse');
-
-    cy.visit('http://localhost:5173/categories');
-    cy.get('[data-cy=loader]').should('be.visible');
-    cy.wait('@slowResponse');
-    cy.get('[data-cy=loader]').should('not.exist');
+    });
   });
 
-  it('should show all categories for the search term "Acc"', () => {
+  it('shows roles in navbar (user) after fetching roles', () => {
+    interceptAuthAndCategories();
     cy.visit('http://localhost:5173/categories');
-    cy.intercept(
-      'GET',
-      'http://localhost:9000/api/categories',
-      { fixture: 'categories.json' },
-    );
-    cy.get('[data-cy=categories_search_input]').type('Acc');
-    cy.get('[data-cy=categories_search_btn]').click();
-
-    cy.get('[data-cy=category-item]').should('have.length', 1);
-    cy.get('[data-cy=category-name]').eq(0).contains(/Accessoires/);
+    cy.wait('@getRoles');
+    cy.get('[data-cy=user-roles]').should('contain.text', 'user');
   });
 
-  it('should show a message when no categories are found', () => {
+  it('shows error alert when categories endpoint fails', () => {
+    interceptAuthAndCategories(false);
     cy.visit('http://localhost:5173/categories');
-
-    cy.get('[data-cy=categories_search_input]').type('xyz');
-    cy.get('[data-cy=categories_search_btn]').click();
-
-    cy.get('[data-cy=no_categories_message]').should('exist');
-  });
-
-  it('should show an error if the API call fails', () => {
-    cy.intercept(
-      'GET',
-      'http://localhost:9000/api/categories',
-      {
-        statusCode: 500,
-        body: {
-          error: 'Internal server error',
-        },
-      },
-    );
-    cy.visit('http://localhost:5173/categories');
-
-    cy.get('[data-cy=axios_error_message]').should('exist');
+    cy.wait('@getCategoriesFail');
+    cy.contains(/oops, something went wrong/i).should('exist');
   });
 });

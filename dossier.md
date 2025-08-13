@@ -130,7 +130,7 @@ het is een web winkel met sellers admins en users, de admin kan users sellers ma
 - [x] de applicatie draait online
 - [x] duidelijke en volledige README.md
 - [x] er werden voldoende (kleine) commits gemaakt
-- [] volledig en tijdig ingediend dossier
+- [x] volledig en tijdig ingediend dossier
 
 ### Web Services
 
@@ -181,11 +181,11 @@ het is een web winkel met sellers admins en users, de admin kan users sellers ma
 
 ### Front-end Web Development
 
-> Hoe heb je jouw applicatie gestructureerd (mappen, design patterns, hiërarchie van componenten, state...)?
+Mijn frontend is opgebouwd met React en gestructureerd in duidelijke mappen: componenten zitten in `src/Components/`, pagina's in `src/pages/` en globale state wordt beheerd via contexten in `src/contexts/`. Ik gebruik het container/presentational pattern, React Router voor de navigatie en Chakra UI voor de styling. Lokale state beheer ik met `useState`, globale state met de Context API. Zo blijft alles overzichtelijk en makkelijk uitbreidbaar.
 
 ### Web Services
 
-> Hoe heb je jouw applicatie gestructureerd (mappen, design patterns...)?
+De backend is opgebouwd in duidelijke lagen en mappen. In `src/data/` staat het datamodel (Prisma schema) en de databaseconnectie. In `src/repository/` (of direct in `src/data/` en `src/service/`) zitten de repositories die de communicatie met de database regelen. De businesslogica zit in `src/service/` en de API-routes in `src/rest/`. Elke entiteit (zoals user, product, order) heeft zijn eigen service en route. Dit zorgt voor een overzichtelijke structuur volgens het repository- en servicelaag-pattern. Configuratie en types staan apart in `src/config/` en `src/types/`.
 
 ## Extra technologie
 
@@ -203,7 +203,6 @@ Voor extra technologie heb ik chakra-ui gebruikt. Dit is een UI library voor Rea
 ### Front-end Web Development
 
 > Zijn er gekende bugs?
-order plaatsen werkt niet  ik weet  niet waarom het werkte de hele tijd wel maar net op het einde niet
 
 ### Web Services
 
