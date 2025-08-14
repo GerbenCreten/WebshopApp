@@ -14,6 +14,8 @@ const NODE_ENV = config.get<string>('env');
 const CORS_ORIGINS = config.get<string[]>('cors.origins');
 const CORS_MAX_AGE = config.get<number>('cors.maxAge');
 const isDevelopment = NODE_ENV === 'development';
+const swaggerEnabled = isDevelopment || (config.has('swagger.enabled') && config.get<boolean>('swagger.enabled'));
+const enableCSP = !(isDevelopment || swaggerEnabled);
 
 export default function installMiddlewares(app: KoaApplication) {
   app.use(
@@ -50,7 +52,7 @@ export default function installMiddlewares(app: KoaApplication) {
   app.use(bodyParser());
   app.use(
     koaHelmet({
-      contentSecurityPolicy: !isDevelopment,
+      contentSecurityPolicy: enableCSP,
     }),
   );
 
@@ -98,7 +100,7 @@ export default function installMiddlewares(app: KoaApplication) {
       ctx.body = errorBody;
     }
   });
-  if (isDevelopment) {
+  if (swaggerEnabled) {
     const spec = swaggerJSDoc(swaggerOptions) as Record<string, unknown>;
   
     app.use(

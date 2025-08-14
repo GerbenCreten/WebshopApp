@@ -9,4 +9,7 @@ export default {
   google: {
     clientId: 'GOOGLE_CLIENT_ID',
   },
+  swagger: {
+    enabled: 'SWAGGER_ENABLED',
+  },
 };

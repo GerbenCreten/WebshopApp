@@ -26,4 +26,7 @@ export default {
   google: {
     clientId: '', // optionally set via env GOOGLE_CLIENT_ID
   },
+  swagger: {
+    enabled: false,
+  },
 };
