@@ -37,14 +37,27 @@ en zet het volgende erin:
 
  ```
  VITE_API_URL='http://localhost:9000/api'
- ```
+ GOOGLE_CLIENT_ID=
+  ```
 
  vervang localhost:9000 met de link van je website als je hem online host.
+ En de GOOGLE_CLIENT_ID haal je op
+ GOOGLE CLOUD CONSOLE ==> APIs & Services ==> OAuth 2.0 Client IDS ==> Client ID
 
 ## Testen
 
 > Schrijf hier hoe we de testen uitvoeren (.env bestanden aanmaken, commando's om uit te voeren...)
 >
+Zorg dat de backend aanstaat en werkt:
+Zet ook de frontend aan via 
+``
+yarn dev
+```
+
+open dan een nieuwe console en typ daar
+```
+yarn test
+```
 ## Back-end
 
 zorg dat backend aanstaat
