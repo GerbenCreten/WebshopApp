@@ -73,8 +73,56 @@ login.validationScheme = {
 
 const googleClient = new OAuth2Client(config.get<string>('google.clientId'));
 
+/**
+ * @swagger
+ * /api/sessions/google:
+ *   post:
+ *     summary: Login with Google ID token
+ *     tags:
+ *      - Sessions
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               idToken:
+ *                 type: string
+ *               profile:
+ *                 type: object
+ *                 properties:
+ *                   name: { type: string }
+ *                   huisnummer: { type: integer }
+ *                   straat: { type: string }
+ *                   postcode: { type: string }
+ *                   stad: { type: string }
+ *                   land: { type: string }
+ *     responses:
+ *       200:
+ *         description: A JWT token
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 token:
+ *                   type: string
+ *       409:
+ *         description: Additional profile info needed to complete registration
+ */
 const googleLogin = async (ctx: KoaContext): Promise<void> => {
-  const schema = Joi.object({ idToken: Joi.string().required() });
+  const schema = Joi.object({
+    idToken: Joi.string().required(),
+    profile: Joi.object({
+      name: Joi.string().optional(),
+      huisnummer: Joi.number().integer().min(0).optional(),
+      straat: Joi.string().optional(),
+      postcode: Joi.string().optional(),
+      stad: Joi.string().optional(),
+      land: Joi.string().optional(),
+    }).optional(),
+  });
   const { error, value } = schema.validate(ctx.request.body);
   if (error) {
     throw ServiceError.badRequest(error.message);
@@ -88,7 +136,7 @@ const googleLogin = async (ctx: KoaContext): Promise<void> => {
     throw ServiceError.unauthorized('Invalid Google token');
   }
 
-  const token = await loginWithGoogle(payload.email, payload.name);
+  const token = await loginWithGoogle(payload.email, payload.name, value.profile);
   ctx.status = 200;
   ctx.body = { token };
 };

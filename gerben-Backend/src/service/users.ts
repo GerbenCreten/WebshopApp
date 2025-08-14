@@ -86,34 +86,64 @@ export const login = async (
 export const loginWithGoogle = async (
   email: string,
   name?: string | null,
+  profile?: {
+    name?: string | null;
+    huisnummer: number;
+    straat: string;
+    postcode: string;
+    stad: string;
+    land: string;
+  },
 ): Promise<string> => {
   // Try to find the user by email
   let user = await prisma.user.findUnique({ where: { email } });
 
-  if (!user) {
-    // Create a dummy strong password since schema requires password_hash
-    const dummyPassword = crypto.randomBytes(32).toString('hex');
-    const passwordHash = await hashPassword(dummyPassword);
+  if (user) {
+    return await generateJWT(user);
+  }
 
-    // Provide minimal placeholder profile fields required by schema
-    try {
-      user = await prisma.user.create({
-        data: {
-          email,
-          name: name ?? 'Google User',
-          password_hash: passwordHash,
-          roles: JSON.stringify(['user']),
-          huisnummer: 0,
-          straat: 'unknown',
-          postcode: '',
-          stad: '',
-          land: '',
-        },
-      });
-      getLogger().info('Created new user via Google Sign-In', { email });
-    } catch (error) {
-      throw handleDBError(error);
-    }
+  // No existing user, require full profile
+  if (
+    !profile ||
+    !profile.straat ||
+    !profile.postcode ||
+    !profile.stad ||
+    !profile.land ||
+    typeof profile.huisnummer !== 'number'
+  ) {
+    const err = ServiceError.conflict(
+      'Additional profile information required to complete registration',
+    );
+    // @ts-expect-error attach details for error middleware
+    err.details = {
+      requiredFields: ['name', 'straat', 'huisnummer', 'postcode', 'stad', 'land'],
+    };
+    throw err;
+  }
+
+  const displayName = (profile.name ?? name ?? 'User').trim();
+
+  // Create a dummy strong password since schema requires password_hash
+  const dummyPassword = crypto.randomBytes(32).toString('hex');
+  const passwordHash = await hashPassword(dummyPassword);
+
+  try {
+    user = await prisma.user.create({
+      data: {
+        email,
+        name: displayName,
+        password_hash: passwordHash,
+        roles: JSON.stringify(['user']),
+        huisnummer: profile.huisnummer,
+        straat: profile.straat,
+        postcode: profile.postcode,
+        stad: profile.stad,
+        land: profile.land,
+      },
+    });
+    getLogger().info('Created new user via Google Sign-In (completed profile)', { email });
+  } catch (error) {
+    throw handleDBError(error);
   }
 
   return await generateJWT(user);

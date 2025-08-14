@@ -48,16 +48,26 @@ export const AuthProvider = ({ children }) => {
     [],
   );
 
-  const loginWithGoogle = useCallback(async (idToken) => {
-    try {
-      const { token } = await api.post('sessions/google', { arg: { idToken } });
-      setSession(token);
-      return true;
-    } catch (e) {
-      console.error(e);
-      return false;
-    }
-  }, [setSession]);
+  const loginWithGoogle = useCallback(
+    async (idToken, profile) => {
+      try {
+        const { token } = await api.post('sessions/google', { arg: { idToken, profile } });
+        setSession(token);
+        return { ok: true };
+      } catch (e) {
+        // Axios error shape: e.response?.status
+        const status = e?.response?.status;
+        if (status === 409) {
+          const requiredFields = e?.response?.data?.details?.requiredFields ?? [];
+          return { ok: false, needsProfile: true, requiredFields };
+        }
+        console.error(e);
+        const message = e?.response?.data?.message || e?.message || 'Google login failed';
+        return { ok: false, error: message };
+      }
+    },
+    [setSession],
+  );
 
   const isAdmin = useMemo(() => {
     return roles.includes('admin');
