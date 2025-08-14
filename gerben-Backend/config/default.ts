@@ -23,5 +23,7 @@ export default {
       memoryCost: 2 ** 17,
     },
   },
+  google: {
+    clientId: '', // optionally set via env GOOGLE_CLIENT_ID
+  },
 };
-  

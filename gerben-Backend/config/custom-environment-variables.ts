@@ -6,4 +6,7 @@ export default {
       secret: 'AUTH_JWT_SECRET',
     },
   },
+  google: {
+    clientId: 'GOOGLE_CLIENT_ID',
+  },
 };

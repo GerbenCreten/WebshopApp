@@ -11,6 +11,10 @@ import type {
 } from '../types/koa';
 import { authDelay } from '../core/auth';
 import type { LoginResponse, LoginRequest } from '../types/users';
+3import { OAuth2Client } from 'google-auth-library';
+import config from 'config';
+import { loginWithGoogle } from '../service/users';
+import ServiceError from '../core/serviceError';
 /**
  * @swagger
  * tags:
@@ -67,12 +71,35 @@ login.validationScheme = {
   },
 };
 
+const googleClient = new OAuth2Client(config.get<string>('google.clientId'));
+
+const googleLogin = async (ctx: KoaContext): Promise<void> => {
+  const schema = Joi.object({ idToken: Joi.string().required() });
+  const { error, value } = schema.validate(ctx.request.body);
+  if (error) {
+    throw ServiceError.badRequest(error.message);
+  }
+  const ticket = await googleClient.verifyIdToken({
+    idToken: value.idToken,
+    audience: config.get<string>('google.clientId'),
+  });
+  const payload = ticket.getPayload();
+  if (!payload?.email || payload.email_verified === false) {
+    throw ServiceError.unauthorized('Invalid Google token');
+  }
+
+  const token = await loginWithGoogle(payload.email, payload.name);
+  ctx.status = 200;
+  ctx.body = { token };
+};
+
 export default function installSessionRouter(parent: KoaRouter) {
   const router = new Router<GerbenBackendAppState, GerbenBackendAppContext>({
     prefix: '/sessions',
   });
 
   router.post('/',authDelay, validate(login.validationScheme), login);
+  router.post('/google', googleLogin);
 
   parent.use(router.routes()).use(router.allowedMethods());
 }

@@ -24,13 +24,15 @@ export const AuthProvider = ({ children }) => {
     trigger: doLogin,
   } = useSWRMutation('sessions', api.post);
 
-  const {
+  const { 
     data: userRoles = [],
     isLoading: rolesLoading,
     error: rolesError,
   } = useSWR(token ? 'users/me/roles' : null, api.getById);
 
-  const roles = userRoles.roles ? JSON.parse(userRoles.roles) : [];
+  const roles = useMemo(() => {
+    return userRoles?.roles ? JSON.parse(userRoles.roles) : [];
+  }, [userRoles]);
 
   const {
     isMutating: registerLoading,
@@ -45,6 +47,17 @@ export const AuthProvider = ({ children }) => {
     },
     [],
   );
+
+  const loginWithGoogle = useCallback(async (idToken) => {
+    try {
+      const { token } = await api.post('sessions/google', { arg: { idToken } });
+      setSession(token);
+      return true;
+    } catch (e) {
+      console.error(e);
+      return false;
+    }
+  }, [setSession]);
 
   const isAdmin = useMemo(() => {
     return roles.includes('admin');
@@ -106,9 +119,10 @@ export const AuthProvider = ({ children }) => {
       register,
       isAdmin,
       isSeller,
+      loginWithGoogle,
     }),
     [token, user, loginError, loginLoading, userError, userLoading, registerError,
-      registerLoading, rolesError, rolesLoading, login, logout, register, isAdmin, isSeller],
+      registerLoading, rolesError, rolesLoading, login, logout, register, isAdmin, isSeller, loginWithGoogle],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

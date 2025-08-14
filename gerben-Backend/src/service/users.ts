@@ -9,6 +9,7 @@ import { generateJWT, verifyJWT } from '../core/jwt';
 import type { SessionInfo } from '../types/auth';
 import { getLogger } from '../core/logging';
 import Role from '../core/roles';
+import crypto from 'crypto';
 
 // jwt verificatie
 export const checkAndParseSession = async (
@@ -81,6 +82,43 @@ export const login = async (
 
   return await generateJWT(user); 
 };
+
+export const loginWithGoogle = async (
+  email: string,
+  name?: string | null,
+): Promise<string> => {
+  // Try to find the user by email
+  let user = await prisma.user.findUnique({ where: { email } });
+
+  if (!user) {
+    // Create a dummy strong password since schema requires password_hash
+    const dummyPassword = crypto.randomBytes(32).toString('hex');
+    const passwordHash = await hashPassword(dummyPassword);
+
+    // Provide minimal placeholder profile fields required by schema
+    try {
+      user = await prisma.user.create({
+        data: {
+          email,
+          name: name ?? 'Google User',
+          password_hash: passwordHash,
+          roles: JSON.stringify(['user']),
+          huisnummer: 0,
+          straat: 'unknown',
+          postcode: '',
+          stad: '',
+          land: '',
+        },
+      });
+      getLogger().info('Created new user via Google Sign-In', { email });
+    } catch (error) {
+      throw handleDBError(error);
+    }
+  }
+
+  return await generateJWT(user);
+};
+
 const makeExposedUser = ({ id, name, email }: User): PublicUser => ({
   id,
   name,

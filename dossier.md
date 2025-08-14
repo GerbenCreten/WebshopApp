@@ -58,6 +58,7 @@ het is een web winkel met sellers admins en users, de admin kan users sellers ma
 ### Sessies
 
 - `POST /api/sessions`: inloggen
+- `POST /api/sessions/google`: inloggen met Google (ID token)
 
 ### Producten
 
@@ -196,8 +197,10 @@ Voor extra technologie heb ik chakra-ui gebruikt. Dit is een UI library voor Rea
 
 ### Web Services
 
-> Wat is de extra technologie? Hoe werkt het? Voeg een link naar het npm package toe!
->
+Ik heb Google Sign-In toegevoegd op de backend en frontend.
+- Backend: verificatie van Google ID tokens met [google-auth-library](https://www.npmjs.com/package/google-auth-library). Endpoint: `POST /api/sessions/google` met `{ idToken }`. Server valideert het token (audience = client id), maakt een gebruiker aan indien die nog niet bestaat en geeft een eigen JWT terug.
+- Frontend: Google Identity Services SDK (script `https://accounts.google.com/gsi/client`) toont een Google-knop/One Tap. Bij succesvolle login wordt het ID token naar de backend gestuurd en de JWT in localStorage opgeslagen via de Auth context.
+
 ## Gekende bugs
 
 ### Front-end Web Development

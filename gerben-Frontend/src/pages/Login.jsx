@@ -1,4 +1,4 @@
-import { useCallback, useContext } from 'react';
+import { useCallback, useContext, useEffect } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { FormProvider, useForm } from 'react-hook-form';
 import {
@@ -33,7 +33,7 @@ const validationRules = {
 
 export default function Login() {
   const { search } = useLocation();
-  const { error, loading, login } = useAuth();
+  const { error, loading, login, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
   const { theme } = useContext(ThemeContext);
 
@@ -62,6 +62,33 @@ export default function Login() {
     },
     [login, navigate, search],
   );
+
+  const initGoogle = useCallback(() => {
+    const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+    if (!clientId || !window.google?.accounts?.id) return;
+
+    window.google.accounts.id.initialize({
+      client_id: clientId,
+      callback: async ({ credential }) => {
+        const ok = await loginWithGoogle(credential);
+        if (ok) {
+          const params = new URLSearchParams(search);
+          navigate({ pathname: params.get('redirect') || '/', replace: true });
+        }
+      },
+    });
+
+    const btn = document.getElementById('googleSignInDiv');
+    if (btn) {
+      window.google.accounts.id.renderButton(btn, { theme: 'outline', size: 'large' });
+    }
+    window.google.accounts.id.prompt();
+  }, [loginWithGoogle, navigate, search]);
+
+  // Initialize on mount
+  useEffect(() => {
+    initGoogle();
+  }, [initGoogle]);
 
   return (
     <FormProvider {...methods}>
@@ -147,6 +174,7 @@ export default function Login() {
                 >
                   Register
                 </Button>
+                <div id="googleSignInDiv" style={{ width: '100%', display: 'flex', justifyContent: 'center' }} />
               </VStack>
             </VStack>
           </CardBody>
