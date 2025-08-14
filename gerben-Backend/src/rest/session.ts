@@ -11,7 +11,7 @@ import type {
 } from '../types/koa';
 import { authDelay } from '../core/auth';
 import type { LoginResponse, LoginRequest } from '../types/users';
-3import { OAuth2Client } from 'google-auth-library';
+import { OAuth2Client } from 'google-auth-library';
 import config from 'config';
 import { loginWithGoogle } from '../service/users';
 import ServiceError from '../core/serviceError';
