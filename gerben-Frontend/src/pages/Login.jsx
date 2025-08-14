@@ -37,6 +37,9 @@ export default function Login() {
   const navigate = useNavigate();
   const { theme } = useContext(ThemeContext);
 
+  // Prefer backend error message if present (Axios error shape)
+  const displayError = error?.response?.data?.message || error?.message;
+
   const methods = useForm({
     defaultValues: {
       email: '',
@@ -161,7 +164,7 @@ export default function Login() {
                   textAlign="center"
                   data-cy="login-error-message"
                 >
-                  {error.message}
+                  {displayError}
                 </Text>
               )}
 
