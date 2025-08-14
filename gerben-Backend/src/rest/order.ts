@@ -10,12 +10,36 @@ import { checkUserId } from './user';
 import type { IdParams } from '../types/common';
 import ServiceError from '../core/serviceError';
 
+/**
+ * @swagger
+ * tags:
+ *   name: Orders
+ *   description: Order management
+ */
+
 const getAllOrders = async (ctx: KoaContext<OrderWithDetails[]>) => {
   const orders = await orderService.getAll();
   ctx.body = orders;
   ctx.status = 200;
 };
 getAllOrders.validationScheme = null;
+
+/**
+ * @swagger
+ * /api/orders:
+ *   get:
+ *     summary: Get all orders
+ *     tags: [Orders]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: A list of orders
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       403:
+ *         $ref: '#/components/responses/403Forbidden'
+ */
 
 const getOrderByUserId = async (ctx: KoaContext<OrderWithDetails[], GetOrderByUserRequest>) => {
   const orders = await orderService.getOrdersByUserId(
@@ -32,6 +56,25 @@ getOrderByUserId.validationScheme = {
   },
 };
 
+/**
+ * @swagger
+ * /api/orders/{id}:
+ *   get:
+ *     summary: Get orders for a user
+ *     tags: [Orders]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - $ref: '#/components/parameters/idParam'
+ *     responses:
+ *       200:
+ *         description: A list of orders for the user
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       403:
+ *         $ref: '#/components/responses/403Forbidden'
+ */
+
 const getOrdersBySellerId = async (ctx: KoaContext<OrderWithDetails[], GetOrderByUserRequest>) => {
   const orders = await orderService.getOrdersBySellerId(
     ctx.params.id === 'me' ? ctx.state.session.userId:ctx.params.id);
@@ -46,6 +89,25 @@ getOrdersBySellerId.validationScheme = {
     ),
   },
 };
+
+/**
+ * @swagger
+ * /api/orders/seller/{id}:
+ *   get:
+ *     summary: Get orders for a seller
+ *     tags: [Orders]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - $ref: '#/components/parameters/idParam'
+ *     responses:
+ *       200:
+ *         description: A list of orders for the seller
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       403:
+ *         $ref: '#/components/responses/403Forbidden'
+ */
 
 const placeOrder = async (ctx: KoaContext) => { 
   try {
@@ -80,6 +142,40 @@ placeOrder.validationScheme = {
       .required(),
   },
 };
+
+/**
+ * @swagger
+ * /api/orders:
+ *   post:
+ *     summary: Place an order
+ *     tags: [Orders]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [products]
+ *             properties:
+ *               products:
+ *                 type: array
+ *                 items:
+ *                   type: object
+ *                   required: [id, amount]
+ *                   properties:
+ *                     id: { type: integer, format: int32 }
+ *                     amount: { type: integer, format: int32 }
+ *     responses:
+ *       201:
+ *         description: Order placed
+ *       400:
+ *         $ref: '#/components/responses/400BadRequest'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ */
+
 const deleteOrder = async (ctx: KoaContext<void, IdParams>) => {
   await orderService.deleteById(Number(ctx.params.id));
   ctx.status = 204;
@@ -89,6 +185,26 @@ deleteOrder.validationScheme = {
     id: Joi.number().integer().positive().required(),
   },
 };
+
+/**
+ * @swagger
+ * /api/orders/{id}:
+ *   delete:
+ *     summary: Delete an order
+ *     tags: [Orders]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - $ref: '#/components/parameters/idParam'
+ *     responses:
+ *       204:
+ *         description: Order deleted
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       403:
+ *         $ref: '#/components/responses/403Forbidden'
+ */
+
 const updateOrderStatus = async (ctx: KoaContext<OrderWithDetails, IdParams, updateOrderRequest>) => {
   const { status, trackAndTraceCode } = ctx.request.body;
   await orderService.updateOrderStatus(Number(ctx.params.id), status, trackAndTraceCode);
@@ -104,11 +220,36 @@ updateOrderStatus.validationScheme = {
   },
 };
 
-// const updateOrderProductStatus = async (ctx: KoaContext<OrderWithDetails, IdParams, updateOrderRequest>) => {
-//   const { status, trackAndTraceCode } = ctx.request.body;
-//   await orderService.updateOrderProductStatus(Number(ctx.params.id), status, trackAndTraceCode);
-//   ctx.status = 204;
-// }
+/**
+ * @swagger
+ * /api/orders/{id}:
+ *   put:
+ *     summary: Update order status
+ *     tags: [Orders]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - $ref: '#/components/parameters/idParam'
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               status: { type: string, enum: [Processing, Shipped, Delivered, Cancelled] }
+ *               trackAndTraceCode: { type: string }
+ *     responses:
+ *       204:
+ *         description: Order updated
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       403:
+ *         $ref: '#/components/responses/403Forbidden'
+ *       404:
+ *         $ref: '#/components/responses/404NotFound'
+ */
+
 export default (parent: KoaRouter) => {
   const requireAdmin = makeRequireRole(Role.ADMIN);
   const router = new Router<GerbenBackendAppState, GerbenBackendAppContext>({

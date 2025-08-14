@@ -69,6 +69,79 @@ import { makeRequireRole, requireAuthentication } from '../core/auth';
  *         $ref: '#/components/responses/404NotFound'
  */
 
+/**
+ * @swagger
+ * /api/categories/{id}/products:
+ *   get:
+ *     summary: Get products by category ID
+ *     tags: [Categories]
+ *     parameters:
+ *       - $ref: '#/components/parameters/idParam'
+ *     responses:
+ *       200:
+ *         description: A list of products in the category
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 items:
+ *                   type: array
+ *                   items:
+ *                     $ref: '#/components/schemas/Product'
+ *       404:
+ *         $ref: '#/components/responses/404NotFound'
+ */
+
+/**
+ * @swagger
+ * /api/categories:
+ *   post:
+ *     summary: Create a new category
+ *     tags: [Categories]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [name, description]
+ *             properties:
+ *               name: { type: string }
+ *               description: { type: string }
+ *               imgUrl: { type: string }
+ *     responses:
+ *       201:
+ *         description: The created category
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Category'
+ *       400:
+ *         $ref: '#/components/responses/400BadRequest'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       403:
+ *         $ref: '#/components/responses/403Forbidden'
+ */
+
+/**
+ * @swagger
+ * /api/categories/{id}:
+ *   delete:
+ *     summary: Delete a category by ID
+ *     tags: [Categories]
+ *     parameters:
+ *       - $ref: '#/components/parameters/idParam'
+ *     responses:
+ *       204:
+ *         description: Category deleted
+ *       404:
+ *         $ref: '#/components/responses/404NotFound'
+ */
+
 const getAllCategories = async (ctx: KoaContext<GetAllCategoriesResponse>) => {
   ctx.body = {
     items: await categoryService.getAll(),

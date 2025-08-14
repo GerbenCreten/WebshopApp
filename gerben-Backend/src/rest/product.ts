@@ -78,6 +78,44 @@ const requireSellerOrAdmin = async (ctx: KoaContext, next: Next) => {
  *         $ref: '#/components/responses/403Forbidden'
  */
 
+/**
+ * @swagger
+ * /api/products:
+ *   post:
+ *     summary: Create a new product
+ *     tags: [Products]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [name, description, price, category_id, user_id, unitsInStock]
+ *             properties:
+ *               name: { type: string }
+ *               description: { type: string }
+ *               price: { type: number }
+ *               imgUrl: { type: string }
+ *               category_id: { type: integer, format: int32 }
+ *               user_id: { type: integer, format: int32 }
+ *               unitsInStock: { type: integer, format: int32 }
+ *     responses:
+ *       201:
+ *         description: The created product
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Product'
+ *       400:
+ *         $ref: '#/components/responses/400BadRequest'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       403:
+ *         $ref: '#/components/responses/403Forbidden'
+ */
+
 const getAllProducts = async (ctx: KoaContext<GetAllProductsResponse>) => {
   const products = await productService.getAll();
   ctx.body = {
@@ -150,6 +188,45 @@ createProduct.validationScheme = {
   },
 };
 
+/**
+ * @swagger
+ * /api/products/{id}:
+ *   put:
+ *     summary: Update a product by ID
+ *     tags: [Products]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - $ref: '#/components/parameters/idParam'
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               name: { type: string }
+ *               description: { type: string }
+ *               price: { type: number }
+ *               imgUrl: { type: string }
+ *               category_id: { type: integer, format: int32 }
+ *               user_id: { type: integer, format: int32 }
+ *               unitsInStock: { type: integer, format: int32 }
+ *     responses:
+ *       200:
+ *         description: The updated product
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Product'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       403:
+ *         $ref: '#/components/responses/403Forbidden'
+ *       404:
+ *         $ref: '#/components/responses/404NotFound'
+ */
+
 const updateProduct = async (ctx: KoaContext<UpdateProductResponse, IdParams, UpdateProductRequest>) => {
   ctx.body = await productService.updateById(Number(ctx.params.id), {
     ...ctx.request.body,
@@ -178,6 +255,27 @@ updateProduct.validationScheme = {
   },
 };
 
+/**
+ * @swagger
+ * /api/products/{id}:
+ *   delete:
+ *     summary: Delete a product by ID
+ *     tags: [Products]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - $ref: '#/components/parameters/idParam'
+ *     responses:
+ *       204:
+ *         description: Product deleted
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       403:
+ *         $ref: '#/components/responses/403Forbidden'
+ *       404:
+ *         $ref: '#/components/responses/404NotFound'
+ */
+
 const deleteProduct = async (ctx: KoaContext<void, IdParams>) => {
   await productService.deleteById(Number(ctx.params.id));
   ctx.status = 204;
@@ -188,6 +286,39 @@ deleteProduct.validationScheme = {
     id: Joi.number().integer().positive().required(),
   },
 };
+
+/**
+ * @swagger
+ * /api/products/by-ids:
+ *   post:
+ *     summary: Get products by a list of IDs
+ *     tags: [Products]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [ids]
+ *             properties:
+ *               ids:
+ *                 type: array
+ *                 items: { type: integer, format: int32 }
+ *     responses:
+ *       200:
+ *         description: A list of products
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 items:
+ *                   type: array
+ *                   items:
+ *                     $ref: '#/components/schemas/Product'
+ */
 
 const getProductsByIds = async (ctx: KoaContext<GetAllProductsResponse, void, { ids: number[] }>) => {
   const products = await productService.getByIds(ctx.request.body.ids);

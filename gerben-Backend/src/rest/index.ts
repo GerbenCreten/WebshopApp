@@ -18,6 +18,104 @@ import installSellerApplicationsRouter from './sellerApplications';
  *         id:
  *           type: integer
  *           format: "int32"
+ *     Category:
+ *       type: object
+ *       required: [id, name, description]
+ *       properties:
+ *         id:
+ *           type: integer
+ *           format: int32
+ *         name:
+ *           type: string
+ *         description:
+ *           type: string
+ *         imgUrl:
+ *           type: string
+ *           nullable: true
+ *     Product:
+ *       type: object
+ *       required: [id, name, description, price, imgUrl, user, category]
+ *       properties:
+ *         id: { type: integer, format: int32 }
+ *         name: { type: string }
+ *         description: { type: string }
+ *         price: { type: number }
+ *         imgUrl: { type: string }
+ *         unitsInStock: { type: integer, format: int32 }
+ *         user:
+ *           type: object
+ *           properties:
+ *             id: { type: integer, format: int32 }
+ *             name: { type: string }
+ *         category:
+ *           type: object
+ *           properties:
+ *             id: { type: integer, format: int32 }
+ *             name: { type: string }
+ *     User:
+ *       type: object
+ *       required: [id, name, email]
+ *       properties:
+ *         id: { type: integer, format: int32 }
+ *         name: { type: string }
+ *         email: { type: string, format: email }
+ *         roles:
+ *           type: array
+ *           items: { type: string }
+ *         huisnummer: { type: integer, format: int32 }
+ *         straat: { type: string }
+ *         postcode: { type: string }
+ *         stad: { type: string }
+ *         land: { type: string }
+ *     Order:
+ *       type: object
+ *       required: [id, status]
+ *       properties:
+ *         id: { type: integer, format: int32 }
+ *         status: { type: string }
+ *         trackAndTraceCode: { type: string }
+ *         user:
+ *           type: object
+ *           properties:
+ *             id: { type: integer, format: int32 }
+ *             name: { type: string }
+ *             straat: { type: string }
+ *             huisnummer: { type: integer, format: int32 }
+ *             postcode: { type: string }
+ *             stad: { type: string }
+ *             land: { type: string }
+ *     OrderWithDetails:
+ *       allOf:
+ *         - $ref: '#/components/schemas/Order'
+ *         - type: object
+ *           properties:
+ *             products:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   id: { type: integer, format: int32 }
+ *                   name: { type: string }
+ *                   price: { type: number }
+ *                   description: { type: string }
+ *                   user:
+ *                     type: object
+ *                     properties:
+ *                       id: { type: integer, format: int32 }
+ *                       name: { type: string }
+ *     SellerApplication:
+ *       type: object
+ *       required: [id, user, message, createdAt]
+ *       properties:
+ *         id: { type: integer, format: int32 }
+ *         user:
+ *           type: object
+ *           properties:
+ *             id: { type: integer, format: int32 }
+ *             name: { type: string }
+ *             email: { type: string, format: email }
+ *         message: { type: string }
+ *         createdAt: { type: string, format: date-time }
  *   parameters:
  *     idParam:
  *       in: path

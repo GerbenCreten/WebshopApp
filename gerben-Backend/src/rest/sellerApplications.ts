@@ -10,11 +10,44 @@ import type { KoaContext, KoaRouter } from '../types/koa';
 
 const requireAdmin = makeRequireRole(Role.ADMIN);
 
+/**
+ * @swagger
+ * tags:
+ *   name: SellerApplications
+ *   description: Manage seller applications
+ */
+
 const getAllApplications = async (ctx: KoaContext<SellerApplicationListResponse>) => {
   ctx.body = { items: await sellerApplicationsService.getAll() };
   ctx.status = 200;
 };
 getAllApplications.validationScheme = null;
+
+/**
+ * @swagger
+ * /api/seller-applications:
+ *   get:
+ *     summary: Get all seller applications
+ *     tags: [SellerApplications]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: List of seller applications
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 items:
+ *                   type: array
+ *                   items:
+ *                     $ref: '#/components/schemas/SellerApplication'
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       403:
+ *         $ref: '#/components/responses/403Forbidden'
+ */
 
 const createApplication = async (ctx: KoaContext) => {
   const userId = ctx.state.session.userId;
@@ -28,6 +61,30 @@ createApplication.validationScheme = {
   },
 };
 
+/**
+ * @swagger
+ * /api/seller-applications:
+ *   post:
+ *     summary: Create a seller application
+ *     tags: [SellerApplications]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [message]
+ *             properties:
+ *               message: { type: string, minLength: 10, maxLength: 1000 }
+ *     responses:
+ *       201:
+ *         description: Application created
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ */
+
 const approve = async (ctx: KoaContext) => {
   const { appId, userId } = ctx.request.body as { appId: number; userId: number };
   await approveApplication(userId, appId);
@@ -40,6 +97,33 @@ approve.validationScheme = {
   },
 };
 
+/**
+ * @swagger
+ * /api/seller-applications/approve:
+ *   post:
+ *     summary: Approve a seller application
+ *     tags: [SellerApplications]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [appId, userId]
+ *             properties:
+ *               appId: { type: integer, format: int32 }
+ *               userId: { type: integer, format: int32 }
+ *     responses:
+ *       204:
+ *         description: Application approved
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       403:
+ *         $ref: '#/components/responses/403Forbidden'
+ */
+
 const deny = async (ctx: KoaContext) => {
   const { appId } = ctx.request.body as { appId: number };
   await denyApplication(appId);
@@ -50,6 +134,32 @@ deny.validationScheme = {
     appId: Joi.number().integer().positive().required(),
   },
 };
+
+/**
+ * @swagger
+ * /api/seller-applications/deny:
+ *   post:
+ *     summary: Deny a seller application
+ *     tags: [SellerApplications]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [appId]
+ *             properties:
+ *               appId: { type: integer, format: int32 }
+ *     responses:
+ *       204:
+ *         description: Application denied
+ *       401:
+ *         $ref: '#/components/responses/401Unauthorized'
+ *       403:
+ *         $ref: '#/components/responses/403Forbidden'
+ */
 
 export default (router: KoaRouter) => {
   router.get(
