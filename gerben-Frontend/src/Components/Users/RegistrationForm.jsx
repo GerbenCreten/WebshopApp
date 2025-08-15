@@ -15,7 +15,7 @@ import {
 } from '@chakra-ui/react';
 import { useNavigate } from 'react-router';
 import { ThemeContext } from '../../contexts/Theme.context';
-import { AuthContext } from '../../contexts/Auth.context';
+// import { AuthContext } from '../../contexts/Auth.context';
 import { post } from '../../api';
 
 const validationRules = {
@@ -54,24 +54,44 @@ const validationRules = {
 };
 
 export default function RegistrationForm() {
-  const { registerUser } = useContext(AuthContext);
+  // const { registerUser } = useContext(AuthContext);
   const navigate = useNavigate();
   const { theme } = useContext(ThemeContext);
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors, isValid },
     reset,
   } = useForm({
     mode: 'onBlur',
   });
 
+  const [apiError, setApiError] = React.useState(null);
+
   const onSubmit = async (values) => {
     if (!isValid) return;
-    console.log('Registering user:', values);
-    await post('users', { arg: values });
-    navigate('/login');
-    reset();
+    setApiError(null);
+    try {
+      await post('users', { arg: values });
+      navigate('/login');
+      reset();
+    } catch (err) {
+      // Try to extract validation errors from backend
+      const details = err?.response?.data?.details?.body;
+      let foundFieldError = false;
+      if (details && typeof details === 'object') {
+        Object.entries(details).forEach(([field, fieldErrors]) => {
+          if (Array.isArray(fieldErrors) && fieldErrors.length > 0) {
+            setError(field, { type: 'server', message: fieldErrors[0].message });
+            foundFieldError = true;
+          }
+        });
+      }
+      if (!foundFieldError) {
+        setApiError(err?.response?.data?.message || 'Registration failed');
+      }
+    }
   };
   return (
     <Container maxW="container.md" pt={10}>
@@ -94,6 +114,9 @@ export default function RegistrationForm() {
             spacing={4}
             align="stretch"
           >
+            {apiError && (
+              <div style={{ color: 'red', textAlign: 'center' }}>{apiError}</div>
+            )}
             <FormControl isInvalid={!!errors.name}>
               <FormLabel>Name</FormLabel>
               <Input
