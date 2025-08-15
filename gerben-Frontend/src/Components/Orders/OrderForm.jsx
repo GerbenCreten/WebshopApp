@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import { useContext, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import {
   FormControl,
@@ -16,7 +16,7 @@ import {
   Text,
   Box,
 } from '@chakra-ui/react';
-import { redirect, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { ThemeContext } from '../../contexts/Theme.context';
 
 const EMPTY_ORDER = {
@@ -48,18 +48,22 @@ export default function OrderForm({ order = EMPTY_ORDER, updateOrder }) {
     defaultValues: order,
   });
 
+  useEffect(() => {
+    reset(order);
+  }, [order, reset]);
+
   const onSubmit = async (values) => {
     if (!isValid) return;
     const { id, status, trackAndTraceCode } = values;
-    await updateOrder({
-         id, status, trackAndTraceCode 
+    await updateOrder(
+      { id, status, trackAndTraceCode },
+      {
+        throwOnError: false,
+        onSuccess: () => {
+          navigate('/orders/all');
         },
-         {
-              throwOnError: false,
-              onSuccess: () => {
-                navigate('/orders/all')
-              },
-            });
+      },
+    );
 
   };
 

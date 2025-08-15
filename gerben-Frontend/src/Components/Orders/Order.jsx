@@ -20,6 +20,7 @@ function Order(props) {
           <Button
             as={RouterLink}
             to={`/orders/edit/${id}`}
+            state={{ order: props }}
             colorScheme="cyan"
             position="absolute"
             top="10px"
