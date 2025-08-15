@@ -10,12 +10,14 @@ import { checkUserId } from './user';
 import type { IdParams } from '../types/common';
 import ServiceError from '../core/serviceError';
 
+/* c8 ignore start */
 /**
  * @swagger
  * tags:
  *   name: Orders
  *   description: Order management
  */
+/* c8 ignore stop */
 
 const getAllOrders = async (ctx: KoaContext<OrderWithDetails[]>) => {
   const orders = await orderService.getAll();
@@ -24,6 +26,7 @@ const getAllOrders = async (ctx: KoaContext<OrderWithDetails[]>) => {
 };
 getAllOrders.validationScheme = null;
 
+/* c8 ignore start */
 /**
  * @swagger
  * /api/orders:
@@ -40,6 +43,7 @@ getAllOrders.validationScheme = null;
  *       403:
  *         $ref: '#/components/responses/403Forbidden'
  */
+/* c8 ignore stop */
 
 const getOrderByUserId = async (ctx: KoaContext<OrderWithDetails[], GetOrderByUserRequest>) => {
   const orders = await orderService.getOrdersByUserId(
@@ -56,6 +60,7 @@ getOrderByUserId.validationScheme = {
   },
 };
 
+/* c8 ignore start */
 /**
  * @swagger
  * /api/orders/{id}:
@@ -74,6 +79,7 @@ getOrderByUserId.validationScheme = {
  *       403:
  *         $ref: '#/components/responses/403Forbidden'
  */
+/* c8 ignore stop */
 
 const getOrdersBySellerId = async (ctx: KoaContext<OrderWithDetails[], GetOrderByUserRequest>) => {
   const orders = await orderService.getOrdersBySellerId(
@@ -90,6 +96,7 @@ getOrdersBySellerId.validationScheme = {
   },
 };
 
+/* c8 ignore start */
 /**
  * @swagger
  * /api/orders/seller/{id}:
@@ -108,6 +115,7 @@ getOrdersBySellerId.validationScheme = {
  *       403:
  *         $ref: '#/components/responses/403Forbidden'
  */
+/* c8 ignore stop */
 
 const placeOrder = async (ctx: KoaContext) => { 
   try {
@@ -143,6 +151,7 @@ placeOrder.validationScheme = {
   },
 };
 
+/* c8 ignore start */
 /**
  * @swagger
  * /api/orders:
@@ -175,6 +184,7 @@ placeOrder.validationScheme = {
  *       401:
  *         $ref: '#/components/responses/401Unauthorized'
  */
+/* c8 ignore stop */
 
 const deleteOrder = async (ctx: KoaContext<void, IdParams>) => {
   await orderService.deleteById(Number(ctx.params.id));
@@ -186,6 +196,7 @@ deleteOrder.validationScheme = {
   },
 };
 
+/* c8 ignore start */
 /**
  * @swagger
  * /api/orders/{id}:
@@ -204,6 +215,7 @@ deleteOrder.validationScheme = {
  *       403:
  *         $ref: '#/components/responses/403Forbidden'
  */
+/* c8 ignore stop */
 
 const updateOrderStatus = async (ctx: KoaContext<OrderWithDetails, IdParams, updateOrderRequest>) => {
   const { status, trackAndTraceCode } = ctx.request.body;
@@ -220,6 +232,7 @@ updateOrderStatus.validationScheme = {
   },
 };
 
+/* c8 ignore start */
 /**
  * @swagger
  * /api/orders/{id}:
@@ -249,6 +262,7 @@ updateOrderStatus.validationScheme = {
  *       404:
  *         $ref: '#/components/responses/404NotFound'
  */
+/* c8 ignore stop */
 
 export default (parent: KoaRouter) => {
   const requireAdmin = makeRequireRole(Role.ADMIN);

@@ -1,6 +1,7 @@
 import request from 'supertest';
 import { prisma } from '../../src/data';
 import { setupTestServer } from '../helpers/setupTestServer';
+import * as orderService from '../../src/service/order';
 // import { createTestUser } from '../helpers/setupTestServer';
 import Role from '../../src/core/roles';
 import { hashPassword } from '../../src/core/password';
@@ -290,6 +291,52 @@ describe('Product API', () => {
         .delete(`/api/orders/${orderId}`)
         .set('Authorization', `Bearer ${userToken}`);
       expect(res.status).toBe(403);
+    });
+
+    it('should respond 500 with NOT_FOUND code when product does not exist (ServiceError)', async () => {
+      const res = await request(app.callback())
+        .post('/api/orders')
+        .set('Authorization', `Bearer ${userToken}`)
+        .send({ products: [{ id: 999999, amount: 1 }] });
+
+      expect(res.status).toBe(500);
+      expect(res.body).toHaveProperty('code', 'NOT_FOUND');
+      expect(typeof res.body.message).toBe('string');
+    });
+
+    it('should respond 500 with message when an unexpected Error is thrown', async () => {
+      const spy = jest.spyOn(orderService, 'placeOrder').mockImplementation(async () => {
+        throw new Error('boom');
+      });
+      try {
+        const res = await request(app.callback())
+          .post('/api/orders')
+          .set('Authorization', `Bearer ${userToken}`)
+          .send({ products: [{ id: 1, amount: 1 }] });
+
+        expect(res.status).toBe(500);
+        expect(res.body).toEqual({ message: 'boom' });
+      } finally {
+        spy.mockRestore();
+      }
+    });
+
+    it('should respond generic 500 when a non-Error is thrown', async () => {
+      const spy = jest.spyOn(orderService, 'placeOrder').mockImplementation(async () => {
+        // Throw a non-Error value to hit the final catch branch
+        throw 42 as unknown as Error;
+      });
+      try {
+        const res = await request(app.callback())
+          .post('/api/orders')
+          .set('Authorization', `Bearer ${userToken}`)
+          .send({ products: [{ id: 1, amount: 1 }] });
+
+        expect(res.status).toBe(500);
+        expect(res.body).toEqual({ message: 'Internal server error' });
+      } finally {
+        spy.mockRestore();
+      }
     });
   });
 });
