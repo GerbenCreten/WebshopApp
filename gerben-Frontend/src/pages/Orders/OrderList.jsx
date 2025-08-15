@@ -11,25 +11,26 @@ import { useAuth } from '../../contexts/auth';
 const OrderList = () => {
   const { theme } = useContext(ThemeContext);
   const location = useLocation();
-  const { isSeller } = useAuth();
+  const { isSeller, isAdmin } = useAuth();
   const [endpoint, setEndpoint] = useState('orders/me');
-  const [isAdmin, setIsAdmin] = useState(false); // admin view when on /orders/all
   const [sellerView, setSellerView] = useState(false); // toggle between buyer vs seller orders
+  const [adminView, setAdminView] = useState(false); // toggle for admins to view all orders
 
   useEffect(() => {
-    if (location.pathname === '/orders/all') {
-      setIsAdmin(true);
+    if (location.pathname === '/orders/all' && isAdmin) {
+      setAdminView(true);
       setEndpoint('orders');
       return;
     }
 
-    setIsAdmin(false);
-    if (isSeller && sellerView) {
+    if (isAdmin && adminView) {
+      setEndpoint('orders');
+    } else if (isSeller && sellerView) {
       setEndpoint('orders/seller/me');
     } else {
       setEndpoint('orders/me');
     }
-  }, [location.pathname, isSeller, sellerView]);
+  }, [location.pathname, isSeller, sellerView, isAdmin, adminView]);
 
   const {
     data: ordersData = [],
@@ -41,7 +42,27 @@ const OrderList = () => {
 
   return (
     <AsyncData loading={isLoading} error={error}>
-      {isSeller && !isAdmin && (
+      {isAdmin && (
+        <HStack mb={4}>
+          <Button
+            size="sm"
+            colorScheme={!adminView ? 'blue' : 'gray'}
+            onClick={() => setAdminView(false)}
+            data-cy="admin-my-orders"
+          >
+            My orders
+          </Button>
+          <Button
+            size="sm"
+            colorScheme={adminView ? 'blue' : 'gray'}
+            onClick={() => setAdminView(true)}
+            data-cy="admin-all-orders"
+          >
+            All orders (admin)
+          </Button>
+        </HStack>
+      )}
+      {isSeller && !adminView && (
         <HStack mb={4}>
           <Button
             size="sm"
