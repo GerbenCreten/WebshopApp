@@ -18,6 +18,7 @@ import {
 } from '@chakra-ui/react';
 import { useNavigate } from 'react-router';
 import { ThemeContext } from '../../contexts/Theme.context';
+import { useAuth } from '../../contexts/auth';
 
 const EMPTY_ORDER = {
   id: 0,
@@ -38,6 +39,7 @@ const EMPTY_ORDER = {
 export default function OrderForm({ order = EMPTY_ORDER, updateOrder }) {
   const navigate = useNavigate();
   const { theme } = useContext(ThemeContext);
+  const { isAdmin } = useAuth();
   const {
     register,
     handleSubmit,
@@ -60,7 +62,7 @@ export default function OrderForm({ order = EMPTY_ORDER, updateOrder }) {
       {
         throwOnError: false,
         onSuccess: () => {
-          navigate('/orders/all');
+          navigate(isAdmin ? '/orders/all' : '/orders');
         },
       },
     );

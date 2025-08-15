@@ -3,10 +3,13 @@ import { useContext } from 'react';
 import { ThemeContext } from '../../contexts/Theme.context';
 import { Link as RouterLink } from 'react-router-dom';
 import { IoPencilOutline } from 'react-icons/io5';
+import { useAuth } from '../../contexts/auth';
 
 function Order(props) {
   const { theme } = useContext(ThemeContext);
-  const { id, status, trackAndTraceCode, user, orderProducts, isAdmin } = props; // Added isAdmin prop
+  const { isSeller, user: me, isAdmin } = useAuth();
+  const { id, status, trackAndTraceCode, user, orderProducts } = props;
+  const isSellerOfOrder = isSeller && orderProducts?.some((op) => op?.product?.user?.id === me?.id);
   return (
     <Card
       bg={theme === 'dark' ? 'gray.700' : 'gray.400'}
@@ -16,7 +19,7 @@ function Order(props) {
     >
       <CardHeader>
         <Heading size="md">Order #{id}</Heading>
-        {isAdmin && (
+        {(isAdmin || isSellerOfOrder) && (
           <Button
             as={RouterLink}
             to={`/orders/edit/${id}`}

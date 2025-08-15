@@ -180,3 +180,14 @@ export const updateOrderStatus = async (id: number, status?: string, trackAndTra
     throw handleDBError(error);
   }
 };
+
+export const isSellerOfOrder = async (orderId: number, userId: number): Promise<boolean> => {
+  // Check if the given user is the seller of at least one product in the order
+  const count = await prisma.orderProduct.count({
+    where: {
+      order_id: orderId,
+      product: { user_id: userId },
+    },
+  });
+  return count > 0;
+};

@@ -295,8 +295,19 @@ export default (parent: KoaRouter) => {
     deleteOrder);
   router.put('/:id',
     requireAuthentication,
-    requireAdmin,
     validate(updateOrderStatus.validationScheme),
+    async (ctx, next) => {
+      const { userId, roles } = ctx.state.session;
+      const isAdminUser = roles.includes(Role.ADMIN);
+      if (isAdminUser) return next();
+      // Non-admin: must be seller of at least one product in the order
+      const orderId = Number(ctx.params.id);
+      const allowed = await orderService.isSellerOfOrder(orderId, userId);
+      if (!allowed) {
+        return ctx.throw(403, 'You are not allowed to update this order', { code: 'FORBIDDEN' });
+      }
+      return next();
+    },
     updateOrderStatus);
   // router.put('/product/:id',
   //   requireAuthentication,

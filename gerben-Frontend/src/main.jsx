@@ -103,7 +103,7 @@ const router = createBrowserRouter([
           },
           {
             path: 'edit/:id',
-            element: <RequireAdmin />,
+            element: <RequireSeller />,
             children: [
               {
                 index: true,
