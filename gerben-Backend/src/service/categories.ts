@@ -11,6 +11,7 @@ const PRODUCT_SELECT = {
   description: true,
   price: true,
   imgUrl: true,
+  unitsInStock: true,
   category: {
     select: {
       id: true,

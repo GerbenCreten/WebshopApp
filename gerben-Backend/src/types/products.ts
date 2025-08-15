@@ -44,6 +44,7 @@ export interface ProductWithDetails  extends Entity {
   description: string;
   price: number;
   imgUrl: string;
+  unitsInStock: number;
   category: {
     id: number;
     name: string;
