@@ -43,53 +43,69 @@ het is een web winkel met sellers admins en users, de admin kan users sellers ma
 > Voeg enkele (nuttige!) screenshots toe die tonen wat de app doet.
 > Dit is weinig zinvol indien je enkel Web Services volgt, verwijder dan deze sectie.
 
+- ERD:
+![ERD](image.png)
+
+![SIGN IN](image-5.png)
+![HOME](image-1.png)
+![PRODUCTS](image-2.png)
+![CATEGORIES](image-3.png)
+![ORDERS](image-4.png)
+
 ## API calls
 
-### Gebruikers
+### Categories
 
-- `GET /api/users`: alle gebruikers ophalen
-- `GET /api/users/:id`: gebruiker met een bepaald id ophalen
-- `GET /api/users/:id/complex`: gedetailleerde informatie van een gebruiker ophalen
-- `GET /api/users/:id/roles`: rollen van een gebruiker ophalen
-- `POST /api/users`: een nieuwe gebruiker registreren
-- `DELETE /api/users/:id`: een gebruiker verwijderen
-- `POST /api/users/:id/seller`: een gebruiker toevoegen of verwijderen als verkoper
+- `GET /api/categories`: alle categorieën ophalen
+- `POST /api/categories`: een nieuwe categorie aanmaken (alleen voor admin)
+- `GET /api/categories/:id`: categorie met een bepaald id ophalen
+- `DELETE /api/categories/:id`: een categorie verwijderen (alleen voor admin)
+- `GET /api/categories/:id/products`: producten van een bepaalde categorie ophalen
 
-### Sessies
-
-- `POST /api/sessions`: inloggen
-- `POST /api/sessions/google`: inloggen met Google (ID token)
-
-### Producten
-
-- `GET /api/products`: alle producten ophalen
-- `GET /api/products/:id`: product met een bepaald id ophalen
-- `POST /api/products`: een nieuw product aanmaken
-- `PUT /api/products/:id`: een product bijwerken
-- `DELETE /api/products/:id`: een product verwijderen
-- `POST /api/products/by-ids`: producten ophalen op basis van een lijst van ids
-
-### Bestellingen
-
-- `GET /api/orders`: alle bestellingen ophalen (alleen voor admin)
-- `GET /api/orders/:id`: bestellingen van een gebruiker ophalen
-- `GET /api/orders/seller/:id`: bestellingen van een verkoper ophalen
-- `POST /api/orders`: een nieuwe bestelling plaatsen
-- `DELETE /api/orders/:id`: een bestelling verwijderen (alleen voor admin)
-- `PUT /api/orders/:id`: de status van een bestelling bijwerken (alleen voor admin)
-
-### Gezondheid
+### Health
 
 - `GET /api/health/ping`: de server pingen
 - `GET /api/health/version`: versie-informatie van de server ophalen
 
-### Categorieën
+### Orders
 
-- `GET /api/categories`: alle categorieën ophalen
-- `GET /api/categories/:id`: categorie met een bepaald id ophalen
-- `GET /api/categories/:id/products`: producten van een bepaalde categorie ophalen
-- `POST /api/categories`: een nieuwe categorie aanmaken (alleen voor admin)
-- `DELETE /api/categories/:id`: een categorie verwijderen (alleen voor admin)
+- `GET /api/orders`: alle bestellingen ophalen (alleen voor admin)
+- `POST /api/orders`: een nieuwe bestelling plaatsen
+- `GET /api/orders/:id`: bestellingen van een gebruiker ophalen
+- `DELETE /api/orders/:id`: een bestelling verwijderen (alleen voor admin)
+- `PUT /api/orders/:id`: de status van een bestelling bijwerken (alleen voor admin)
+- `GET /api/orders/seller/:id`: bestellingen van een verkoper ophalen
+
+### Products
+
+- `GET /api/products`: alle producten ophalen
+- `POST /api/products`: een nieuw product aanmaken
+- `GET /api/products/:id`: product met een bepaald id ophalen
+- `PUT /api/products/:id`: een product bijwerken
+- `DELETE /api/products/:id`: een product verwijderen
+- `POST /api/products/by-ids`: producten ophalen op basis van een lijst van ids
+
+### Sessions
+
+- `POST /api/sessions`: inloggen
+- `POST /api/sessions/google`: inloggen met Google (ID token)
+
+### SellerApplications
+
+- `GET /api/seller-applications`: alle verkopersaanvragen ophalen (alleen voor admin)
+- `POST /api/seller-applications`: een nieuwe verkopersaanvraag indienen
+- `POST /api/seller-applications/approve`: een verkopersaanvraag goedkeuren (alleen voor admin)
+- `POST /api/seller-applications/deny`: een verkopersaanvraag afkeuren (alleen voor admin)
+
+### Users
+
+- `GET /api/users`: alle gebruikers ophalen
+- `POST /api/users`: een nieuwe gebruiker registreren
+- `GET /api/users/:id`: gebruiker met een bepaald id ophalen
+- `DELETE /api/users/:id`: een gebruiker verwijderen
+- `GET /api/users/:id/complex`: gedetailleerde informatie van een gebruiker ophalen
+- `GET /api/users/:id/roles`: rollen van een gebruiker ophalen
+- `POST /api/users/:id/seller`: een gebruiker toevoegen of verwijderen als verkoper
 
 ## Behaalde minimumvereisten
 
@@ -198,6 +214,7 @@ Voor extra technologie heb ik chakra-ui gebruikt. Dit is een UI library voor Rea
 ### Web Services
 
 Ik heb Google Sign-In toegevoegd op de backend en frontend.
+
 - Backend: verificatie van Google ID tokens met [google-auth-library](https://www.npmjs.com/package/google-auth-library). Endpoint: `POST /api/sessions/google` met `{ idToken }`. Server valideert het token (audience = client id), maakt een gebruiker aan indien die nog niet bestaat en geeft een eigen JWT terug.
 - Frontend: Google Identity Services SDK (script `https://accounts.google.com/gsi/client`) toont een Google-knop/One Tap. Bij succesvolle login wordt het ID token naar de backend gestuurd en de JWT in localStorage opgeslagen via de Auth context.
 

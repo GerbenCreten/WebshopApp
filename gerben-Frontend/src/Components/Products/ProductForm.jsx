@@ -202,7 +202,7 @@ export default function ProductForm({
               <FormLabel>Image URL</FormLabel>
               <Input
                 {...register('imgUrl')}
-                placeholder='Image URL (Optional)'
+                placeholder='Image URL'
                 data-cy="product-img-input"
                 _placeholder={{ color: 'gray.500' }}
               />
